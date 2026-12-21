@@ -1,0 +1,185 @@
+/* Marquee Seamless Keyframes */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: max-content;
+  animation: marqueeLeft var(--marquee-duration, 32s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: max-content;
+  animation: marqueeRight var(--marquee-duration, 36s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-pause-hover:hover .marquee-track,
+.marquee-pause-hover:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* Split-text line wrapper */
+.split-line-outer {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Clip-path image reveal container */
+.clip-reveal-media {
+  overflow: hidden;
+  will-change: clip-path, transform;
+}
+
+/* Diagonal criss-cross ribbons */
+.ribbon-stage {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.diagonal-ribbon {
+  width: 112%;
+  margin-left: -6%;
+  border-top: 2px solid #131313;
+  border-bottom: 2px solid #131313;
+  padding-block: clamp(0.85rem, 1.5vw, 1.35rem);
+  box-shadow: 0 6px 0 rgba(19, 19, 19, 0.08);
+  will-change: transform;
+}
+
+.diagonal-ribbon-front {
+  background-color: #ffd200;
+  transform: rotate(2.1deg);
+  position: relative;
+  z-index: 3;
+}
+
+.diagonal-ribbon-back {
+  background-color: #fc7942;
+  transform: rotate(-2.3deg);
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(-3.2rem, -4.5vw, -2.1rem);
+}
+
+@media (max-width: 767px) {
+  .diagonal-ribbon-front {
+    transform: rotate(3.2deg);
+  }
+  .diagonal-ribbon-back {
+    transform: rotate(-3.2deg);
+    margin-top: -1.6rem;
+  }
+}
+
+/* Viral Reel hover subtle Ken Burns */
+@keyframes subtleZoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.viral-card:hover .viral-card-img {
+  transform: scale(1.07);
+}
+
+.viral-card-img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Live pulsing dot */
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.live-dot {
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+
+/* Subtle floating decorative shapes */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--shape-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--shape-rot, 0deg) + 4deg));
+  }
+}
+
+.float-shape {
+  animation: gentleFloat 6.5s ease-in-out infinite;
+}
+
+/* Underline reveal for nav items */
+.nav-link-item {
+  position: relative;
+}
+
+.nav-link-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #fc7942;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-item:hover::after,
+.nav-link-item.is-active::after {
+  transform: scaleX(1);
+}
