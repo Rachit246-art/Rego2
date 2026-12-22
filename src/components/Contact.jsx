@@ -1,72 +1,100 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, MapPin, Send } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  CheckCircle2,
+  Copy,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+} from 'lucide-react';
 import { BRAND } from '../assets/assetsConfig';
 import { gsap, EASE_EDITORIAL, prefersReducedMotion } from '../animations/gsapConfig';
-import { animateSplitLines } from '../animations/scrollAnimations';
+
+const WHATSAPP_URL = 'https://wa.me/917411909493';
+
+const SERVICE_OPTIONS = [
+  'REGO GROWTH',
+  'REGO TECH',
+  'REGO SOCIAL',
+  'Full 360° Growth',
+];
+
+const BUDGET_OPTIONS = ['< ₹50K', '₹50K – ₹1.5L', '₹1.5L – ₹5L', '₹5L+'];
 
 const INITIAL_FORM = {
   name: '',
   phone: '',
   email: '',
+  company: '',
   message: '',
 };
 
 export default function Contact() {
   const sectionRef = useRef(null);
   const [form, setForm] = useState(INITIAL_FORM);
+  const [selectedServices, setSelectedServices] = useState(['REGO GROWTH']);
+  const [selectedBudget, setSelectedBudget] = useState('₹50K – ₹1.5L');
+  const [copiedKey, setCopiedKey] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submittedName, setSubmittedName] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const headingLines = sectionRef.current.querySelectorAll('.contact-heading-line');
-      animateSplitLines(headingLines, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 84%',
-          once: true,
-        },
-      });
+      if (prefersReducedMotion()) return;
 
-      if (!prefersReducedMotion()) {
-        gsap.fromTo(
-          '.contact-map-card',
-          { y: 36, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.85,
-            ease: EASE_EDITORIAL,
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 82%',
-              once: true,
-            },
-          }
-        );
+      gsap.fromTo(
+        '.contact-header-item',
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: EASE_EDITORIAL,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      );
 
-        gsap.fromTo(
-          '.contact-form-item',
-          { y: 20, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.6,
-            stagger: 0.08,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: '.contact-form-wrap',
-              start: 'top 84%',
-              once: true,
-            },
-          }
-        );
-      }
+      gsap.fromTo(
+        '.contact-panel',
+        { y: 36, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: EASE_EDITORIAL,
+          scrollTrigger: {
+            trigger: '.contact-grid',
+            start: 'top 85%',
+            once: true,
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
+
+  const toggleService = (option) => {
+    setSelectedServices((prev) =>
+      prev.includes(option) ? prev.filter((item) => item !== option) : [...prev, option]
+    );
+  };
+
+  const handleCopy = (key, value) => {
+    navigator.clipboard?.writeText(value).catch(() => {});
+    setCopiedKey(key);
+    window.setTimeout(() => setCopiedKey(''), 1800);
+  };
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -76,9 +104,10 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim() || !form.email.trim()) {
-      setError('Please fill in your name, phone number, and email address.');
+      setError('Please enter your name, phone number, and email address.');
       return;
     }
+    setSubmittedName(form.name.trim());
     setSubmitted(true);
     setForm(INITIAL_FORM);
   };
@@ -87,95 +116,173 @@ export default function Contact() {
     <section
       id="contact"
       ref={sectionRef}
-      className="bg-white py-20 sm:py-24 md:py-28 border-t border-[#131313]/15"
+      aria-label="Contact Us"
+      className="relative bg-[#F9F8F5] py-20 sm:py-24 md:py-28 border-t border-[#131313]/10 overflow-hidden"
+      style={{ fontFamily: "'Outfit', 'Satoshi', sans-serif" }}
     >
-      <div className="site-container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
-          {/* Left Column: Studio Location Map Card */}
-          <div className="contact-map-card flex flex-col justify-between bg-[#FFFDF4] border-2 border-[#131313] shadow-[7px_7px_0px_#131313] overflow-hidden min-h-[380px] sm:min-h-[460px]">
-            <div className="relative flex-1 min-h-[300px] bg-[#ECEAE2]">
+      <div className="w-full max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-10">
+        {/* Centered Header */}
+        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+          <div className="contact-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/12 bg-white shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
+            <span className="w-2 h-2 rotate-45 bg-[#FFD200] border border-[#131313]/40 inline-block" />
+            <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#131313]">
+              Get In Touch
+            </span>
+          </div>
+
+          <h2 className="contact-header-item text-[clamp(2.25rem,4.2vw,3.45rem)] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#131313]">
+            Let&apos;s Work <span className="luxury-gold-text">Together</span>
+          </h2>
+
+          <p className="contact-header-item mt-3.5 text-[15px] sm:text-[16.5px] font-light leading-[1.65] text-[#1F2124]/75 max-w-xl mx-auto">
+            Tell us about your brand goals, campaign timeline, or digital vision. Our Bengaluru
+            strategy team responds within one business day.
+          </p>
+        </div>
+
+        {/* 2-Column Luxury Interactive Grid */}
+        <div className="contact-grid grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9 items-stretch">
+          {/* Left Column: Obsidian & Gold Studio + Interactive Map Card */}
+          <div className="contact-panel lg:col-span-5 flex flex-col justify-between bg-[#0B0B0D] text-white rounded-[24px] border border-[#FFD200]/30 shadow-[0_24px_56px_rgba(19,19,19,0.18)] overflow-hidden">
+            {/* Map Embed */}
+            <div className="relative h-[220px] sm:h-[250px] w-full bg-[#18181B] border-b border-white/10">
               <iframe
                 title="Regortz Bengaluru Office Location"
                 src={BRAND.mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full border-0 min-h-[300px] grayscale-[20%] contrast-[1.05]"
+                className="w-full h-full border-0 grayscale-[35%] contrast-[1.06] hover:grayscale-0 transition-all duration-500"
               />
             </div>
 
-            <div className="bg-[#FFD200] border-t-2 border-[#131313] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 bg-white border-2 border-[#131313] shadow-[2px_2px_0px_#131313] flex items-center justify-center shrink-0">
-                  <MapPin size={18} strokeWidth={2.5} className="text-[#131313]" />
-                </div>
-                <div>
-                  <p className="font-ui text-[11px] font-bold uppercase tracking-[0.14em] text-[#131313]">
-                    Bengaluru HQ
-                  </p>
-                  <p className="font-display text-sm font-semibold text-[#131313] leading-snug max-w-sm">
-                    Gold Towers, 50, Residency Road, Ashok Nagar, Bengaluru 560025
-                  </p>
+            {/* Direct Contact Info + Copy Buttons */}
+            <div className="flex-1 p-6 sm:p-8 flex flex-col justify-between gap-7">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD200] mb-5">
+                  Bengaluru Studio HQ
+                </p>
+
+                <div className="space-y-4">
+                  {/* Address */}
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-10 h-10 rounded-full bg-[#FFD200] text-[#131313] flex items-center justify-center shrink-0 mt-0.5">
+                      <MapPin size={18} strokeWidth={2.3} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/50">
+                        Visit Us
+                      </p>
+                      <p className="mt-0.5 text-[14.5px] font-medium text-white/95 leading-snug">
+                        {BRAND.address}
+                      </p>
+                      <a
+                        href={BRAND.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-bold text-[#FFD200] hover:underline"
+                      >
+                        Open Directions
+                        <ArrowUpRight size={13} strokeWidth={2.5} />
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Email with One-Click Copy */}
+                  <div className="flex items-center gap-3.5 pt-3 border-t border-white/10">
+                    <div className="w-10 h-10 rounded-full bg-white/10 text-[#FFD200] border border-[#FFD200]/35 flex items-center justify-center shrink-0">
+                      <Mail size={17} strokeWidth={2.2} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white/50">
+                        Email
+                      </p>
+                      <a
+                        href={`mailto:${BRAND.email}`}
+                        className="text-[15px] font-semibold text-white hover:text-[#FFD200] transition-colors truncate block"
+                      >
+                        {BRAND.email}
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('email', BRAND.email)}
+                      aria-label="Copy email address"
+                      className="inline-flex items-center gap-1 rounded-full border border-white/20 hover:border-[#FFD200] px-2.5 py-1.5 text-[11px] font-semibold text-white/80 hover:text-[#FFD200] transition-colors cursor-pointer shrink-0"
+                    >
+                      {copiedKey === 'email' ? <Check size={12} /> : <Copy size={12} />}
+                      <span>{copiedKey === 'email' ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+
+                  {/* Phone with One-Click Copy */}
+                  <div className="flex items-center gap-3.5 pt-3 border-t border-white/10">
+                    <div className="w-10 h-10 rounded-full bg-white/10 text-[#FFD200] border border-[#FFD200]/35 flex items-center justify-center shrink-0">
+                      <Phone size={17} strokeWidth={2.2} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white/50">
+                        Phone / WhatsApp
+                      </p>
+                      <a
+                        href={BRAND.phoneHref}
+                        className="text-[15px] font-semibold text-white hover:text-[#FFD200] transition-colors truncate block"
+                      >
+                        {BRAND.phoneDisplay}
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('phone', BRAND.phoneDisplay)}
+                      aria-label="Copy phone number"
+                      className="inline-flex items-center gap-1 rounded-full border border-white/20 hover:border-[#FFD200] px-2.5 py-1.5 text-[11px] font-semibold text-white/80 hover:text-[#FFD200] transition-colors cursor-pointer shrink-0"
+                    >
+                      {copiedKey === 'phone' ? <Check size={12} /> : <Copy size={12} />}
+                      <span>{copiedKey === 'phone' ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <a
-                href={BRAND.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-ui text-xs font-bold uppercase tracking-[0.1em] bg-white border-2 border-[#131313] shadow-[3px_3px_0px_#131313] px-3.5 py-2.5 text-[#131313] hover:bg-[#FC7942] transition-colors shrink-0 self-start sm:self-center"
-              >
-                Directions
-                <ArrowUpRight size={14} strokeWidth={2.5} />
-              </a>
+              {/* Availability Status Pill */}
+              <div className="rounded-[12px] bg-white/[0.05] border border-white/10 px-4 py-3 flex items-center gap-2.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#25D366] live-dot shrink-0" />
+                <span className="text-[12.5px] font-medium text-white/85">
+                  Accepting new projects · Avg. reply under 24 hrs
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Minimal Neo-Brutalist Contact Form */}
-          <div className="contact-form-wrap flex flex-col justify-center">
-            <p className="font-ui text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FC7942] mb-3">
-              Start Your Project
-            </p>
-            <h2 className="section-heading-editorial">
-              <span className="split-line-outer">
-                <span className="split-line-inner contact-heading-line">
-                  Let&apos;s work together
-                </span>
-              </span>
-            </h2>
-            <p className="mt-4 font-display text-base sm:text-lg text-[#1F2124]/80 max-w-lg">
-              Tell us about your brand goals, campaign timeline, or digital vision. Our strategy
-              team responds within one business day.
-            </p>
-
+          {/* Right Column: Interactive Luxury Brief Form */}
+          <div className="contact-panel lg:col-span-7 bg-white rounded-[24px] border border-[#131313]/12 shadow-[0_20px_54px_rgba(19,19,19,0.08)] p-6 sm:p-9 lg:p-10 flex flex-col justify-center">
             <AnimatePresence mode="wait">
               {submitted ? (
                 <motion.div
                   key="form-success"
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, scale: 0.96, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35 }}
-                  className="mt-8 bg-[#FFD200] border-2 border-[#131313] shadow-[6px_6px_0px_#131313] p-7 sm:p-8"
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-center py-10 px-4"
                 >
-                  <div className="flex items-start gap-3.5">
-                    <CheckCircle2 size={28} strokeWidth={2.3} className="text-[#131313] shrink-0 mt-0.5" />
-                    <div>
-                      <h3 className="font-editorial text-2xl font-bold text-[#131313]">
-                        Brief received!
-                      </h3>
-                      <p className="mt-2 font-display text-base text-[#131313]/90">
-                        Thanks for reaching out to Regortz. Our Bengaluru team will connect with you
-                        shortly to schedule your discovery call.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setSubmitted(false)}
-                        className="mt-5 btn-brutal-white py-3 px-5 text-xs"
-                      >
-                        Send Another Message
-                      </button>
-                    </div>
+                  <div className="w-16 h-16 rounded-full bg-[#FFD200] text-[#131313] mx-auto flex items-center justify-center shadow-[0_14px_32px_rgba(255,210,0,0.38)] mb-5">
+                    <CheckCircle2 size={32} strokeWidth={2.3} />
                   </div>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#131313]">
+                    Thank you, {submittedName}!
+                  </h3>
+                  <p className="mt-3 text-[15.5px] font-light text-[#1F2124]/80 max-w-md mx-auto leading-relaxed">
+                    Your brief has been received. Our Bengaluru strategy team will review your
+                    goals ({selectedServices.join(', ') || 'General Inquiry'}) and reach out within
+                    one business day.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="mt-8 inline-flex items-center justify-center rounded-full bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] px-7 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  >
+                    Send Another Inquiry
+                  </button>
                 </motion.div>
               ) : (
                 <motion.form
@@ -183,90 +290,189 @@ export default function Contact() {
                   initial={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onSubmit={handleSubmit}
-                  className="mt-8 space-y-6"
+                  className="space-y-6"
                   noValidate
                 >
-                  <div className="contact-form-item input-field-wrap">
-                    <label htmlFor="contact-name" className="sr-only">
-                      Name
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      type="text"
-                      required
-                      value={form.name}
-                      onChange={handleChange}
-                      placeholder="Name *"
-                      className="brutal-input"
-                    />
-                    <span className="input-focus-bar" />
-                  </div>
-
-                  <div className="contact-form-item input-field-wrap">
-                    <label htmlFor="contact-phone" className="sr-only">
-                      Phone
-                    </label>
-                    <input
-                      id="contact-phone"
-                      name="phone"
-                      type="tel"
-                      required
-                      value={form.phone}
-                      onChange={handleChange}
-                      placeholder="Phone *"
-                      className="brutal-input"
-                    />
-                    <span className="input-focus-bar" />
-                    <p className="mt-1.5 font-ui text-[11px] text-[#69727D]">
-                      Only numbers and phone characters (#, -, +, etc.) are accepted.
+                  {/* Service Selector Pills */}
+                  <div>
+                    <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#131313]/65 mb-2.5">
+                      I&apos;m interested in
                     </p>
+                    <div className="flex flex-wrap gap-2.5">
+                      {SERVICE_OPTIONS.map((option) => {
+                        const active = selectedServices.includes(option);
+                        return (
+                          <button
+                            key={option}
+                            type="button"
+                            onClick={() => toggleService(option)}
+                            aria-pressed={active}
+                            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-bold transition-all duration-200 border cursor-pointer ${
+                              active
+                                ? 'bg-[#131313] text-[#FFD200] border-[#131313] shadow-sm'
+                                : 'bg-[#F9F8F5] text-[#131313]/80 border-[#131313]/15 hover:border-[#FFD200] hover:bg-[#FFFDF4]'
+                            }`}
+                          >
+                            {active && <Check size={13} strokeWidth={3} />}
+                            <span>{option}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
-                  <div className="contact-form-item input-field-wrap">
-                    <label htmlFor="contact-email" className="sr-only">
-                      Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      required
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder="Email *"
-                      className="brutal-input"
-                    />
-                    <span className="input-focus-bar" />
+                  {/* Name & Phone Row */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#131313]/70 mb-1.5"
+                      >
+                        Full Name *
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={handleChange}
+                        placeholder="Your name"
+                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/35 transition-all"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-phone"
+                        className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#131313]/70 mb-1.5"
+                      >
+                        Phone Number *
+                      </label>
+                      <input
+                        id="contact-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        value={form.phone}
+                        onChange={handleChange}
+                        placeholder="+91 98XXX XXXXX"
+                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/35 transition-all"
+                      />
+                    </div>
                   </div>
 
-                  <div className="contact-form-item input-field-wrap">
-                    <label htmlFor="contact-message" className="sr-only">
-                      Message
+                  {/* Email & Company Row */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#131313]/70 mb-1.5"
+                      >
+                        Work Email *
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={handleChange}
+                        placeholder="you@company.com"
+                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/35 transition-all"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-company"
+                        className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#131313]/70 mb-1.5"
+                      >
+                        Company / Website
+                      </label>
+                      <input
+                        id="contact-company"
+                        name="company"
+                        type="text"
+                        value={form.company}
+                        onChange={handleChange}
+                        placeholder="yourbrand.com"
+                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/35 transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Budget Selector Chips */}
+                  <div>
+                    <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#131313]/65 mb-2.5">
+                      Estimated Monthly Budget
+                    </p>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      {BUDGET_OPTIONS.map((budget) => {
+                        const active = selectedBudget === budget;
+                        return (
+                          <button
+                            key={budget}
+                            type="button"
+                            onClick={() => setSelectedBudget(budget)}
+                            aria-pressed={active}
+                            className={`rounded-[10px] py-2.5 px-3 text-[12.5px] font-bold transition-all duration-200 border cursor-pointer ${
+                              active
+                                ? 'bg-[#FFD200] text-[#131313] border-[#D99B00] shadow-sm'
+                                : 'bg-[#F9F8F5] text-[#131313]/75 border-[#131313]/15 hover:border-[#FFD200]'
+                            }`}
+                          >
+                            {budget}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Message */}
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#131313]/70 mb-1.5"
+                    >
+                      Project Details
                     </label>
                     <textarea
                       id="contact-message"
                       name="message"
-                      rows={4}
+                      rows={3}
                       value={form.message}
                       onChange={handleChange}
-                      placeholder="Tell us about your project..."
-                      className="brutal-input resize-y"
+                      placeholder="Share your goals, target audience, or timeline..."
+                      className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/35 transition-all resize-y"
                     />
-                    <span className="input-focus-bar" />
                   </div>
 
                   {error && (
-                    <p className="font-ui text-sm font-semibold text-[#C83E1D]" role="alert">
+                    <p className="text-sm font-semibold text-[#B91C1C]" role="alert">
                       {error}
                     </p>
                   )}
 
-                  <div className="contact-form-item pt-2">
-                    <button type="submit" className="btn-brutal-yellow w-full">
-                      <span>Send</span>
-                      <Send size={17} strokeWidth={2.4} />
+                  {/* Submit Actions */}
+                  <div className="pt-1 flex flex-wrap items-center gap-4">
+                    <button
+                      type="submit"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFD200] hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] px-9 py-4 text-[13.5px] font-extrabold uppercase tracking-[0.12em] shadow-[0_12px_28px_rgba(255,210,0,0.34)] transition-all duration-300 hover:scale-[1.02] cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Send Project Brief</span>
+                      <Send size={16} strokeWidth={2.4} />
                     </button>
+
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#131313] hover:text-[#B88200] transition-colors whitespace-nowrap"
+                    >
+                      <span>Or chat on WhatsApp</span>
+                      <ArrowUpRight size={15} strokeWidth={2.5} />
+                    </a>
                   </div>
                 </motion.form>
               )}

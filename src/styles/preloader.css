@@ -1,0 +1,252 @@
+/* Regortz Custom Preloader — Exact Keyframes & Typography */
+.mil-preloader {
+  position: fixed;
+  z-index: 99999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgb(0, 0, 0);
+  font-family: 'Outfit', sans-serif;
+  animation: milPreloaderFade 6.15s ease-in-out forwards;
+}
+
+.mil-preloader.mil-hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.mil-preloader .mil-preloader-animation {
+  opacity: 0;
+  position: relative;
+  height: 100vh;
+  color: rgb(255, 255, 255);
+  animation: milPreloaderWrap 6.15s linear forwards;
+}
+
+.mil-preloader .mil-pos-abs {
+  position: absolute;
+  inset: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mil-preloader .mil-pos-abs p {
+  margin: 0 15px 0 0;
+  padding: 0;
+  opacity: 0;
+}
+
+.mil-preloader .mil-h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 120%;
+  color: #f0f0f0;
+}
+
+.mil-preloader .mil-thin {
+  font-weight: 300;
+}
+
+.mil-preloader .mil-muted {
+  color: #f0f0f0;
+}
+
+/* Staggered word animations */
+.mil-preloader .mil-animation-1 .mil-h3:nth-child(1) {
+  animation: milWord1 6.15s ease-out forwards;
+}
+
+.mil-preloader .mil-animation-1 .mil-h3:nth-child(2) {
+  animation: milWord2 6.15s ease-out forwards;
+}
+
+.mil-preloader .mil-animation-1 .mil-h3:nth-child(3) {
+  animation: milWord3 6.15s ease-out forwards;
+}
+
+/* Yellow box sweep + brand text reveal */
+.mil-preloader .mil-reveal-frame {
+  position: relative;
+  padding: 0 30px;
+}
+
+.mil-preloader .mil-reveal-frame .mil-reveal-box {
+  z-index: 4;
+  position: absolute;
+  top: 0;
+  left: -30px;
+  width: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  background-color: rgb(255, 204, 0);
+  animation: milRevealBox 6.15s ease-in-out forwards;
+}
+
+.mil-preloader .mil-animation-2 .mil-h3 {
+  margin: 0;
+  animation: milBrandText 6.15s ease-out forwards;
+}
+
+/* Responsive Typography & Layout */
+@media screen and (max-width: 1200px) {
+  .mil-preloader .mil-h3 {
+    font-size: 39px;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .mil-preloader .mil-h3 {
+    font-size: 36px;
+  }
+  .mil-preloader .mil-pos-abs {
+    flex-direction: column;
+  }
+  .mil-preloader .mil-animation-1 .mil-h3 {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .mil-preloader .mil-h3 {
+    font-size: 30px;
+  }
+}
+
+/* Keyframes matching original GSAP timeline */
+@keyframes milPreloaderWrap {
+  0% {
+    opacity: 0;
+  }
+  8.1%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes milPreloaderFade {
+  0%,
+  87% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes milWord1 {
+  0%,
+  8.1% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  16.3%,
+  34.1% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  42.3%,
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes milWord2 {
+  0%,
+  14.6% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  22.8%,
+  34.1% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  42.3%,
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes milWord3 {
+  0%,
+  21.1% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  29.3%,
+  34.1% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  42.3%,
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes milRevealBox {
+  0%,
+  42.2% {
+    opacity: 0;
+    left: -30px;
+    width: 0%;
+  }
+  43.9%,
+  45.5% {
+    opacity: 1;
+    left: -30px;
+    width: 0%;
+  }
+  52.8%,
+  61% {
+    opacity: 1;
+    left: 0;
+    width: 100%;
+  }
+  65.9% {
+    opacity: 1;
+    left: 100%;
+    width: 0%;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    left: 100%;
+    width: 0%;
+  }
+}
+
+@keyframes milBrandText {
+  0%,
+  57.7% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  65.9%,
+  74% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  83.7%,
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mil-preloader {
+    display: none;
+  }
+}

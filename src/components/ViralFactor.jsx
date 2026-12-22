@@ -61,7 +61,7 @@ export default function ViralFactor() {
     >
       <div className="site-container">
         <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
-          <p className="font-ui text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FC7942] mb-4">
+          <p className="font-ui text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#B88200] mb-4">
             Creative Content &amp; Storytelling
           </p>
           <h2 className="section-heading">
@@ -101,7 +101,7 @@ export default function ViralFactor() {
                 <span className="inline-block bg-[#FFD200] border border-[#131313] px-2.5 py-1 font-ui text-[10px] font-bold uppercase tracking-[0.12em] text-[#131313]">
                   {reel.tag}
                 </span>
-                <span className="w-8 h-8 rounded-full bg-white/95 border border-[#131313] flex items-center justify-center text-[#131313] group-hover:bg-[#FC7942] transition-colors">
+                <span className="w-8 h-8 rounded-full bg-white/95 border border-[#131313] flex items-center justify-center text-[#131313] group-hover:bg-[#FFD200] transition-colors">
                   <Play size={13} className="fill-current ml-0.5" />
                 </span>
               </div>
@@ -136,11 +136,11 @@ export default function ViralFactor() {
                 key={`vf-line-${idx}`}
                 className="font-editorial text-lg sm:text-xl md:text-2xl font-semibold uppercase tracking-[0.06em] text-[#131313]/80 pr-12 whitespace-nowrap"
               >
-                <span className="text-[#FC7942] mr-3">●</span>
+                <span className="text-[#D9A000] mr-3">●</span>
                 240M+ Organic Impressions
-                <span className="text-[#FC7942] mx-3">●</span>
+                <span className="text-[#D9A000] mx-3">●</span>
                 1,200+ Short-Form Reels Shipped
-                <span className="text-[#FC7942] mx-3">●</span>
+                <span className="text-[#D9A000] mx-3">●</span>
                 Built For Thumb-Stopping Retention
               </span>
             ))}

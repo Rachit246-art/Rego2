@@ -1,0 +1,421 @@
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, X } from 'lucide-react';
+import {
+  CASE_STUDIES,
+  SERVICES,
+} from '../assets/assetsConfig';
+import { gsap, EASE_EDITORIAL, prefersReducedMotion } from '../animations/gsapConfig';
+
+const PORTFOLIO_ITEMS = [
+  {
+    id: 'pf-aurelia',
+    brand: 'AURELIA',
+    brandStyle: 'tracking-[0.12em] font-black text-[#FFD200] text-[clamp(2rem,3.4vw,2.9rem)]',
+    brandPosition: 'top',
+    labelTop: 'Brand',
+    labelBottom: 'Consultancy',
+    category: 'BRAND CONSULTANCY',
+    year: '2025',
+    impact: '+240% Brand Recall',
+    image: CASE_STUDIES[0].image,
+    imageAlt: CASE_STUDIES[0].imageAlt,
+    summary: CASE_STUDIES[0].summary,
+    deliverables: CASE_STUDIES[0].deliverables,
+  },
+  {
+    id: 'pf-spicecraft',
+    brand: 'SpiceCraft',
+    brandStyle: 'italic font-black tracking-[-0.03em] text-white text-[clamp(2.1rem,3.5vw,3rem)] drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]',
+    brandPosition: 'top',
+    labelTop: 'Branding',
+    labelBottom: 'Exercise',
+    category: 'BRAND CONSULTANCY',
+    year: '2025',
+    impact: '18M+ Organic Views',
+    image: CASE_STUDIES[1].image,
+    imageAlt: CASE_STUDIES[1].imageAlt,
+    summary: CASE_STUDIES[1].summary,
+    deliverables: CASE_STUDIES[1].deliverables,
+  },
+  {
+    id: 'pf-kova',
+    brand: 'KOVA',
+    brandStyle: 'tracking-[0.26em] font-bold text-[#FFD200] text-[clamp(2.2rem,3.6vw,3.1rem)]',
+    brandPosition: 'top',
+    labelTop: 'Rebranding',
+    labelBottom: 'Exercise',
+    category: 'CGI & FILM',
+    year: '2024',
+    impact: '4.6× Launch ROAS',
+    image: CASE_STUDIES[2].image,
+    imageAlt: CASE_STUDIES[2].imageAlt,
+    summary: CASE_STUDIES[2].summary,
+    deliverables: CASE_STUDIES[2].deliverables,
+  },
+  {
+    id: 'pf-brewline',
+    brand: 'BREWLINE',
+    brandStyle: 'tracking-[0.14em] font-extrabold text-white text-[clamp(1.85rem,3vw,2.6rem)] drop-shadow-[0_4px_14px_rgba(0,0,0,0.6)]',
+    brandPosition: 'center',
+    labelTop: 'Branding',
+    labelBottom: 'and Digital',
+    category: 'BRAND CONSULTANCY',
+    year: '2024',
+    impact: '+175% Direct Orders',
+    image: CASE_STUDIES[3].image,
+    imageAlt: CASE_STUDIES[3].imageAlt,
+    summary: CASE_STUDIES[3].summary,
+    deliverables: CASE_STUDIES[3].deliverables,
+  },
+  {
+    id: 'pf-pulse',
+    brand: 'NEXORA',
+    brandStyle: 'tracking-[0.2em] font-black text-[#131313] bg-[#FFD200] px-4 py-1 text-[clamp(1.5rem,2.6vw,2.2rem)]',
+    brandPosition: 'top',
+    labelTop: 'Branding',
+    labelBottom: 'and Digital',
+    category: 'DIGITAL & SOCIAL',
+    year: '2025',
+    impact: '3.8× Lead Velocity',
+    image: SERVICES[0].image,
+    imageAlt: SERVICES[0].imageAlt,
+    summary:
+      'Full-funnel social launch, paid acquisition design system, and high-converting visual language crafted for an ambitious tech-first consumer brand.',
+    deliverables: ['Brand Identity', 'Social System', 'Paid Ads Suite', 'Performance Creative'],
+  },
+  {
+    id: 'pf-frame',
+    brand: 'ORBITA',
+    brandStyle: 'tracking-[0.24em] font-bold text-white text-[clamp(1.9rem,3.1vw,2.7rem)] drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]',
+    brandPosition: 'top',
+    labelTop: 'Rebranding',
+    labelBottom: 'Exercise',
+    category: 'CGI & FILM',
+    year: '2024',
+    impact: '12M+ Video Plays',
+    image: SERVICES[1].image,
+    imageAlt: SERVICES[1].imageAlt,
+    summary:
+      'End-to-end commercial film production, tabletop lighting direction, and digital launch rollout built to command instant category authority.',
+    deliverables: ['Brand Film', 'Art Direction', 'Studio Shoot', 'Launch Cutdowns'],
+  },
+];
+
+const CATEGORIES = ['BRAND CONSULTANCY', 'ALL WORK', 'CGI & FILM', 'DIGITAL & SOCIAL'];
+
+/**
+ * Curved "Black Hole Grid" radial wireframe SVG reproducing the exact
+ * dark teal perspective grid backdrop over pure #000000 black.
+ */
+function BlackHoleGridBackground() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-[0.36]"
+      viewBox="0 0 1440 1600"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+    >
+      <g stroke="#2C7A82" strokeWidth="1.25">
+        {/* Concentric curved perspective arcs radiating from top-center vortex */}
+        {[160, 270, 390, 520, 665, 820, 985, 1165, 1360, 1570].map((ry, i) => (
+          <ellipse
+            key={`arc-${i}`}
+            cx="720"
+            cy="-160"
+            rx={ry * 1.18}
+            ry={ry}
+          />
+        ))}
+
+        {/* Sweeping curved radial meridians */}
+        {[
+          'M720 -160 Q720 650 720 1700',
+          'M720 -160 Q630 580 420 1700',
+          'M720 -160 Q520 520 80 1700',
+          'M720 -160 Q390 420 -140 1320',
+          'M720 -160 Q280 280 -180 860',
+          'M720 -160 Q220 150 -160 440',
+          'M720 -160 Q810 580 1020 1700',
+          'M720 -160 Q920 520 1360 1700',
+          'M720 -160 Q1050 420 1580 1320',
+          'M720 -160 Q1160 280 1620 860',
+          'M720 -160 Q1220 150 1600 440',
+        ].map((d, i) => (
+          <path key={`ray-${i}`} d={d} />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+export default function PortfolioGrid({ onNavigate }) {
+  const sectionRef = useRef(null);
+  const [activeCat, setActiveCat] = useState('ALL WORK');
+  const [selected, setSelected] = useState(null);
+
+  const visibleItems =
+    activeCat === 'ALL WORK'
+      ? PORTFOLIO_ITEMS
+      : PORTFOLIO_ITEMS.filter((item) => item.category === activeCat);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (prefersReducedMotion()) return;
+
+      gsap.fromTo(
+        '.pf-heading',
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          ease: EASE_EDITORIAL,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 82%',
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        '.pf-card',
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: EASE_EDITORIAL,
+          scrollTrigger: {
+            trigger: '.pf-grid',
+            start: 'top 85%',
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = selected ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selected]);
+
+  return (
+    <section
+      id="portfolio"
+      ref={sectionRef}
+      aria-label="Portfolio"
+      className="relative bg-black py-16 sm:py-24 md:py-28 overflow-hidden"
+    >
+      {/* Pure Black + Curved Teal "Black Hole Grid" Backdrop */}
+      <BlackHoleGridBackground />
+
+      {/* Subtle top & bottom dark vignettes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black to-transparent"
+      />
+
+      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        {/* Giant Condensed Left-Aligned PORTFOLIO Heading */}
+        <h2
+          className="pf-heading text-white text-left uppercase select-none"
+          style={{
+            fontFamily: "'Antonio', 'Outfit', sans-serif",
+            fontSize: 'clamp(4.25rem, 11.5vw, 11.2rem)',
+            fontWeight: 500,
+            lineHeight: 0.9,
+            letterSpacing: '0.008em',
+          }}
+        >
+          PORTFOLIO
+        </h2>
+
+        {/* Pill Category Tabs matching reference emerald-border active pill */}
+        <div
+          role="tablist"
+          aria-label="Portfolio categories"
+          className="mt-10 sm:mt-14 md:mt-16 flex items-center gap-3.5 sm:gap-5 overflow-x-auto pb-2"
+        >
+          {CATEGORIES.map((cat) => {
+            const isActive = activeCat === cat;
+            return (
+              <button
+                key={cat}
+                role="tab"
+                type="button"
+                aria-selected={isActive}
+                onClick={() => setActiveCat(cat)}
+                className={`shrink-0 rounded-full px-4 sm:px-5 py-1.5 font-ui text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.04em] border transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? 'bg-white text-[#323232] border-[#188758] hover:border-white hover:text-[#131313]'
+                    : 'bg-transparent text-white border-white/75 hover:bg-white hover:text-[#131313] hover:border-white'
+                }`}
+                style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 3-Column Desktop / 2-Column Mobile 3:4 Portrait Grid with Grayscale Hover */}
+        <div className="pf-grid mt-8 sm:mt-11 grid grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 lg:gap-12">
+          <AnimatePresence mode="popLayout">
+            {visibleItems.map((item) => (
+              <motion.article
+                key={item.id}
+                layout
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                onClick={() => setSelected(item)}
+                className="pf-card group relative aspect-[3/4] rounded-[22px] sm:rounded-[25px] overflow-hidden bg-[#111111] cursor-pointer"
+              >
+                {/* Full-bleed image — transitions to grayscale on hover matching reference */}
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover transition-[filter] duration-500 ease-out group-hover:grayscale"
+                />
+
+                {/* Subtle top/bottom dark vignette for crisp wordmark & service label readability */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/75"
+                />
+
+                {/* Bold Cover Brand Wordmark */}
+                <div
+                  className={`pointer-events-none absolute inset-x-4 sm:inset-x-6 flex justify-center text-center transition-[filter] duration-500 group-hover:grayscale ${
+                    item.brandPosition === 'center'
+                      ? 'top-1/2 -translate-y-1/2'
+                      : 'top-6 sm:top-9'
+                  }`}
+                >
+                  <span
+                    className={`leading-none ${item.brandStyle}`}
+                    style={{ fontFamily: "'Outfit', 'Clash Display', sans-serif" }}
+                  >
+                    {item.brand}
+                  </span>
+                </div>
+
+                {/* Bottom-Left Two-Line White Service Label (stays crisp pure white on hover) */}
+                <div
+                  className="absolute bottom-5 left-5 sm:bottom-7 sm:left-7 text-left text-white pointer-events-none"
+                  style={{ fontFamily: "'Outfit', sans-serif" }}
+                >
+                  <span className="block text-[15px] sm:text-[18px] font-bold leading-[1.15]">
+                    {item.labelTop}
+                  </span>
+                  <span className="block text-[14px] sm:text-[17px] font-light leading-[1.15] text-white/95">
+                    {item.labelBottom}
+                  </span>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Interactive Project Preview Modal */}
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            key="pf-modal"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-3xl bg-[#0F0F11] border border-white/20 rounded-[20px] overflow-hidden text-white my-auto shadow-2xl"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
+            >
+              <div className="relative aspect-[16/9] w-full bg-black">
+                <img
+                  src={selected.image}
+                  alt={selected.imageAlt}
+                  className="w-full h-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  aria-label="Close portfolio preview"
+                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/80 border border-white/30 text-white flex items-center justify-center hover:bg-[#FFD200] hover:text-black transition-colors cursor-pointer"
+                >
+                  <X size={19} strokeWidth={2.4} />
+                </button>
+              </div>
+
+              <div className="p-6 sm:p-9">
+                <div className="flex flex-wrap items-center gap-3 mb-3">
+                  <span className="rounded-full bg-white text-[#131313] border border-[#188758] px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em]">
+                    {selected.category}
+                  </span>
+                  <span className="rounded-full bg-[#FFD200] text-black px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.05em]">
+                    {selected.impact}
+                  </span>
+                  <span className="text-xs font-medium text-white/60">{selected.year}</span>
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-bold text-white">
+                  {selected.brand} — {selected.labelTop} {selected.labelBottom}
+                </h3>
+                <p className="mt-3 text-base text-white/75 leading-relaxed">{selected.summary}</p>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {selected.deliverables.map((d) => (
+                    <span
+                      key={d}
+                      className="rounded-full border border-white/25 px-3 py-1 text-xs text-white/85"
+                    >
+                      {d}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-7">
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setSelected(null);
+                      onNavigate?.('#contact');
+                    }}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#FFCC00] hover:bg-[#FFD93B] text-black px-7 py-3 text-xs font-bold uppercase tracking-[0.12em] transition-colors"
+                  >
+                    Start a Similar Project
+                    <ArrowUpRight size={16} strokeWidth={2.5} />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

@@ -3,48 +3,82 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { CASE_STUDIES } from '../assets/assetsConfig';
 import { gsap, EASE_EDITORIAL, prefersReducedMotion } from '../animations/gsapConfig';
-import {
-  animateClipReveal,
-  animateScrollParallax,
-  animateSplitLines,
-} from '../animations/scrollAnimations';
+import { animateClipReveal } from '../animations/scrollAnimations';
 
 function CaseCard({ project, onOpen, onHoverChange }) {
   return (
     <article
-      className="case-card group cursor-pointer"
+      className="case-card group h-full flex flex-col bg-white rounded-[24px] border border-[#131313]/10 shadow-[0_20px_48px_rgba(19,19,19,0.13)] hover:shadow-[0_32px_72px_rgba(19,19,19,0.22)] hover:-translate-y-2 transition-all duration-300 overflow-hidden cursor-pointer"
       onClick={() => onOpen(project)}
       onMouseEnter={() => onHoverChange(true)}
       onMouseLeave={() => onHoverChange(false)}
     >
-      <div className="case-media-reveal clip-reveal-media relative aspect-[16/10] w-full bg-[#131313] border-2 border-[#131313] overflow-hidden">
+      {/* Top 16:10 Campaign Visual with Clip-Path Reveal */}
+      <div className="case-media-reveal clip-reveal-media relative aspect-[16/10] w-full bg-[#111111] overflow-hidden shrink-0">
         <img
           src={project.image}
           alt={project.imageAlt}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="case-card-img w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <span className="absolute top-4 left-4 bg-white border-2 border-[#131313] shadow-[3px_3px_0px_#131313] px-3 py-1 font-ui text-[11px] font-bold uppercase tracking-[0.12em] text-[#131313]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20"
+        />
+
+        {/* Top-left Category Pill */}
+        <span className="absolute top-4 left-4 rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1.5 font-ui text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#131313] shadow-sm">
           {project.category}
         </span>
-        <span className="absolute bottom-4 right-4 bg-[#FC7942] border-2 border-[#131313] shadow-[3px_3px_0px_#131313] px-3 py-1 font-ui text-xs font-bold uppercase tracking-[0.06em] text-[#131313]">
+
+        {/* Top-right Year Pill */}
+        <span className="absolute top-4 right-4 rounded-full bg-black/75 backdrop-blur-md border border-white/20 px-3 py-1 font-ui text-[11px] font-bold tracking-[0.1em] text-white">
+          {project.year}
+        </span>
+
+        {/* Bottom-right Impact Pill */}
+        <span className="absolute bottom-4 right-4 rounded-full bg-[#131313] border border-[#FFD200]/70 px-4 py-1.5 font-ui text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#FFD200] shadow-lg">
           {project.impact}
         </span>
       </div>
 
-      <div className="pt-5 sm:pt-6">
-        <h3 className="case-title font-editorial text-[clamp(1.65rem,2.75vw,2.6rem)] font-semibold leading-[1.18] tracking-[-0.02em] text-[#131313] group-hover:underline decoration-[3px] underline-offset-4">
+      {/* Equal-Height Aligned Card Body */}
+      <div className="flex-1 flex flex-col p-6 sm:p-8">
+        <h3 className="text-[1.45rem] sm:text-[1.72rem] font-bold leading-[1.2] tracking-[-0.02em] text-[#131313] group-hover:text-[#9A6C00] transition-colors">
           {project.title}
         </h3>
 
-        <div className="mt-4 flex items-center justify-between gap-4 border-t border-[#131313]/30 pt-3.5">
-          <span className="text-link-dark">
-            Read More
-            <ArrowUpRight size={16} strokeWidth={2.5} className="btn-arrow" />
-          </span>
-          <span className="font-ui text-xs font-bold tracking-[0.16em] text-[#131313]/75">
-            {project.year}
-          </span>
+        <p className="mt-3 text-[14.5px] sm:text-[15.5px] font-light leading-[1.65] text-[#1F2124]/75 line-clamp-2">
+          {project.summary}
+        </p>
+
+        {/* Deliverable Pills */}
+        <div className="mt-5 flex flex-wrap gap-2">
+          {project.deliverables.slice(0, 3).map((item) => (
+            <span
+              key={item}
+              className="rounded-full bg-[#F6F5F0] border border-[#131313]/10 px-3 py-1 text-[11.5px] font-semibold text-[#131313]/85"
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+
+        {/* Pinned Bottom Action Row — identical baseline across every card */}
+        <div className="mt-auto pt-6">
+          <div className="pt-5 border-t border-[#131313]/10 flex items-center justify-between gap-4">
+            <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#131313] group-hover:text-[#9A6C00] transition-colors">
+              Read Case Study
+            </span>
+
+            <span className="w-10 h-10 rounded-full bg-[#131313] text-[#FFD200] flex items-center justify-center group-hover:bg-[#FFD200] group-hover:text-[#131313] transition-all duration-300 group-hover:scale-105">
+              <ArrowUpRight
+                size={17}
+                strokeWidth={2.5}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </span>
+          </div>
         </div>
       </div>
     </article>
@@ -57,85 +91,89 @@ export default function CaseStudies({ onNavigate }) {
   const [cursorActive, setCursorActive] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
 
-  const leftProjects = CASE_STUDIES.filter((p) => p.column === 'left');
-  const rightProjects = CASE_STUDIES.filter((p) => p.column === 'right');
-
   useEffect(() => {
+    let rafId;
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+
     const handleMove = (e) => {
-      if (!cursorRef.current) return;
-      cursorRef.current.style.left = `${e.clientX}px`;
-      cursorRef.current.style.top = `${e.clientY}px`;
+      targetX = e.clientX;
+      targetY = e.clientY;
     };
+
+    const tick = () => {
+      curX += (targetX - curX) * 0.18;
+      curY += (targetY - curY) * 0.18;
+      if (cursorRef.current) {
+        cursorRef.current.style.left = `${curX}px`;
+        cursorRef.current.style.top = `${curY}px`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
     window.addEventListener('pointermove', handleMove, { passive: true });
-    return () => window.removeEventListener('pointermove', handleMove);
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      window.removeEventListener('pointermove', handleMove);
+      cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const headingLines = sectionRef.current.querySelectorAll('.cases-heading-line');
-      animateSplitLines(headingLines, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 82%',
-          once: true,
-        },
-      });
+      if (!prefersReducedMotion()) {
+        gsap.fromTo(
+          '.cases-header-item',
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.08,
+            ease: EASE_EDITORIAL,
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 84%',
+              once: true,
+            },
+          }
+        );
+      }
 
       const cards = sectionRef.current.querySelectorAll('.case-card');
-      cards.forEach((card) => {
+      cards.forEach((card, idx) => {
         const media = card.querySelector('.case-media-reveal');
-        const title = card.querySelector('.case-title');
-
         if (media) {
           animateClipReveal(media, {
             trigger: card,
-            start: 'top 85%',
-            duration: 1.0,
+            start: 'top 86%',
+            duration: 0.92,
             direction: 'up',
-            scaleFrom: 1.12,
+            scaleFrom: 1.09,
           });
         }
 
-        if (title && !prefersReducedMotion()) {
+        if (!prefersReducedMotion()) {
           gsap.fromTo(
-            title,
-            { y: 24, opacity: 0 },
+            card,
+            { y: 40, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.72,
+              duration: 0.75,
+              delay: (idx % 2) * 0.09,
               ease: EASE_EDITORIAL,
               scrollTrigger: {
                 trigger: card,
-                start: 'top 78%',
+                start: 'top 88%',
                 once: true,
               },
             }
           );
         }
       });
-
-      // Decorative Neo-Brutalist Parallax Shapes (desktop only)
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 1024px)', () => {
-        animateScrollParallax('.shape-cross', {
-          trigger: sectionRef.current,
-          y: 120,
-          rotation: 42,
-        });
-        animateScrollParallax('.shape-wedge', {
-          trigger: sectionRef.current,
-          y: -110,
-          rotation: -18,
-        });
-        animateScrollParallax('.shape-rect', {
-          trigger: sectionRef.current,
-          y: -130,
-          rotation: 26,
-        });
-      });
-
-      return () => mm.revert();
     }, sectionRef);
 
     return () => ctx.revert();
@@ -152,47 +190,31 @@ export default function CaseStudies({ onNavigate }) {
     <section
       id="case-studies"
       ref={sectionRef}
-      className="relative bg-[#FFD200] py-20 sm:py-28 md:py-32 overflow-x-clip border-y-2 border-[#131313]"
+      aria-label="Case Studies"
+      className="relative bg-[#FFD200] py-20 sm:py-24 md:py-28 overflow-x-clip border-y border-[#131313]/15"
+      style={{ fontFamily: "'Outfit', 'Satoshi', sans-serif" }}
     >
-      {/* Floating Neo-Brutalist Parallax Shapes (strictly hidden on small screens to avoid overlap) */}
-      <svg
-        aria-hidden="true"
-        className="shape-cross hidden lg:block pointer-events-none select-none absolute top-14 right-[4%] w-24 h-24 xl:w-28 xl:h-28 z-0"
-        viewBox="0 0 120 120"
-        fill="none"
-      >
-        <path
-          d="M44 10H76V44H110V76H76V110H44V76H10V44H44V10Z"
-          fill="#FFD200"
-          stroke="#131313"
-          strokeWidth="5"
-          strokeLinejoin="miter"
-        />
-      </svg>
-
-      <svg
-        aria-hidden="true"
-        className="shape-wedge hidden lg:block pointer-events-none select-none absolute top-[46%] left-[-18px] w-24 h-28 xl:w-28 xl:h-32 z-0"
-        viewBox="0 0 120 140"
-        fill="none"
-      >
-        <path
-          d="M10 10C75 10 110 45 110 110L10 130V10Z"
-          fill="#FC7942"
-          stroke="#131313"
-          strokeWidth="5"
-        />
-      </svg>
-
+      {/* Subtle Luxury Architectural Grid Overlay (zero cartoon shapes) */}
       <div
         aria-hidden="true"
-        className="shape-rect hidden lg:block pointer-events-none select-none absolute bottom-32 right-[-20px] w-24 h-16 xl:w-28 xl:h-20 bg-[#7E91FF] border-[4px] border-[#131313] shadow-[5px_5px_0px_#131313] rotate-[-14deg] z-0"
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, #131313 1px, transparent 1px), linear-gradient(to bottom, #131313 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
+        }}
       />
 
-      {/* Custom Desktop Hover Cursor */}
+      {/* Soft Luminous Top Center Highlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-white/30 blur-[100px]"
+      />
+
+      {/* Custom Smooth-Follow Desktop Hover Cursor */}
       <div
         ref={cursorRef}
-        className={`project-cursor hidden lg:flex items-center justify-center w-20 h-20 rounded-full bg-[#131313] border-2 border-[#FFD200] text-[#FFD200] font-ui text-xs font-bold uppercase tracking-[0.14em] ${
+        className={`project-cursor hidden lg:flex items-center justify-center w-20 h-20 rounded-full bg-[#131313] border-2 border-[#FFD200] text-[#FFD200] font-ui text-xs font-bold uppercase tracking-[0.14em] shadow-xl ${
           cursorActive ? 'is-active' : ''
         }`}
         aria-hidden="true"
@@ -200,60 +222,55 @@ export default function CaseStudies({ onNavigate }) {
         View ↗
       </div>
 
-      <div className="site-container-narrow relative z-10">
-        <div className="text-center mb-14 sm:mb-20">
-          <p className="font-ui text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#131313] mb-4">
-            Selected Campaigns
-          </p>
-          <h2 className="section-heading">
-            <span className="split-line-outer">
-              <span className="split-line-inner cases-heading-line">CASE STUDIES</span>
+      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        {/* Perfectly Centered Luxury Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+          <div className="cases-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#131313] shadow-md mb-4">
+            <span className="w-2 h-2 rotate-45 bg-[#FFD200] inline-block" />
+            <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFD200]">
+              Selected Campaigns
             </span>
+          </div>
+
+          <h2 className="cases-header-item text-[clamp(2.4rem,4.5vw,3.75rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#131313]">
+            Case Studies
           </h2>
+
+          <p className="cases-header-item mt-4 text-[15px] sm:text-[17px] font-normal leading-[1.65] text-[#131313]/80 max-w-xl mx-auto">
+            Real campaigns engineered for measurable brand recall, viral reach, and commercial
+            return across India.
+          </p>
         </div>
 
-        {/* Asymmetric 2-Column Vertical Masonry Stack matching Unico Graphix */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <div className="space-y-12 lg:space-y-16">
-            {leftProjects.map((project) => (
-              <CaseCard
-                key={project.id}
-                project={project}
-                onOpen={setSelectedProject}
-                onHoverChange={setCursorActive}
-              />
-            ))}
-          </div>
-
-          <div className="space-y-12 lg:space-y-16 md:mt-20">
-            {rightProjects.map((project) => (
-              <CaseCard
-                key={project.id}
-                project={project}
-                onOpen={setSelectedProject}
-                onHoverChange={setCursorActive}
-              />
-            ))}
-          </div>
+        {/* Perfectly Aligned Equal-Height 2×2 Luxury Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+          {CASE_STUDIES.map((project) => (
+            <CaseCard
+              key={project.id}
+              project={project}
+              onOpen={setSelectedProject}
+              onHoverChange={setCursorActive}
+            />
+          ))}
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-16 sm:mt-20 text-center">
+        {/* Centered Luxury Pill CTA */}
+        <div className="mt-14 sm:mt-16 text-center">
           <a
             href="#contact"
             onClick={(e) => {
               e.preventDefault();
               onNavigate?.('#contact');
             }}
-            className="btn-brutal-white"
+            className="inline-flex items-center gap-3 rounded-full bg-[#131313] hover:bg-white text-[#FFD200] hover:text-[#131313] px-9 py-4 font-ui text-[12.5px] font-bold uppercase tracking-[0.16em] shadow-[0_14px_34px_rgba(19,19,19,0.22)] transition-all duration-300 hover:scale-[1.03]"
           >
-            View All Projects
-            <ArrowUpRight size={18} strokeWidth={2.5} className="btn-arrow" />
+            <span>View All Projects</span>
+            <ArrowUpRight size={17} strokeWidth={2.5} />
           </a>
         </div>
       </div>
 
-      {/* Case Study Quick-View Modal */}
+      {/* Luxury Case Study Quick-View Modal */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -263,17 +280,18 @@ export default function CaseStudies({ onNavigate }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[90] bg-[#131313]/75 backdrop-blur-[3px] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           >
             <motion.div
-              initial={{ opacity: 0, y: 28, scale: 0.96 }}
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.96 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl bg-white border-[3px] border-[#131313] shadow-[10px_10px_0px_#131313] overflow-hidden my-auto"
+              className="w-full max-w-3xl bg-white rounded-[24px] overflow-hidden my-auto shadow-2xl border border-[#131313]/15"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
             >
-              <div className="relative aspect-[16/9] w-full bg-[#131313] border-b-2 border-[#131313]">
+              <div className="relative aspect-[16/9] w-full bg-[#111111]">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.imageAlt}
@@ -283,18 +301,18 @@ export default function CaseStudies({ onNavigate }) {
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close case study details"
-                  className="absolute top-4 right-4 w-10 h-10 bg-white border-2 border-[#131313] shadow-[3px_3px_0px_#131313] flex items-center justify-center text-[#131313] hover:bg-[#FFD200] cursor-pointer"
+                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white text-[#131313] shadow-lg flex items-center justify-center hover:bg-[#FFD200] transition-colors cursor-pointer"
                 >
-                  <X size={20} strokeWidth={2.5} />
+                  <X size={19} strokeWidth={2.5} />
                 </button>
               </div>
 
               <div className="p-6 sm:p-9">
                 <div className="flex flex-wrap items-center gap-3 mb-4">
-                  <span className="bg-[#FFD200] border border-[#131313] px-2.5 py-1 font-ui text-[11px] font-bold uppercase tracking-[0.12em]">
+                  <span className="rounded-full bg-[#FFD200] text-[#131313] px-3 py-1 font-ui text-[11px] font-bold uppercase tracking-[0.12em]">
                     {selectedProject.category}
                   </span>
-                  <span className="bg-[#FC7942] border border-[#131313] px-2.5 py-1 font-ui text-[11px] font-bold uppercase tracking-[0.08em]">
+                  <span className="rounded-full bg-[#131313] text-[#FFD200] px-3 py-1 font-ui text-[11px] font-bold uppercase tracking-[0.08em]">
                     {selectedProject.impact}
                   </span>
                   <span className="font-ui text-xs font-bold text-[#69727D]">
@@ -302,10 +320,10 @@ export default function CaseStudies({ onNavigate }) {
                   </span>
                 </div>
 
-                <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-[#131313]">
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#131313]">
                   {selectedProject.title}
                 </h3>
-                <p className="mt-4 font-display text-base sm:text-lg leading-relaxed text-[#1F2124]">
+                <p className="mt-4 text-base sm:text-lg font-light leading-relaxed text-[#1F2124]/85">
                   {selectedProject.summary}
                 </p>
 
@@ -313,7 +331,7 @@ export default function CaseStudies({ onNavigate }) {
                   {selectedProject.deliverables.map((item) => (
                     <span
                       key={item}
-                      className="border border-[#131313] bg-[#FFFDF4] px-3 py-1.5 font-ui text-xs font-semibold text-[#131313]"
+                      className="rounded-full border border-[#131313]/15 bg-[#F9F8F5] px-3.5 py-1.5 text-xs font-semibold text-[#131313]"
                     >
                       {item}
                     </span>
@@ -328,10 +346,10 @@ export default function CaseStudies({ onNavigate }) {
                       setSelectedProject(null);
                       onNavigate?.('#contact');
                     }}
-                    className="btn-brutal-orange"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] px-7 py-3.5 font-ui text-xs font-bold uppercase tracking-[0.14em] transition-colors"
                   >
                     Start a Similar Campaign
-                    <ArrowUpRight size={17} strokeWidth={2.5} />
+                    <ArrowUpRight size={16} strokeWidth={2.5} />
                   </a>
                 </div>
               </div>

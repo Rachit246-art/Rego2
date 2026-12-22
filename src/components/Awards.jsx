@@ -49,7 +49,7 @@ export default function Awards() {
     >
       <div className="site-container-narrow">
         <div className="text-center mb-12 sm:mb-16">
-          <p className="font-ui text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FC7942] mb-4">
+          <p className="font-ui text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#B88200] mb-4">
             Recognition &amp; Milestones
           </p>
           <h2 className="section-heading">
@@ -79,7 +79,7 @@ export default function Awards() {
                   <h3 className="font-display text-lg font-bold leading-snug text-[#131313]">
                     {award.title}
                   </h3>
-                  <p className="award-category font-display text-sm font-semibold text-[#FC7942] transition-colors">
+                  <p className="award-category font-display text-sm font-semibold text-[#B88200] transition-colors">
                     {award.category}
                   </p>
                 </div>
@@ -91,7 +91,7 @@ export default function Awards() {
                   <span className="font-ui text-xs font-bold tracking-[0.14em] bg-[#131313] text-[#FFD200] px-2 py-0.5">
                     {award.year}
                   </span>
-                  <span className="award-category font-display text-[17px] font-semibold text-[#FC7942] transition-colors">
+                  <span className="award-category font-display text-[17px] font-semibold text-[#B88200] transition-colors">
                     {award.category}
                   </span>
                 </div>
@@ -110,7 +110,7 @@ export default function Awards() {
                 <ArrowUpRight
                   size={28}
                   strokeWidth={2.3}
-                  className="award-arrow text-[#FC7942] group-hover:text-[#131313] transition-all duration-300"
+                  className="award-arrow text-[#C99200] group-hover:text-[#131313] transition-all duration-300"
                 />
               </div>
             </div>

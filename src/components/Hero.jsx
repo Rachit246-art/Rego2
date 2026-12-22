@@ -1,217 +1,232 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Star } from 'lucide-react';
 import { HERO_MEDIA } from '../assets/assetsConfig';
-import { gsap, EASE_EDITORIAL, EASE_SMOOTH, prefersReducedMotion } from '../animations/gsapConfig';
 
-const HEADLINE_LINES = [
-  'Where brands get popular,',
-  'campaigns get viral,',
-  'and growth gets real.',
-];
+const GOOGLE_REVIEWS_URL =
+  'https://search.google.com/local/reviews?placeid=ChIJnQ9PkkAXrjsRY6JiCMG5KVo';
+const WHATSAPP_URL = 'https://wa.me/917411909493';
+
+function ArrowIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M 14 5.3417969 C 13.744125 5.3417969 13.487969 5.4412187 13.292969 5.6367188 L 13.207031 5.7226562 C 12.816031 6.1136563 12.816031 6.7467188 13.207031 7.1367188 L 17.070312 11 L 4 11 C 3.448 11 3 11.448 3 12 C 3 12.552 3.448 13 4 13 L 17.070312 13 L 13.207031 16.863281 C 12.816031 17.254281 12.816031 17.887344 13.207031 18.277344 L 13.292969 18.363281 C 13.683969 18.754281 14.317031 18.754281 14.707031 18.363281 L 20.363281 12.707031 C 20.754281 12.316031 20.754281 11.682969 20.363281 11.292969 L 14.707031 5.6367188 C 14.511531 5.4412187 14.255875 5.3417969 14 5.3417969 z" />
+    </svg>
+  );
+}
+
+function GoogleMark() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
+      <path
+        fill="#4285F4"
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+      />
+    </svg>
+  );
+}
+
+function WhatsAppMark() {
+  return (
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.92 11.92 0 0 0 5.85 1.5h.01c6.59 0 11.96-5.37 11.96-11.97 0-3.2-1.25-6.2-3.51-8.42ZM12.06 21.85h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.68.97.98-3.59-.24-.37a9.88 9.88 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c-.01 5.45-4.45 9.88-9.92 9.88Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+    </svg>
+  );
+}
+
+function Dodecahedron({ positionClass }) {
+  return (
+    <div className={`mil-animation ${positionClass}`} aria-hidden="true">
+      <div className="mil-dodecahedron">
+        {Array.from({ length: 12 }).map((_, i) => (
+          <div key={i} className="mil-pentagon">
+            {Array.from({ length: 5 }).map((__, j) => (
+              <div key={j} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Hero({ ready, onNavigate }) {
-  const sectionRef = useRef(null);
-  const videoRef = useRef(null);
-  const videoWrapRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)').matches : false
+  );
+  const [showFloating, setShowFloating] = useState(false);
 
   useEffect(() => {
-    if (!ready) return;
+    const mq = window.matchMedia('(max-width: 768px)');
+    const handleChange = (e) => setIsMobile(e.matches);
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
 
-    const ctx = gsap.context(() => {
-      const lines = sectionRef.current.querySelectorAll('.hero-split-line');
-      const sub = sectionRef.current.querySelector('.hero-subcopy');
-      const ctas = sectionRef.current.querySelectorAll('.hero-cta');
-      const videoFrame = videoWrapRef.current;
-      const videoEl = videoRef.current;
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setShowFloating(true);
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
-      if (prefersReducedMotion()) {
-        gsap.set([lines, sub, ctas], { y: 0, yPercent: 0, opacity: 1 });
-        if (videoFrame) gsap.set(videoFrame, { clipPath: 'inset(0% 0% 0% 0%)' });
-        return;
-      }
-
-      const tl = gsap.timeline({ defaults: { ease: EASE_EDITORIAL } });
-
-      tl.fromTo(
-        lines,
-        { yPercent: 112, opacity: 0.01 },
-        { yPercent: 0, opacity: 1, duration: 0.92, stagger: 0.09 },
-        0.05
-      )
-        .fromTo(
-          sub,
-          { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.72, ease: EASE_SMOOTH },
-          0.36
-        )
-        .fromTo(
-          ctas,
-          { x: -24, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.65, stagger: 0.1, ease: EASE_SMOOTH },
-          0.48
-        )
-        .fromTo(
-          videoFrame,
-          { clipPath: 'inset(100% 0% 0% 0%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.05, ease: EASE_EDITORIAL },
-          0.25
-        );
-
-      if (videoEl) {
-        tl.fromTo(
-          videoEl,
-          { scale: 1.12 },
-          { scale: 1, duration: 1.25, ease: EASE_SMOOTH },
-          0.25
-        );
-
-        gsap.to(videoEl, {
-          scale: 1.07,
-          yPercent: 4,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: videoFrame,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.8,
-          },
-        });
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [ready]);
-
-  const togglePlay = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      v.play().catch(() => {});
-      setIsPlaying(true);
-    } else {
-      v.pause();
-      setIsPlaying(false);
-    }
+  const handleLink = (e, href) => {
+    e.preventDefault();
+    onNavigate?.(href);
   };
 
-  const toggleMute = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = !v.muted;
-    setIsMuted(v.muted);
+  const openReviewPopup = () => {
+    const width = 600;
+    const height = 600;
+    const left = (window.screen.width - width) / 2;
+    const top = (window.screen.height - height) / 2;
+    window.open(
+      GOOGLE_REVIEWS_URL,
+      'GoogleReviews',
+      `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=yes`
+    );
   };
 
   return (
-    <section id="hero" ref={sectionRef} className="relative bg-white">
-      {/* Full-bleed Yellow Neo-Brutalist Hero Band */}
-      <div className="bg-[#FFD200] relative pt-32 sm:pt-36 md:pt-44 pb-36 sm:pb-48 md:pb-56">
-        <div className="site-container">
-          <div className="max-w-[1160px]">
-            <h1 className="font-display font-bold text-[#131313] text-[clamp(2.55rem,7.8vw,7.25rem)] leading-[1.01] tracking-[-0.028em]">
-              {HEADLINE_LINES.map((line) => (
-                <span key={line} className="split-line-outer">
-                  <span className="split-line-inner hero-split-line">{line}</span>
-                </span>
-              ))}
-            </h1>
+    <>
+      <section id="hero" className="mil-banner">
+        {/* Background Video — downloads only matching desktop or mobile source */}
+        <video
+          key={isMobile ? 'hero-mobile' : 'hero-desktop'}
+          className="mil-banner-video"
+          src={isMobile ? HERO_MEDIA.mobileVideoSrc : HERO_MEDIA.desktopVideoSrc}
+          poster={HERO_MEDIA.posterSrc}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label="Regortz hero background video"
+        />
 
-            <p className="hero-subcopy mt-7 sm:mt-9 max-w-[760px] font-display text-[clamp(1.0625rem,1.65vw,1.375rem)] leading-[1.68] text-[#131313] font-normal">
-              We&apos;re a fully integrated, AI-powered digital and creative agency that empowers
-              every brand to be relatable with sharp strategy, bold storytelling, and a fresh touch.
+        {/* Readability Scrim */}
+        <div className="mil-banner-scrim" aria-hidden="true" />
+
+        {/* 3D Rotating Wireframe Dodecahedrons (> 1400px) */}
+        <div className="mil-animation-frame" aria-hidden="true">
+          <Dodecahedron positionClass="mil-position-2" />
+          <Dodecahedron positionClass="mil-position-3" />
+        </div>
+
+        {/* Center-Left Foreground Content */}
+        <div className="mil-banner-inner">
+          <div className={`mil-banner-content ${ready ? '' : 'is-waiting'}`}>
+            <a
+              href="#contact"
+              onClick={(e) => handleLink(e, '#contact')}
+              style={{ textDecoration: 'none', color: 'inherit' }}
+            >
+              <h1 className="mil-banner-heading">
+                <span className="mil-heading-line">
+                  <span className="mil-thin">Bengaluru&apos;s Best </span>
+                  <strong>AI-Driven</strong>
+                </span>
+                <span className="mil-heading-line">
+                  <strong>Digital Marketing</strong>
+                  <span className="mil-thin"> Company.</span>
+                </span>
+              </h1>
+            </a>
+
+            <p className="mil-banner-desc">
+              At Regortz, we don&apos;t just market brands, we create success stories. Our
+              AI-powered digital marketing solutions help businesses scale rapidly by delivering
+              high-quality leads, brand recognition, and online dominance.
             </p>
 
-            <div className="mt-9 sm:mt-11 flex flex-wrap items-center gap-4 sm:gap-5">
+            <div className="mil-banner-actions">
               <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate?.('#contact');
-                }}
-                className="hero-cta btn-brutal-white"
+                href="#services"
+                onClick={(e) => handleLink(e, '#services')}
+                className="mil-button"
               >
-                Get Started
-                <ArrowUpRight size={18} strokeWidth={2.5} className="btn-arrow" />
+                <span>What we do</span>
+                <ArrowIcon />
               </a>
 
               <a
-                href="#services"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate?.('#services');
-                }}
-                className="hero-cta btn-brutal-orange"
+                href="#case-studies"
+                onClick={(e) => handleLink(e, '#case-studies')}
+                className="mil-link"
               >
-                About Us
+                <span>View works</span>
+                <ArrowIcon />
               </a>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Overlapping Cinematic Showreel Video */}
-      <div className="site-container relative z-10 -mt-24 sm:-mt-32 md:-mt-40">
-        <div
-          ref={videoWrapRef}
-          className="relative w-full aspect-video bg-[#131313] border-2 border-[#131313] shadow-[8px_8px_0px_#131313] md:shadow-[10px_10px_0px_#131313] overflow-hidden clip-reveal-media group"
-        >
-          <video
-            ref={videoRef}
-            src={HERO_MEDIA.videoSrc}
-            poster={HERO_MEDIA.posterSrc}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Regortz Creative Agency Showreel"
-            className="w-full h-full object-cover"
-          />
-
-          {/* Subtle legibility gradient along bottom edge */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#131313]/55 via-transparent to-[#131313]/15" />
-
-          {/* Showreel badge top-left */}
-          <div className="absolute top-4 left-4 sm:top-6 sm:left-6 inline-flex items-center gap-2 bg-[#FFD200] border-2 border-[#131313] shadow-[3px_3px_0px_#131313] px-3 py-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#FC7942] border border-[#131313] live-dot" />
-            <span className="font-ui text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#131313]">
-              Showreel 2026
-            </span>
-          </div>
-
-          {/* Interactive playback controls bottom-right */}
-          <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={togglePlay}
-              aria-label={isPlaying ? 'Pause showreel' : 'Play showreel'}
-              className="w-10 h-10 sm:w-11 sm:h-11 bg-white border-2 border-[#131313] shadow-[3px_3px_0px_#131313] flex items-center justify-center text-[#131313] hover:bg-[#FFD200] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer"
-            >
-              {isPlaying ? <Pause size={17} strokeWidth={2.5} /> : <Play size={17} strokeWidth={2.5} />}
+      {/* Floating Google Rating Card (revealed after 5s on desktop) */}
+      <AnimatePresence>
+        {showFloating && (
+          <motion.div
+            key="google-rating-card"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="rating-card"
+          >
+            <GoogleMark />
+            <div className="rating-info">
+              <h4>Google Rating</h4>
+              <div className="flex items-center gap-0.5 mt-0.5" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <Star
+                    key={idx}
+                    size={12}
+                    fill="#FF9800"
+                    color="#FF9800"
+                    strokeWidth={1.5}
+                  />
+                ))}
+              </div>
+              <small>5 Star Reviews</small>
+            </div>
+            <button type="button" onClick={openReviewPopup} className="google-button">
+              View
             </button>
-            <button
-              type="button"
-              onClick={toggleMute}
-              aria-label={isMuted ? 'Unmute showreel' : 'Mute showreel'}
-              className="w-10 h-10 sm:w-11 sm:h-11 bg-white border-2 border-[#131313] shadow-[3px_3px_0px_#131313] flex items-center justify-center text-[#131313] hover:bg-[#FFD200] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer"
-            >
-              {isMuted ? (
-                <VolumeX size={17} strokeWidth={2.5} />
-              ) : (
-                <Volume2 size={17} strokeWidth={2.5} />
-              )}
-            </button>
-          </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-          {/* Bottom-left caption */}
-          <div className="hidden sm:block absolute bottom-6 left-6 text-white">
-            <p className="font-editorial text-lg md:text-xl font-semibold tracking-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">
-              Integrated Campaigns · Films · CGI · Performance
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+      {/* Floating WhatsApp Button (revealed after 5s) */}
+      <AnimatePresence>
+        {showFloating && (
+          <motion.a
+            key="whatsapp-float"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Regortz on WhatsApp"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="whatsapp-float"
+          >
+            <WhatsAppMark />
+          </motion.a>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

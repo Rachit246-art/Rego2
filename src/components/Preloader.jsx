@@ -1,72 +1,64 @@
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { LOGOS } from '../assets/assetsConfig';
+import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../animations/gsapConfig';
 
 export default function Preloader({ onComplete }) {
-  const [visible, setVisible] = useState(() => !prefersReducedMotion());
-  const [progress, setProgress] = useState(0);
+  const preloaderRef = useRef(null);
+  const [hidden, setHidden] = useState(() => prefersReducedMotion());
 
   useEffect(() => {
-    if (!visible) {
+    if (hidden) {
       onComplete?.();
-      return;
+      return undefined;
     }
 
-    const start = performance.now();
-    const duration = 780;
-    let rafId;
+    // Trigger hero entrance right as preloader starts fading (87% of 6.15s ≈ 5.35s)
+    const heroTimer = window.setTimeout(() => {
+      onComplete?.();
+    }, 5350);
 
-    const tick = (now) => {
-      const elapsed = now - start;
-      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
-      setProgress(pct);
+    // Fallback safety timer in case animationend doesn't fire
+    const doneTimer = window.setTimeout(() => {
+      setHidden(true);
+    }, 6300);
 
-      if (elapsed < duration) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        setTimeout(() => {
-          setVisible(false);
-          onComplete?.();
-        }, 120);
-      }
+    return () => {
+      window.clearTimeout(heroTimer);
+      window.clearTimeout(doneTimer);
     };
+  }, [hidden, onComplete]);
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [visible, onComplete]);
+  const handleAnimationEnd = (e) => {
+    if (e.target === preloaderRef.current) {
+      setHidden(true);
+    }
+  };
+
+  if (hidden) {
+    return null;
+  }
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          key="preloader"
-          initial={{ y: 0 }}
-          exit={{ y: '-100%', transition: { duration: 0.72, ease: [0.76, 0, 0.24, 1] } }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FFD200] px-6 border-b-[3px] border-[#131313]"
-          aria-hidden="true"
-        >
-          <motion.img
-            src={LOGOS.hero}
-            alt="Regortz"
-            initial={{ opacity: 0, y: 18, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="h-12 sm:h-16 md:h-20 w-auto mb-8 select-none"
-          />
+    <div
+      ref={preloaderRef}
+      id="milPreloader"
+      className="mil-preloader"
+      onAnimationEnd={handleAnimationEnd}
+      aria-hidden="true"
+    >
+      <div className="mil-preloader-animation">
+        <div className="mil-pos-abs mil-animation-1">
+          <p className="mil-h3 mil-muted mil-thin">Pioneering</p>
+          <p className="mil-h3 mil-muted">Creative</p>
+          <p className="mil-h3 mil-muted mil-thin">Excellence</p>
+        </div>
 
-          <div className="w-56 sm:w-72 h-3 bg-white border-2 border-[#131313] shadow-[3px_3px_0px_#131313] overflow-hidden">
-            <div
-              className="h-full bg-[#131313] transition-[width] duration-75"
-              style={{ width: `${progress}%` }}
-            />
+        <div className="mil-pos-abs mil-animation-2">
+          <div className="mil-reveal-frame">
+            <p className="mil-reveal-box" />
+            <p className="mil-h3 mil-muted mil-thin">regortz.com</p>
           </div>
-
-          <p className="mt-4 font-ui text-xs font-bold tracking-[0.22em] uppercase text-[#131313]">
-            Loading Creative Engine — {progress}%
-          </p>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -1,82 +1,127 @@
-import { useState } from 'react';
-import { Facebook, Instagram, Linkedin, Sparkles, Youtube, Check } from 'lucide-react';
+import { ChevronUp, Facebook, Instagram, Linkedin, Mail, Navigation, Youtube } from 'lucide-react';
 import { BRAND, LOGOS } from '../assets/assetsConfig';
 
-const MARQUEE_PHRASES = [
-  'Everything is Content',
-  'Make Real Impact with Bold Strategy',
-  'AI-Powered Creative Performance',
+const GROWTH_AND_SOCIAL_LINKS = [
+  { label: 'Meta Ads', href: '#service-growth' },
+  { label: 'Google Ads', href: '#service-growth' },
+  { label: 'LinkedIn Ads', href: '#service-growth' },
+  { label: 'GPT / AI Ads', href: '#service-growth' },
+  { label: 'CRM Integration & Sales Tracking', href: '#service-growth' },
+  { label: 'Bulk WhatsApp & Bulk SMS', href: '#service-growth' },
+  { label: 'CGI Ads', href: '#service-social' },
+  { label: 'AI-Assisted Video Production', href: '#service-social' },
 ];
 
-const FOOTER_LINKS = [
-  { label: 'HOME', href: '#hero' },
-  { label: 'ABOUT', href: '#viral-factor' },
-  { label: 'SERVICES', href: '#services' },
-  { label: 'OUR WORK', href: '#case-studies' },
-  { label: 'CONTACT', href: '#contact' },
+const TECH_AND_CREATIVE_LINKS = [
+  { label: 'Single Page Site', href: '#service-tech' },
+  { label: 'Landing Pages', href: '#service-tech' },
+  { label: 'Websites & E-Commerce', href: '#service-tech' },
+  { label: 'Apps', href: '#service-tech' },
+  { label: 'CRMs & SaaS / Micro SaaS', href: '#service-tech' },
+  { label: 'Social Media & Branding', href: '#service-social' },
+  { label: 'Original Content Creation', href: '#service-social' },
+  { label: 'Content Creation / Handling', href: '#service-social' },
 ];
 
 const SOCIAL_ICON_MAP = {
   Facebook,
   Instagram,
-  YouTube: Youtube,
   LinkedIn: Linkedin,
+  YouTube: Youtube,
 };
 
-export default function Footer({ onNavigate }) {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+const FOOTER_STRIP_ITEMS = [
+  { text: 'REGO GROWTH', outline: false },
+  { text: 'EVERYTHING IS CONTENT', outline: true },
+  { text: 'REGO TECH', outline: false },
+  { text: 'AI-POWERED PERFORMANCE', outline: true },
+  { text: 'REGO SOCIAL', outline: false },
+  { text: 'BUILT IN BENGALURU', outline: true },
+];
 
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (!email.trim() || !email.includes('@')) return;
-    setSubscribed(true);
-    setEmail('');
+export default function Footer({ onNavigate }) {
+  const handleLink = (e, href) => {
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      onNavigate?.(href);
+    }
+  };
+
+  const scrollToTop = () => {
+    if (onNavigate) {
+      onNavigate('#hero');
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
-    <footer className="bg-white">
-      {/* Top Horizontal Yellow Marquee Ribbon */}
-      <div className="bg-[#FFD200] border-y-2 border-[#131313] py-4 sm:py-5 overflow-hidden">
+    <footer
+      className="relative bg-white pb-8"
+      style={{ fontFamily: "'Outfit', 'Satoshi', sans-serif" }}
+    >
+      {/* Luxury Liquid-Gold Floating Marquee Strip Before Footer */}
+      <div
+        className="marquee-pause-hover relative w-full overflow-hidden py-4 sm:py-5 border-y-2 border-[#131313] shadow-[0_12px_30px_rgba(19,19,19,0.08)]"
+        style={{
+          background: 'linear-gradient(90deg, #FFD200 0%, #FFE666 32%, #FFD200 68%, #EBB100 100%)',
+        }}
+        aria-hidden="true"
+      >
         <div className="marquee-wrapper">
           <div className="marquee-track" style={{ '--marquee-duration': '26s' }}>
-            {[...MARQUEE_PHRASES, ...MARQUEE_PHRASES, ...MARQUEE_PHRASES].map((phrase, idx) => (
-              <div
-                key={`fm-${idx}`}
-                className="flex items-center gap-6 sm:gap-8 pr-6 sm:pr-8 shrink-0"
-              >
-                <Sparkles size={22} strokeWidth={2.4} className="text-[#131313] fill-[#131313]" />
-                <span className="font-display text-[clamp(1.25rem,2.4vw,2rem)] font-bold tracking-[-0.03em] text-[#131313] whitespace-nowrap">
-                  {phrase}
-                </span>
-              </div>
-            ))}
+            {[...FOOTER_STRIP_ITEMS, ...FOOTER_STRIP_ITEMS, ...FOOTER_STRIP_ITEMS].map(
+              (item, idx) => (
+                <div
+                  key={`fst-${idx}`}
+                  className="flex items-center gap-6 sm:gap-8 pr-6 sm:pr-8 shrink-0"
+                >
+                  <img
+                    src={LOGOS.hero}
+                    alt=""
+                    className="h-6 sm:h-7 w-auto object-contain select-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.16)]"
+                  />
+                  <span className="inline-block w-2 h-2 rotate-45 bg-[#131313] shrink-0" />
+                  <span
+                    className={`text-[clamp(1.15rem,2vw,1.7rem)] font-extrabold uppercase tracking-[0.045em] leading-none whitespace-nowrap ${
+                      item.outline ? 'ribbon-outline-dark' : 'text-[#131313]'
+                    }`}
+                  >
+                    {item.text}
+                  </span>
+                  <span className="inline-block w-2 h-2 rotate-45 bg-[#131313] shrink-0" />
+                </div>
+              )
+            )}
           </div>
         </div>
       </div>
 
-      {/* Main 3-Column Footer Grid */}
-      <div className="site-container pt-20 sm:pt-24 pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1.15fr_1fr] gap-12 lg:gap-14 items-start">
-          {/* Column 1: Logo + Tagline + Social Circles */}
+      <div className="w-full max-w-[1220px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16">
+        {/* Exact 4-Column Layout matching reference */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.15fr] gap-10 lg:gap-10 items-start">
+          {/* Column 1: ABOUT REGORTZ */}
           <div>
+            <h3 className="text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] mb-4">
+              About Regortz
+            </h3>
+
             <a
               href="#hero"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate?.('#hero');
-              }}
-              className="inline-block"
+              onClick={(e) => handleLink(e, '#hero')}
+              className="inline-block mb-3"
               aria-label="Regortz Homepage"
             >
-              <img src={LOGOS.dark} alt="Regortz" className="h-12 sm:h-14 w-auto" />
+              <img src={LOGOS.dark} alt="Regortz" className="h-7 w-auto" />
             </a>
 
-            <p className="mt-6 font-display text-[17px] leading-[1.75] text-[#131313]/90 max-w-sm">
-              {BRAND.tagline}
+            <p className="text-[13.5px] leading-[1.7] text-[#3A3F47] max-w-[280px]">
+              Allow us to be the driving force behind your brand&apos;s rise to success. When it
+              comes to AI-driven growth, innovative web solutions, and bold creative campaigns, go
+              no further than Regortz.
             </p>
 
-            <div className="mt-7 flex items-center gap-3.5">
+            <div className="mt-5 flex items-center gap-2.5">
               {BRAND.socials.map((social) => {
                 const Icon = SOCIAL_ICON_MAP[social.name] || Instagram;
                 return (
@@ -86,114 +131,127 @@ export default function Footer({ onNavigate }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
-                    className="social-circle"
-                    style={{ backgroundColor: social.bg }}
+                    className="w-9 h-9 rounded-full border border-[#131313]/15 bg-white text-[#131313] hover:bg-[#131313] hover:text-[#FFD200] hover:border-[#131313] flex items-center justify-center transition-all duration-200"
                   >
-                    <Icon size={20} strokeWidth={2.1} className="text-white" />
+                    <Icon size={15} strokeWidth={2.1} />
                   </a>
                 );
               })}
             </div>
           </div>
 
-          {/* Column 2: Contact Info */}
-          <div className="lg:pl-8">
-            <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#131313]">
-              Contact info
+          {/* Column 2: REGO GROWTH & SOCIAL */}
+          <div>
+            <h3 className="text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] mb-4">
+              Growth &amp; Social
             </h3>
 
-            <p className="mt-5 font-display text-[17px] leading-[1.75] text-[#131313]/90 max-w-sm">
-              {BRAND.address}
-            </p>
+            <ul className="space-y-2.5">
+              {GROWTH_AND_SOCIAL_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleLink(e, item.href)}
+                    className="group inline-flex items-center gap-2 text-[13.5px] text-[#3A3F47] hover:text-[#131313] transition-colors"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="text-[10px] text-[#131313]/70 group-hover:text-[#C99200] group-hover:translate-x-0.5 transition-all"
+                    >
+                      &#9656;
+                    </span>
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div className="mt-5 space-y-2">
+          {/* Column 3: OUR SERVICES */}
+          <div>
+            <h3 className="text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] mb-4">
+              Our Services
+            </h3>
+
+            <ul className="space-y-2.5">
+              {TECH_AND_CREATIVE_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleLink(e, item.href)}
+                    className="group inline-flex items-center gap-2 text-[13.5px] text-[#3A3F47] hover:text-[#131313] transition-colors"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="text-[10px] text-[#131313]/70 group-hover:text-[#C99200] group-hover:translate-x-0.5 transition-all"
+                    >
+                      &#9656;
+                    </span>
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: CONTACT + Compact Map Embed */}
+          <div>
+            <h3 className="text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] mb-4">
+              Contact
+            </h3>
+
+            <div className="pb-3 border-b border-[#131313]/12">
               <a
                 href={`mailto:${BRAND.email}`}
-                className="block font-display text-[17px] font-semibold text-[#131313] hover:text-[#FC7942] transition-colors"
+                className="inline-flex items-center gap-2.5 text-[13.5px] font-medium text-[#131313] hover:text-[#B88200] transition-colors"
               >
-                {BRAND.email}
-              </a>
-              <a
-                href={BRAND.phoneHref}
-                className="block font-display text-[17px] font-semibold text-[#131313] hover:text-[#FC7942] transition-colors"
-              >
-                {BRAND.phoneDisplay}
+                <Mail size={15} strokeWidth={2.2} className="text-[#C99200] shrink-0" />
+                <span>{BRAND.email}</span>
               </a>
             </div>
-          </div>
 
-          {/* Column 3: Newsletter Subscribe */}
-          <div>
-            <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#131313]">
-              Subscribe newsletter
-            </h3>
-            <p className="mt-3 font-display text-[15px] text-[#1F2124]/75">
-              Monthly creative teardowns, ad playbooks, and campaign drops.
-            </p>
-
-            {subscribed ? (
-              <div className="mt-5 inline-flex items-center gap-2.5 bg-[#FFD200] border-2 border-[#131313] shadow-[4px_4px_0px_#131313] px-5 py-3.5 font-ui text-sm font-bold text-[#131313]">
-                <Check size={18} strokeWidth={2.8} />
-                Subscribed — welcome aboard!
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="mt-5 space-y-4">
-                <label htmlFor="newsletter-email" className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  className="w-full h-[60px] bg-white text-[#212529] font-ui text-[16px] px-5 border-2 border-[#131313] rounded-[4px] shadow-[4px_4px_0px_#131313] outline-none focus:bg-[#FFFDF4] transition-colors"
+            <div className="mt-3.5 flex items-start gap-2.5">
+              <Navigation
+                size={14}
+                strokeWidth={2.2}
+                className="text-[#C99200] shrink-0 mt-1"
+                aria-hidden="true"
+              />
+              <div className="w-full rounded-[10px] overflow-hidden border border-[#131313]/12 shadow-sm bg-[#F4F3EE]">
+                <iframe
+                  title="Regortz Bengaluru Office Map"
+                  src={BRAND.mapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-[136px] border-0 grayscale-[20%] hover:grayscale-0 transition-all duration-300"
                 />
-                <button type="submit" className="btn-brutal-orange">
-                  Subscribe
-                </button>
-              </form>
-            )}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Navigation & Legal Divider */}
-        <div className="mt-16 sm:mt-20 pt-7 border-b-2 border-[#131313] pb-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-x-7 gap-y-2.5">
-            {FOOTER_LINKS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate?.(item.href);
-                }}
-                className="font-ui text-[14px] font-semibold uppercase tracking-[0.04em] text-[#131313] hover:text-[#FC7942] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-ui text-[13px] font-semibold uppercase tracking-[0.04em] text-[#131313]/75">
-            <a href="#contact" onClick={(e) => { e.preventDefault(); onNavigate?.('#contact'); }} className="hover:text-[#FC7942] transition-colors">
-              Terms &amp; Conditions
+        {/* Bottom Divider & Centered Copyright Bar */}
+        <div className="mt-12 pt-6 border-t border-[#131313]/10 flex flex-col sm:flex-row items-center justify-center gap-3 relative">
+          <p className="text-[13px] text-[#4A4F57] text-center">
+            Copyright &copy; {new Date().getFullYear()} {BRAND.fullName} | All Rights Reserved |{' '}
+            <a
+              href="#hero"
+              onClick={(e) => handleLink(e, '#hero')}
+              className="text-[#B88200] font-semibold underline underline-offset-4 hover:text-[#131313] transition-colors"
+            >
+              Sitemap
             </a>
-            <a href="#contact" onClick={(e) => { e.preventDefault(); onNavigate?.('#contact'); }} className="hover:text-[#FC7942] transition-colors">
-              Privacy Policy
-            </a>
-          </div>
-        </div>
+          </p>
 
-        {/* Copyright */}
-        <div className="pt-6 pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-          <p className="font-display text-[15px] text-[#131313]">
-            &copy; {new Date().getFullYear()} {BRAND.fullName}. All Rights Reserved.
-          </p>
-          <p className="font-ui text-xs uppercase tracking-[0.14em] text-[#69727D]">
-            Crafted in Bengaluru
-          </p>
+          {/* Subtle Back-to-Top button aligned cleanly inside footer bar */}
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="sm:absolute sm:right-0 w-9 h-9 rounded-full border border-[#131313]/15 bg-white hover:bg-[#FFD200] text-[#131313] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <ChevronUp size={16} strokeWidth={2.4} />
+          </button>
         </div>
       </div>
     </footer>

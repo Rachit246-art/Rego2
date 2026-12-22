@@ -8,6 +8,8 @@ import logoLight from './images/logo-light.png';
 
 import showreelPoster from './images/showreel-poster.webp';
 import showreelVideo from './videos/showreel.mp4';
+import heroDesktopVideo from './Hero_section-videos/video.mp4';
+import heroMobileVideo from './Hero_section-videos/Regortz Mobile.MP4';
 
 import caseTransit from './images/case-transit.webp';
 import caseSocial from './images/case-social.webp';
@@ -71,9 +73,46 @@ export const LOGOS = {
 };
 
 export const HERO_MEDIA = {
+  desktopVideoSrc: heroDesktopVideo,
+  mobileVideoSrc: heroMobileVideo,
+  posterSrc: showreelPoster,
+};
+
+export const SHOWREEL_MEDIA = {
   videoSrc: showreelVideo,
   posterSrc: showreelPoster,
 };
+
+export const MILESTONES = [
+  {
+    id: 'years',
+    value: 10,
+    suffix: '+',
+    label: 'Years in Business',
+    tone: 'coral',
+  },
+  {
+    id: 'team',
+    value: 35,
+    suffix: '+',
+    label: 'Team Members',
+    tone: 'cyan',
+  },
+  {
+    id: 'clients',
+    value: 1000,
+    suffix: '+',
+    label: 'Clients Served',
+    tone: 'coral',
+  },
+  {
+    id: 'reviews',
+    value: 450,
+    suffix: '+',
+    label: 'Google Reviews',
+    tone: 'cyan',
+  },
+];
 
 export const VIRAL_REELS = [
   {
@@ -122,72 +161,61 @@ export const VIRAL_REELS = [
 
 export const SERVICES = [
   {
-    id: 'social',
+    id: 'growth',
     number: '01',
-    title: 'Social Media & Digital Marketing',
+    title: 'REGO GROWTH',
     description:
-      "We scale your brand's reach, authority, and revenue through AI-backed media strategy, viral content systems, and full-funnel digital execution.",
+      'AI-driven acquisition funnels, paid media precision, and automated outreach built to multiply qualified leads and revenue.',
     items: [
-      'Performance Marketing (Google & Meta)',
-      'Search Engine Optimization (SEO)',
-      'Social Media Management',
-      'Influencer & Creator Campaigns',
-      'Content Strategy & Media Buying',
+      'Meta Ads',
+      'Google Ads',
+      'LinkedIn Ads',
+      'GPT / AI Ads',
+      'CRM Integration',
+      'Sales Tracking',
+      'Bulk WhatsApp',
+      'Bulk SMS',
     ],
     image: serviceSocial,
-    imageAlt: 'Smartphones displaying social campaigns over yellow and coral studio blocks',
-    href: '#case-studies',
-  },
-  {
-    id: 'studio',
-    number: '02',
-    title: 'Studio & Video Production',
-    description:
-      'From scroll-stopping short reels to flagship brand films and CGI launches, our integrated production crew handles concept, shoot, and post end-to-end.',
-    items: [
-      'Brand Films & Ad Films',
-      'TV Commercials (TVCs)',
-      'Short-Form Reel Campaigns',
-      'CGI / VFX Product Reveals',
-      '2D / 3D Motion Graphics',
-    ],
-    image: serviceStudio,
-    imageAlt: 'Behind the scenes commercial cinema camera lighting rig in studio',
-    href: '#case-studies',
+    imageAlt: 'Smartphones showcasing Rego Growth paid ads and campaign performance',
+    href: '#portfolio',
   },
   {
     id: 'tech',
-    number: '03',
-    title: 'Technology & Web Development',
+    number: '02',
+    title: 'REGO TECH',
     description:
-      'High-converting websites, smart marketing automation, and custom AI experiences engineered to turn every campaign click into measurable growth.',
+      'High-converting sites, custom SaaS products, and intelligent platforms engineered for speed, scale, and seamless UX.',
     items: [
-      'Conversion-First Web Development',
-      'E-Commerce & Custom Web Apps',
-      'CRM & Funnel Automation',
-      'Custom AI Chatbots & Assistants',
-      'Interactive AR & 3D Experiences',
+      'Single Page Site',
+      'Landing Pages',
+      'Websites',
+      'Apps',
+      'CRMs',
+      'SaaS / Micro SaaS',
+      'E-Commerce Sites',
     ],
     image: serviceTech,
-    imageAlt: 'Modern studio desk with display and laptop showing geometric grid web interfaces',
-    href: '#contact',
+    imageAlt: 'Modern studio desk showcasing Rego Tech web, app, and SaaS architecture',
+    href: '#portfolio',
   },
   {
-    id: 'design',
-    number: '04',
-    title: 'Creative Design & Branding',
+    id: 'social',
+    number: '03',
+    title: 'REGO SOCIAL',
     description:
-      'Distinctive visual identities, packaging systems, and bold campaign key visuals crafted to make your brand instantly recognizable across every touchpoint.',
+      'Bold brand storytelling, scroll-stopping CGI ads, and AI-assisted video production crafted to dominate every feed.',
     items: [
-      'Brand Identity Systems',
-      'Packaging & Print Collateral',
-      'Campaign Key Visuals & Posters',
-      'Interactive Pitch Decks',
-      'Custom Typography & Iconography',
+      'Social Media',
+      'Branding',
+      'Original Content Creation',
+      'Content Creation / Handling',
+      'CGI Ads',
+      'AI-Assisted Video Production',
     ],
-    image: serviceDesign,
-    imageAlt: 'Overhead brand identity stationery and packaging flat-lay in yellow, coral, and black',
-    href: '#case-studies',
+    image: serviceStudio,
+    imageAlt: 'Behind-the-scenes commercial film studio representing Rego Social production',
+    href: '#portfolio',
   },
 ];
 

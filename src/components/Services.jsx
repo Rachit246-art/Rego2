@@ -1,14 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, Clapperboard, Code2, Palette, Share2 } from 'lucide-react';
+import { ArrowUpRight, Clapperboard, Code2, TrendingUp } from 'lucide-react';
 import { SERVICES } from '../assets/assetsConfig';
 import { gsap, EASE_EDITORIAL, prefersReducedMotion } from '../animations/gsapConfig';
-import { animateClipReveal, animateSplitLines } from '../animations/scrollAnimations';
+import { animateClipReveal } from '../animations/scrollAnimations';
 
 const ICON_MAP = {
-  social: Share2,
-  studio: Clapperboard,
+  growth: TrendingUp,
   tech: Code2,
-  design: Palette,
+  social: Clapperboard,
 };
 
 export default function Services({ onNavigate }) {
@@ -16,65 +15,55 @@ export default function Services({ onNavigate }) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const headingLines = sectionRef.current.querySelectorAll('.services-heading-line');
-      animateSplitLines(headingLines, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 82%',
-          once: true,
-        },
-      });
+      if (!prefersReducedMotion()) {
+        gsap.fromTo(
+          '.services-header-item',
+          { y: 26, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.08,
+            ease: EASE_EDITORIAL,
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 84%',
+              once: true,
+            },
+          }
+        );
+      }
 
-      const cards = sectionRef.current.querySelectorAll('.service-card');
-      cards.forEach((card) => {
+      const cards = sectionRef.current.querySelectorAll('.luxury-service-card');
+      cards.forEach((card, idx) => {
         const media = card.querySelector('.service-media-reveal');
-        const listItems = card.querySelectorAll('.service-list-item');
-
         if (media) {
           animateClipReveal(media, {
             trigger: card,
-            start: 'top 84%',
-            duration: 0.95,
+            start: 'top 86%',
+            duration: 0.9,
             direction: 'up',
-            scaleFrom: 1.1,
+            scaleFrom: 1.08,
           });
         }
 
         if (!prefersReducedMotion()) {
           gsap.fromTo(
             card,
-            { y: 42, opacity: 0 },
+            { y: 36, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.78,
+              duration: 0.72,
+              delay: (idx % 3) * 0.08,
               ease: EASE_EDITORIAL,
               scrollTrigger: {
                 trigger: card,
-                start: 'top 86%',
+                start: 'top 88%',
                 once: true,
               },
             }
           );
-
-          if (listItems.length) {
-            gsap.fromTo(
-              listItems,
-              { x: -16, opacity: 0 },
-              {
-                x: 0,
-                opacity: 1,
-                duration: 0.5,
-                stagger: 0.06,
-                ease: 'power3.out',
-                scrollTrigger: {
-                  trigger: card,
-                  start: 'top 76%',
-                  once: true,
-                },
-              }
-            );
-          }
         }
       });
     }, sectionRef);
@@ -86,83 +75,130 @@ export default function Services({ onNavigate }) {
     <section
       id="services"
       ref={sectionRef}
-      className="bg-white py-20 sm:py-28 md:py-32"
+      aria-label="Our Amazing Services"
+      className="relative bg-white py-20 sm:py-24 md:py-28 overflow-x-clip"
+      style={{ fontFamily: "'Outfit', 'Satoshi', sans-serif" }}
     >
-      <div className="site-container-narrow">
-        <div className="text-center mb-14 sm:mb-20">
-          <p className="font-ui text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FC7942] mb-4">
-            What We Do Best
-          </p>
-          <h2 className="section-heading">
-            <span className="split-line-outer">
-              <span className="split-line-inner services-heading-line">OUR AMAZING SERVICES</span>
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+        {/* Perfectly Centered Luxury Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+          <div className="services-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/15 bg-[#FFFDF4] shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
+            <span className="w-2 h-2 rotate-45 bg-[#FFD200] border border-[#131313]/40 inline-block" />
+            <span className="font-ui text-[11px] font-bold uppercase tracking-[0.24em] text-[#131313]">
+              What We Do Best
             </span>
+          </div>
+
+          <h2 className="services-header-item text-[clamp(2.25rem,4vw,3.35rem)] font-bold tracking-[-0.025em] leading-[1.1] text-[#131313]">
+            <span className="font-light text-[#131313]">Our Amazing </span>
+            <span className="luxury-gold-text font-extrabold">Services</span>
           </h2>
+
+          <p className="services-header-item mt-4 text-[15px] sm:text-[17px] font-light leading-[1.65] text-[#1F2124]/70 max-w-xl mx-auto">
+            Full-spectrum creative, production, technology, and AI-driven marketing built to turn
+            ambitious brands into market leaders.
+          </p>
         </div>
 
-        {/* Unico-faithful 2x2 Neo-Brutalist Grid with natural card heights */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-start">
+        {/* Equal-Height Perfectly Aligned 3-Column Luxury Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 xl:gap-8 items-stretch">
           {SERVICES.map((service, idx) => {
-            const Icon = ICON_MAP[service.id] || Share2;
+            const Icon = ICON_MAP[service.id] || TrendingUp;
+            const isGold = idx % 2 === 0;
+
             return (
               <article
                 id={`service-${service.id}`}
                 key={service.id}
-                className={`service-card group overflow-hidden flex flex-col ${
-                  idx % 2 === 1 ? 'md:mt-10' : ''
-                }`}
+                className="luxury-service-card group h-full flex flex-col bg-white rounded-[22px] border border-[#131313]/12 shadow-[0_14px_38px_rgba(19,19,19,0.06)] hover:shadow-[0_26px_58px_rgba(19,19,19,0.12)] hover:border-[#FFD200]/90 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
               >
-                {/* Clip-path Revealed Service Visual */}
-                <div className="service-media-reveal clip-reveal-media relative aspect-[16/10] w-full border-b-2 border-[#131313] bg-[#131313]">
+                {/* Top Full-Bleed 16:10 Visual */}
+                <div className="service-media-reveal clip-reveal-media relative aspect-[16/10] w-full bg-[#111111] overflow-hidden shrink-0">
                   <img
                     src={service.image}
                     alt={service.imageAlt}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <span className="absolute top-4 right-4 bg-[#FFD200] border-2 border-[#131313] shadow-[3px_3px_0px_#131313] px-2.5 py-1 font-ui text-xs font-bold tracking-[0.14em] text-[#131313]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10"
+                  />
+
+                  {/* Minimal Number Pill */}
+                  <span className="absolute top-4 left-4 rounded-full bg-black/75 backdrop-blur-md border border-white/25 px-3.5 py-1 font-ui text-[11px] font-bold tracking-[0.16em] text-[#FFD200]">
                     {service.number}
                   </span>
                 </div>
 
-                {/* Card Body */}
-                <div className="p-7 sm:p-9">
-                  {/* Top-left 72px/80px yellow circular icon badge */}
-                  <div className="w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-full bg-[#FFD200] border-2 border-[#131313] shadow-[3px_3px_0px_#131313] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:-rotate-6">
-                    <Icon size={30} strokeWidth={2.2} className="text-[#131313]" />
+                {/* Equal-Height Card Body */}
+                <div className="flex-1 flex flex-col p-6 sm:p-7 xl:p-8">
+                  {/* Inline Sculpted Icon + Title Row */}
+                  <div className="flex items-center gap-3.5 min-h-[56px]">
+                    <div
+                      className={`w-12 h-12 sm:w-13 sm:h-13 rounded-full shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
+                        isGold
+                          ? 'milestone-orb-gold text-[#141108]'
+                          : 'milestone-orb-coral text-[#FFD200]'
+                      }`}
+                    >
+                      <Icon size={21} strokeWidth={2.2} />
+                    </div>
+
+                    <h3 className="text-[1.35rem] xl:text-[1.5rem] font-extrabold tracking-[0.01em] leading-[1.15] text-[#131313] uppercase">
+                      {service.title}
+                    </h3>
                   </div>
 
-                  <h3 className="font-editorial text-[clamp(1.55rem,2.3vw,1.9rem)] font-semibold leading-[1.26] text-[#131313]">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-4 font-display text-[17px] leading-[1.7] text-[#131313]/85">
+                  {/* Description */}
+                  <p className="mt-4 text-[14.5px] sm:text-[15px] font-light leading-[1.65] text-[#1F2124]/75">
                     {service.description}
                   </p>
 
-                  <ul className="mt-6 space-y-2.5 border-t border-[#131313]/15 pt-5">
+                  {/* Clean Deliverable List */}
+                  <ul className="mt-5 pt-5 border-t border-[#131313]/10 space-y-2.5 flex-1">
                     {service.items.map((item) => (
                       <li
                         key={item}
-                        className="service-list-item flex items-center gap-3 font-display text-[16px] font-medium text-[#131313]"
+                        className="flex items-center gap-2.5 text-[14.5px] font-medium text-[#131313]/90"
                       >
-                        <span className="w-2 h-2 bg-[#FC7942] border border-[#131313] shrink-0" />
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                            isGold ? 'bg-[#D99B00]' : 'bg-[#131313]'
+                          }`}
+                        />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="mt-8">
+                  {/* Aligned Bottom Action Footer */}
+                  <div className="mt-7 pt-5 border-t border-[#131313]/10 flex items-center justify-between gap-4">
                     <a
                       href={service.href}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate?.(service.href);
                       }}
-                      className="text-link-cta"
+                      className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.16em] text-[#131313] group-hover:text-[#C87D00] transition-colors"
                     >
                       See Our Work
-                      <ArrowUpRight size={17} strokeWidth={2.6} className="btn-arrow" />
+                    </a>
+
+                    <a
+                      href={service.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate?.(service.href);
+                      }}
+                      aria-label={`Explore ${service.title}`}
+                      className="w-10 h-10 rounded-full bg-[#131313] text-[#FFD200] flex items-center justify-center group-hover:bg-[#FFD200] group-hover:text-[#131313] transition-all duration-300 group-hover:scale-105"
+                    >
+                      <ArrowUpRight
+                        size={17}
+                        strokeWidth={2.5}
+                        className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
                     </a>
                   </div>
                 </div>

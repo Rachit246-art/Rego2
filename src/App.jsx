@@ -7,11 +7,21 @@ import { refreshScrollTriggers } from './animations/scrollAnimations';
 import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ShowreelOverlap from './components/ShowreelOverlap';
+import Milestones from './components/Milestones';
+import PartnerBadges from './components/PartnerBadges';
 import BrandShowcase from './components/BrandShowcase';
-import ViralFactor from './components/ViralFactor';
+import QuoteBanner from './components/QuoteBanner';
+import WhyChooseUs from './components/WhyChooseUs';
+import PortfolioGrid from './components/PortfolioGrid';
 import Services from './components/Services';
+import SocialPlatforms from './components/SocialPlatforms';
+import AuditBanner from './components/AuditBanner';
+import CreativeCampaigns from './components/CreativeCampaigns';
+import TeamSection from './components/TeamSection';
+import FaqSection from './components/FaqSection';
+import Testimonials from './components/Testimonials';
 import CaseStudies from './components/CaseStudies';
-import Awards from './components/Awards';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -76,11 +86,22 @@ export default function App() {
 
         <main>
           <Hero ready={heroReady} onNavigate={handleNavigate} />
-          <BrandShowcase />
-          <ViralFactor />
+          <ShowreelOverlap />
+          <Milestones />
+          <PartnerBadges />
+          <PortfolioGrid onNavigate={handleNavigate} />
           <Services onNavigate={handleNavigate} />
           <CaseStudies onNavigate={handleNavigate} />
-          <Awards />
+          <BrandShowcase />
+          <QuoteBanner onNavigate={handleNavigate} />
+          <WhyChooseUs onNavigate={handleNavigate} />
+          <SocialPlatforms />
+          <AuditBanner onNavigate={handleNavigate} />
+          <CreativeCampaigns onNavigate={handleNavigate} />
+          <TeamSection onNavigate={handleNavigate} />
+          <FaqSection onNavigate={handleNavigate} />
+          <QuoteBanner id="quote-cta-bottom" onNavigate={handleNavigate} />
+          <Testimonials />
           <Contact />
         </main>
 
