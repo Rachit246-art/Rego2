@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Clapperboard, Code2, TrendingUp } from 'lucide-react';
 import { SERVICES } from '../assets/assetsConfig';
-import { gsap, EASE_EDITORIAL, prefersReducedMotion } from '../animations/gsapConfig';
+import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
 import { animateClipReveal } from '../animations/scrollAnimations';
 
 const ICON_MAP = {
@@ -18,17 +18,18 @@ export default function Services({ onNavigate }) {
       if (!prefersReducedMotion()) {
         gsap.fromTo(
           '.services-header-item',
-          { y: 26, opacity: 0 },
+          { y: 14, opacity: 0.2 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.72,
-            stagger: 0.08,
+            duration: 0.38,
+            stagger: 0.03,
             ease: EASE_EDITORIAL,
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 84%',
+              start: REVEAL_START,
               once: true,
+              fastScrollEnd: true,
             },
           }
         );
@@ -40,27 +41,28 @@ export default function Services({ onNavigate }) {
         if (media) {
           animateClipReveal(media, {
             trigger: card,
-            start: 'top 86%',
-            duration: 0.9,
+            start: REVEAL_START,
+            duration: 0.44,
             direction: 'up',
-            scaleFrom: 1.08,
+            scaleFrom: 1.04,
           });
         }
 
         if (!prefersReducedMotion()) {
           gsap.fromTo(
             card,
-            { y: 36, opacity: 0 },
+            { y: 18, opacity: 0.2 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.72,
-              delay: (idx % 3) * 0.08,
+              duration: 0.4,
+              delay: (idx % 3) * 0.035,
               ease: EASE_EDITORIAL,
               scrollTrigger: {
                 trigger: card,
-                start: 'top 88%',
+                start: REVEAL_START,
                 once: true,
+                fastScrollEnd: true,
               },
             }
           );
@@ -76,12 +78,12 @@ export default function Services({ onNavigate }) {
       id="services"
       ref={sectionRef}
       aria-label="Our Amazing Services"
-      className="relative bg-white py-20 sm:py-24 md:py-28 overflow-x-clip"
+      className="relative bg-white py-14 sm:py-24 md:py-28 overflow-x-clip"
       style={{ fontFamily: "'Outfit', 'Satoshi', sans-serif" }}
     >
-      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10">
         {/* Perfectly Centered Luxury Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <div className="services-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/15 bg-[#FFFDF4] shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
             <span className="w-2 h-2 rotate-45 bg-[#FFD200] border border-[#131313]/40 inline-block" />
             <span className="font-ui text-[11px] font-bold uppercase tracking-[0.24em] text-[#131313]">
@@ -89,19 +91,19 @@ export default function Services({ onNavigate }) {
             </span>
           </div>
 
-          <h2 className="services-header-item text-[clamp(2.25rem,4vw,3.35rem)] font-bold tracking-[-0.025em] leading-[1.1] text-[#131313]">
+          <h2 className="services-header-item text-[clamp(1.85rem,4vw,3.35rem)] font-bold tracking-[-0.025em] leading-[1.1] text-[#131313]">
             <span className="font-light text-[#131313]">Our Amazing </span>
             <span className="luxury-gold-text font-extrabold">Services</span>
           </h2>
 
-          <p className="services-header-item mt-4 text-[15px] sm:text-[17px] font-light leading-[1.65] text-[#1F2124]/70 max-w-xl mx-auto">
+          <p className="services-header-item mt-3.5 sm:mt-4 text-[14.5px] sm:text-[17px] font-light leading-[1.65] text-[#1F2124]/70 max-w-xl mx-auto">
             Full-spectrum creative, production, technology, and AI-driven marketing built to turn
             ambitious brands into market leaders.
           </p>
         </div>
 
         {/* Equal-Height Perfectly Aligned 3-Column Luxury Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 xl:gap-8 items-stretch">
+        <div className="grid grid-cols-1 max-w-xl mx-auto lg:max-w-none lg:grid-cols-3 gap-6 sm:gap-7 xl:gap-8 items-stretch">
           {SERVICES.map((service, idx) => {
             const Icon = ICON_MAP[service.id] || TrendingUp;
             const isGold = idx % 2 === 0;
@@ -117,7 +119,7 @@ export default function Services({ onNavigate }) {
                   <img
                     src={service.image}
                     alt={service.imageAlt}
-                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div
@@ -132,35 +134,35 @@ export default function Services({ onNavigate }) {
                 </div>
 
                 {/* Equal-Height Card Body */}
-                <div className="flex-1 flex flex-col p-6 sm:p-7 xl:p-8">
+                <div className="flex-1 flex flex-col p-5 sm:p-7 xl:p-8">
                   {/* Inline Sculpted Icon + Title Row */}
-                  <div className="flex items-center gap-3.5 min-h-[56px]">
+                  <div className="flex items-center gap-3 sm:gap-3.5 min-h-[48px] sm:min-h-[56px]">
                     <div
-                      className={`w-12 h-12 sm:w-13 sm:h-13 rounded-full shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
+                      className={`w-11 h-11 sm:w-13 sm:h-13 rounded-full shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
                         isGold
                           ? 'milestone-orb-gold text-[#141108]'
                           : 'milestone-orb-coral text-[#FFD200]'
                       }`}
                     >
-                      <Icon size={21} strokeWidth={2.2} />
+                      <Icon size={20} strokeWidth={2.2} />
                     </div>
 
-                    <h3 className="text-[1.35rem] xl:text-[1.5rem] font-extrabold tracking-[0.01em] leading-[1.15] text-[#131313] uppercase">
+                    <h3 className="text-[1.18rem] sm:text-[1.35rem] xl:text-[1.5rem] font-extrabold tracking-[0.01em] leading-[1.15] text-[#131313] uppercase">
                       {service.title}
                     </h3>
                   </div>
 
                   {/* Description */}
-                  <p className="mt-4 text-[14.5px] sm:text-[15px] font-light leading-[1.65] text-[#1F2124]/75">
+                  <p className="mt-3.5 sm:mt-4 text-[14px] sm:text-[15px] font-light leading-[1.65] text-[#1F2124]/75">
                     {service.description}
                   </p>
 
                   {/* Clean Deliverable List */}
-                  <ul className="mt-5 pt-5 border-t border-[#131313]/10 space-y-2.5 flex-1">
+                  <ul className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-[#131313]/10 space-y-2 sm:space-y-2.5 flex-1">
                     {service.items.map((item) => (
                       <li
                         key={item}
-                        className="flex items-center gap-2.5 text-[14.5px] font-medium text-[#131313]/90"
+                        className="flex items-center gap-2.5 text-[13.5px] sm:text-[14.5px] font-medium text-[#131313]/90"
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full shrink-0 ${

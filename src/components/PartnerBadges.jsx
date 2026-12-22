@@ -295,16 +295,16 @@ export default function PartnerBadges() {
   return (
     <section
       aria-label="Certified Partners and Recognition"
-      className="relative bg-white py-5 sm:py-6 border-y border-[#131313]/10 overflow-hidden"
+      className="relative bg-white py-6 sm:py-7 border-y border-[#131313]/10 overflow-hidden"
     >
       {/* Soft edge fade masks for seamless floating glide */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white to-transparent z-10"
+        className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-28 bg-gradient-to-r from-white to-transparent z-10"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white to-transparent z-10"
+        className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-28 bg-gradient-to-l from-white to-transparent z-10"
       />
 
       <div className="marquee-wrapper marquee-pause-hover">
@@ -315,7 +315,7 @@ export default function PartnerBadges() {
           {[...BADGES, ...BADGES].map(({ id, Component }, idx) => (
             <div
               key={`${id}-${idx}`}
-              className="px-10 sm:px-13 md:px-16 py-2 flex items-center justify-center transition-transform duration-300 scale-[1.16] sm:scale-[1.22] hover:scale-[1.24] sm:hover:scale-[1.3]"
+              className="px-6 sm:px-12 md:px-16 py-3 flex items-center justify-center transition-transform duration-300 scale-[0.98] sm:scale-[1.16] md:scale-[1.22] hover:scale-[1.04] sm:hover:scale-[1.24] md:hover:scale-[1.3]"
             >
               <Component />
             </div>

@@ -115,12 +115,30 @@
 }
 
 @media (max-width: 767px) {
+  .ribbon-stage {
+    padding-block: 3.5rem;
+  }
   .diagonal-ribbon-front {
     transform: rotate(3.4deg);
   }
   .diagonal-ribbon-back {
     transform: rotate(-3.4deg);
-    margin-top: -2.2rem;
+    margin-top: -2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ribbon-stage {
+    padding-block: 3rem;
+  }
+  .diagonal-ribbon {
+    padding-block: 0.85rem;
+  }
+  .diagonal-ribbon-back {
+    margin-top: -1.45rem;
+  }
+  .milestone-orb-ring {
+    inset: -8px;
   }
 }
 

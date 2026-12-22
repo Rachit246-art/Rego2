@@ -79,8 +79,13 @@ export default function Navbar({ onNavigate }) {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && mobileOpen) setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileOpen]);
 
@@ -106,7 +111,7 @@ export default function Navbar({ onNavigate }) {
         style={{ fontFamily: "'Outfit', sans-serif" }}
         onMouseLeave={() => setOpenDropdown(null)}
       >
-        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-6 xl:px-8 h-[68px] flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-8 h-[68px] flex items-center justify-between gap-3 sm:gap-4">
           {/* Left: Brand Logo */}
           <a
             href="#hero"
@@ -117,7 +122,7 @@ export default function Navbar({ onNavigate }) {
             <img
               src={LOGOS.light}
               alt="Regortz"
-              className="h-7 xl:h-8 w-auto transition-transform duration-200 hover:scale-[1.03]"
+              className="h-6 sm:h-7 xl:h-8 w-auto transition-transform duration-200 hover:scale-[1.03]"
             />
           </a>
 
@@ -260,7 +265,7 @@ export default function Navbar({ onNavigate }) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 text-white hover:border-[#FFCC00] hover:text-[#FFCC00] transition-colors cursor-pointer"
+            className="xl:hidden shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 text-white hover:border-[#FFCC00] hover:text-[#FFCC00] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X size={20} strokeWidth={2.2} /> : <Menu size={20} strokeWidth={2.2} />}
           </button>
@@ -381,7 +386,7 @@ export default function Navbar({ onNavigate }) {
               exit={{ x: '100%' }}
               transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="ml-auto h-full w-[min(90vw,390px)] bg-black border-l border-white/15 flex flex-col justify-between p-6 overflow-y-auto"
+              className="ml-auto h-[100dvh] w-[min(88vw,390px)] bg-black border-l border-white/15 flex flex-col justify-between px-5 sm:px-6 pt-[calc(1.25rem+env(safe-area-inset-top,0px))] pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] overflow-y-auto overscroll-contain"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               <div>

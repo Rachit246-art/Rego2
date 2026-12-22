@@ -35,10 +35,10 @@ export default function App() {
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 0.85,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 1.05,
     });
 
     lenisRef.current = lenis;
@@ -50,10 +50,31 @@ export default function App() {
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
-    const handleLoad = () => refreshScrollTriggers();
+    // Keep ScrollTrigger trigger offsets accurate as fonts, images, and layout settle
+    let refreshTimer = null;
+    const scheduleRefresh = () => {
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => refreshScrollTriggers(), 120);
+    };
+
+    const handleLoad = () => scheduleRefresh();
     window.addEventListener('load', handleLoad);
+    document.fonts?.ready.then(scheduleRefresh);
+
+    const mainEl = document.querySelector('main');
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' && mainEl
+        ? new ResizeObserver(scheduleRefresh)
+        : null;
+    if (resizeObserver && mainEl) {
+      resizeObserver.observe(mainEl);
+    }
+
+    scheduleRefresh();
 
     return () => {
+      window.clearTimeout(refreshTimer);
+      resizeObserver?.disconnect();
       window.removeEventListener('load', handleLoad);
       gsap.ticker.remove(raf);
       lenis.destroy();
@@ -67,7 +88,7 @@ export default function App() {
     if (!target) return;
 
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -72, duration: 1.1 });
+      lenisRef.current.scrollTo(target, { offset: -72, duration: 0.65 });
     } else {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }

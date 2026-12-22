@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { MILESTONES } from '../assets/assetsConfig';
-import { gsap, EASE_EDITORIAL, prefersReducedMotion } from '../animations/gsapConfig';
+import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
 
 function MilestoneIcon({ id }) {
   if (id === 'years') {
@@ -49,12 +49,13 @@ function CounterNumber({ value, suffix, className }) {
     const ctx = gsap.context(() => {
       gsap.to(obj, {
         val: value,
-        duration: 1.65,
+        duration: 1.05,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: el,
-          start: 'top 90%',
+          start: REVEAL_START,
           once: true,
+          fastScrollEnd: true,
         },
         onUpdate: () => {
           el.textContent = `${Math.round(obj.val).toLocaleString()}${suffix}`;
@@ -141,7 +142,7 @@ function Milestone3DItem({ item, index }) {
 
           {/* Sculpted Metallic Sphere */}
           <div
-            className={`relative w-[92px] h-[92px] sm:w-[104px] sm:h-[104px] rounded-full flex items-center justify-center overflow-hidden border border-white/60 transition-transform duration-300 ${
+            className={`relative w-[80px] h-[80px] sm:w-[96px] sm:h-[96px] md:w-[104px] md:h-[104px] rounded-full flex items-center justify-center overflow-hidden border border-white/60 transition-transform duration-300 ${
               isGold ? 'milestone-orb-gold text-[#141108]' : 'milestone-orb-coral text-[#FFD200]'
             } ${hovered ? 'scale-110' : 'scale-100'}`}
             style={{ transform: 'translateZ(26px)' }}
@@ -182,7 +183,7 @@ function Milestone3DItem({ item, index }) {
           <CounterNumber
             value={item.value}
             suffix={item.suffix}
-            className={`font-display text-[clamp(2.35rem,3.9vw,3.35rem)] font-extrabold leading-none tracking-[-0.03em] tabular-nums transition-colors duration-300 ${
+            className={`font-display text-[clamp(1.9rem,3.9vw,3.35rem)] font-extrabold leading-none tracking-[-0.03em] tabular-nums transition-colors duration-300 ${
               hovered
                 ? isGold
                   ? 'text-[#B88200]'
@@ -194,7 +195,7 @@ function Milestone3DItem({ item, index }) {
 
         {/* Clean Label with Expanding Accent Hairline */}
         <div style={{ transform: 'translateZ(12px)' }} className="mt-1.5 flex flex-col items-center">
-          <p className="font-display text-[15px] sm:text-[17px] font-semibold tracking-[0.01em] text-[#131313]/85">
+          <p className="font-display text-[13.5px] sm:text-[16px] md:text-[17px] leading-snug font-semibold tracking-[0.01em] text-[#131313]/85">
             {item.label}
           </p>
           <span
@@ -218,35 +219,37 @@ export default function Milestones() {
 
       gsap.fromTo(
         '.milestone-header-item',
-        { y: 24, opacity: 0 },
+        { y: 14, opacity: 0.2 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.72,
-          stagger: 0.09,
+          duration: 0.38,
+          stagger: 0.035,
           ease: EASE_EDITORIAL,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 84%',
+            start: REVEAL_START,
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
 
       gsap.fromTo(
         '.milestone-stat',
-        { y: 38, opacity: 0, scale: 0.94 },
+        { y: 18, opacity: 0.2, scale: 0.97 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.78,
-          stagger: 0.11,
+          duration: 0.42,
+          stagger: 0.04,
           ease: EASE_EDITORIAL,
           scrollTrigger: {
             trigger: '.milestone-row',
-            start: 'top 85%',
+            start: REVEAL_START,
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
@@ -273,19 +276,19 @@ export default function Milestones() {
             </span>
           </div>
 
-          <h2 className="milestone-header-item text-[clamp(2.15rem,3.8vw,3.15rem)] font-bold tracking-[-0.025em] leading-[1.12] text-[#131313]">
+          <h2 className="milestone-header-item text-[clamp(1.75rem,3.8vw,3.15rem)] font-bold tracking-[-0.025em] leading-[1.12] text-[#131313]">
             <span className="font-light text-[#131313]">Milestones </span>
             <span className="luxury-gold-text font-extrabold">We&apos;ve Reached</span>
           </h2>
 
-          <p className="milestone-header-item mt-3 text-[15px] sm:text-[17px] font-light leading-[1.6] text-[#1F2124]/70 max-w-[540px] mx-auto">
+          <p className="milestone-header-item mt-3 text-[14px] sm:text-[17px] font-light leading-[1.6] text-[#1F2124]/70 max-w-[540px] mx-auto">
             Learn more about our success stories and the measurable results we have delivered for
             ambitious brands.
           </p>
         </div>
 
         {/* Exact 4-Column Centered Stat Row with 3D Levitating Metallic Orbs */}
-        <div className="milestone-row mt-9 sm:mt-11 grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6 sm:gap-x-10 text-center">
+        <div className="milestone-row mt-8 sm:mt-11 grid grid-cols-2 lg:grid-cols-4 gap-y-8 sm:gap-y-10 gap-x-3 sm:gap-x-8 lg:gap-x-10 text-center">
           {MILESTONES.map((item, idx) => (
             <Milestone3DItem key={item.id} item={item} index={idx} />
           ))}

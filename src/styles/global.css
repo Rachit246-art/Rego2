@@ -29,6 +29,7 @@
     color: var(--brand-ink);
     font-family: var(--font-display);
     scroll-behavior: auto;
+    overflow-x: clip;
   }
 
   body {
@@ -36,9 +37,10 @@
     padding: 0;
     background-color: var(--brand-surface);
     color: var(--brand-ink);
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
   }
 
   * {
@@ -92,7 +94,7 @@
 
 .section-heading {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.6vw, 4.125rem); /* 36px -> 66px */
+  font-size: clamp(1.85rem, 4.6vw, 4.125rem); /* ~30px -> 66px */
   font-weight: 800;
   line-height: 1.0;
   letter-spacing: -0.038em;
@@ -102,11 +104,21 @@
 
 .section-heading-editorial {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.6vw, 4.125rem);
+  font-size: clamp(1.85rem, 4.6vw, 4.125rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.035em;
   color: var(--brand-ink);
+}
+
+/* Hide scrollbars cleanly on touch swipe rows */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Neo-Brutalist Buttons matching Unico Graphix exact specs */

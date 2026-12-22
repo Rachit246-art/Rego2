@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { CASE_STUDIES } from '../assets/assetsConfig';
-import { gsap, EASE_EDITORIAL, prefersReducedMotion } from '../animations/gsapConfig';
+import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
 import { animateClipReveal } from '../animations/scrollAnimations';
 
 function CaseCard({ project, onOpen, onHoverChange }) {
@@ -18,7 +18,7 @@ function CaseCard({ project, onOpen, onHoverChange }) {
         <img
           src={project.image}
           alt={project.imageAlt}
-          loading="lazy"
+          decoding="async"
           className="case-card-img w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div
@@ -27,28 +27,28 @@ function CaseCard({ project, onOpen, onHoverChange }) {
         />
 
         {/* Top-left Category Pill */}
-        <span className="absolute top-4 left-4 rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1.5 font-ui text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#131313] shadow-sm">
+        <span className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 rounded-full bg-white/95 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 font-ui text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#131313] shadow-sm">
           {project.category}
         </span>
 
         {/* Top-right Year Pill */}
-        <span className="absolute top-4 right-4 rounded-full bg-black/75 backdrop-blur-md border border-white/20 px-3 py-1 font-ui text-[11px] font-bold tracking-[0.1em] text-white">
+        <span className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 rounded-full bg-black/75 backdrop-blur-md border border-white/20 px-2.5 sm:px-3 py-0.5 sm:py-1 font-ui text-[10px] sm:text-[11px] font-bold tracking-[0.1em] text-white">
           {project.year}
         </span>
 
         {/* Bottom-right Impact Pill */}
-        <span className="absolute bottom-4 right-4 rounded-full bg-[#131313] border border-[#FFD200]/70 px-4 py-1.5 font-ui text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#FFD200] shadow-lg">
+        <span className="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 rounded-full bg-[#131313] border border-[#FFD200]/70 px-3 sm:px-4 py-1 sm:py-1.5 font-ui text-[10px] sm:text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#FFD200] shadow-lg">
           {project.impact}
         </span>
       </div>
 
       {/* Equal-Height Aligned Card Body */}
-      <div className="flex-1 flex flex-col p-6 sm:p-8">
-        <h3 className="text-[1.45rem] sm:text-[1.72rem] font-bold leading-[1.2] tracking-[-0.02em] text-[#131313] group-hover:text-[#9A6C00] transition-colors">
+      <div className="flex-1 flex flex-col p-5 sm:p-8">
+        <h3 className="text-[1.22rem] sm:text-[1.72rem] font-bold leading-[1.2] tracking-[-0.02em] text-[#131313] group-hover:text-[#9A6C00] transition-colors">
           {project.title}
         </h3>
 
-        <p className="mt-3 text-[14.5px] sm:text-[15.5px] font-light leading-[1.65] text-[#1F2124]/75 line-clamp-2">
+        <p className="mt-2.5 sm:mt-3 text-[14px] sm:text-[15.5px] font-light leading-[1.65] text-[#1F2124]/75 line-clamp-2">
           {project.summary}
         </p>
 
@@ -126,17 +126,18 @@ export default function CaseStudies({ onNavigate }) {
       if (!prefersReducedMotion()) {
         gsap.fromTo(
           '.cases-header-item',
-          { y: 28, opacity: 0 },
+          { y: 14, opacity: 0.2 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.72,
-            stagger: 0.08,
+            duration: 0.38,
+            stagger: 0.03,
             ease: EASE_EDITORIAL,
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 84%',
+              start: REVEAL_START,
               once: true,
+              fastScrollEnd: true,
             },
           }
         );
@@ -148,27 +149,28 @@ export default function CaseStudies({ onNavigate }) {
         if (media) {
           animateClipReveal(media, {
             trigger: card,
-            start: 'top 86%',
-            duration: 0.92,
+            start: REVEAL_START,
+            duration: 0.44,
             direction: 'up',
-            scaleFrom: 1.09,
+            scaleFrom: 1.045,
           });
         }
 
         if (!prefersReducedMotion()) {
           gsap.fromTo(
             card,
-            { y: 40, opacity: 0 },
+            { y: 18, opacity: 0.2 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.75,
-              delay: (idx % 2) * 0.09,
+              duration: 0.4,
+              delay: (idx % 2) * 0.035,
               ease: EASE_EDITORIAL,
               scrollTrigger: {
                 trigger: card,
-                start: 'top 88%',
+                start: REVEAL_START,
                 once: true,
+                fastScrollEnd: true,
               },
             }
           );
@@ -191,7 +193,7 @@ export default function CaseStudies({ onNavigate }) {
       id="case-studies"
       ref={sectionRef}
       aria-label="Case Studies"
-      className="relative bg-[#FFD200] py-20 sm:py-24 md:py-28 overflow-x-clip border-y border-[#131313]/15"
+      className="relative bg-[#FFD200] py-14 sm:py-24 md:py-28 overflow-x-clip border-y border-[#131313]/15"
       style={{ fontFamily: "'Outfit', 'Satoshi', sans-serif" }}
     >
       {/* Subtle Luxury Architectural Grid Overlay (zero cartoon shapes) */}
@@ -222,9 +224,9 @@ export default function CaseStudies({ onNavigate }) {
         View ↗
       </div>
 
-      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-10">
         {/* Perfectly Centered Luxury Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <div className="cases-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#131313] shadow-md mb-4">
             <span className="w-2 h-2 rotate-45 bg-[#FFD200] inline-block" />
             <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFD200]">
@@ -232,18 +234,18 @@ export default function CaseStudies({ onNavigate }) {
             </span>
           </div>
 
-          <h2 className="cases-header-item text-[clamp(2.4rem,4.5vw,3.75rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#131313]">
+          <h2 className="cases-header-item text-[clamp(2rem,4.5vw,3.75rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#131313]">
             Case Studies
           </h2>
 
-          <p className="cases-header-item mt-4 text-[15px] sm:text-[17px] font-normal leading-[1.65] text-[#131313]/80 max-w-xl mx-auto">
+          <p className="cases-header-item mt-3.5 sm:mt-4 text-[14.5px] sm:text-[17px] font-normal leading-[1.65] text-[#131313]/80 max-w-xl mx-auto">
             Real campaigns engineered for measurable brand recall, viral reach, and commercial
             return across India.
           </p>
         </div>
 
         {/* Perfectly Aligned Equal-Height 2×2 Luxury Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 items-stretch">
           {CASE_STUDIES.map((project) => (
             <CaseCard
               key={project.id}
@@ -255,14 +257,14 @@ export default function CaseStudies({ onNavigate }) {
         </div>
 
         {/* Centered Luxury Pill CTA */}
-        <div className="mt-14 sm:mt-16 text-center">
+        <div className="mt-10 sm:mt-16 text-center">
           <a
             href="#contact"
             onClick={(e) => {
               e.preventDefault();
               onNavigate?.('#contact');
             }}
-            className="inline-flex items-center gap-3 rounded-full bg-[#131313] hover:bg-white text-[#FFD200] hover:text-[#131313] px-9 py-4 font-ui text-[12.5px] font-bold uppercase tracking-[0.16em] shadow-[0_14px_34px_rgba(19,19,19,0.22)] transition-all duration-300 hover:scale-[1.03]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-full bg-[#131313] hover:bg-white text-[#FFD200] hover:text-[#131313] px-7 sm:px-9 py-3.5 sm:py-4 font-ui text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.16em] shadow-[0_14px_34px_rgba(19,19,19,0.22)] transition-all duration-300 hover:scale-[1.03]"
           >
             <span>View All Projects</span>
             <ArrowUpRight size={17} strokeWidth={2.5} />
@@ -280,7 +282,7 @@ export default function CaseStudies({ onNavigate }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           >
             <motion.div
               initial={{ opacity: 0, y: 24, scale: 0.96 }}
@@ -288,10 +290,10 @@ export default function CaseStudies({ onNavigate }) {
               exit={{ opacity: 0, y: 16, scale: 0.96 }}
               transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl bg-white rounded-[24px] overflow-hidden my-auto shadow-2xl border border-[#131313]/15"
+              className="w-full max-w-3xl max-h-[90svh] overflow-y-auto bg-white rounded-[22px] sm:rounded-[24px] my-auto shadow-2xl border border-[#131313]/15"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
-              <div className="relative aspect-[16/9] w-full bg-[#111111]">
+              <div className="relative aspect-[16/9] w-full bg-[#111111] shrink-0">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.imageAlt}
@@ -301,13 +303,13 @@ export default function CaseStudies({ onNavigate }) {
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close case study details"
-                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white text-[#131313] shadow-lg flex items-center justify-center hover:bg-[#FFD200] transition-colors cursor-pointer"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#131313] shadow-lg flex items-center justify-center hover:bg-[#FFD200] transition-colors cursor-pointer"
                 >
                   <X size={19} strokeWidth={2.5} />
                 </button>
               </div>
 
-              <div className="p-6 sm:p-9">
+              <div className="p-5 sm:p-9">
                 <div className="flex flex-wrap items-center gap-3 mb-4">
                   <span className="rounded-full bg-[#FFD200] text-[#131313] px-3 py-1 font-ui text-[11px] font-bold uppercase tracking-[0.12em]">
                     {selectedProject.category}

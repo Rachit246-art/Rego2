@@ -137,7 +137,7 @@ export default function Hero({ ready, onNavigate }) {
                 <span className="mil-heading-line">
                   <span className="mil-thin">Bengaluru&apos;s Best </span>
                   <strong>AI-Driven</strong>
-                </span>
+                </span>{' '}
                 <span className="mil-heading-line">
                   <strong>Digital Marketing</strong>
                   <span className="mil-thin"> Company.</span>

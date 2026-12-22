@@ -57,12 +57,12 @@ export default function Footer({ onNavigate }) {
 
   return (
     <footer
-      className="relative bg-white pb-8"
+      className="relative bg-white pb-[calc(1.75rem+env(safe-area-inset-bottom,0px))]"
       style={{ fontFamily: "'Outfit', 'Satoshi', sans-serif" }}
     >
       {/* Luxury Liquid-Gold Floating Marquee Strip Before Footer */}
       <div
-        className="marquee-pause-hover relative w-full overflow-hidden py-4 sm:py-5 border-y-2 border-[#131313] shadow-[0_12px_30px_rgba(19,19,19,0.08)]"
+        className="marquee-pause-hover relative w-full overflow-hidden py-3.5 sm:py-5 border-y-2 border-[#131313] shadow-[0_12px_30px_rgba(19,19,19,0.08)]"
         style={{
           background: 'linear-gradient(90deg, #FFD200 0%, #FFE666 32%, #FFD200 68%, #EBB100 100%)',
         }}
@@ -74,16 +74,16 @@ export default function Footer({ onNavigate }) {
               (item, idx) => (
                 <div
                   key={`fst-${idx}`}
-                  className="flex items-center gap-6 sm:gap-8 pr-6 sm:pr-8 shrink-0"
+                  className="flex items-center gap-4 sm:gap-8 pr-4 sm:pr-8 shrink-0"
                 >
                   <img
                     src={LOGOS.hero}
                     alt=""
-                    className="h-6 sm:h-7 w-auto object-contain select-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.16)]"
+                    className="h-5 sm:h-7 w-auto object-contain select-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.16)]"
                   />
                   <span className="inline-block w-2 h-2 rotate-45 bg-[#131313] shrink-0" />
                   <span
-                    className={`text-[clamp(1.15rem,2vw,1.7rem)] font-extrabold uppercase tracking-[0.045em] leading-none whitespace-nowrap ${
+                    className={`text-[clamp(0.95rem,3.6vw,1.7rem)] font-extrabold uppercase tracking-[0.045em] leading-none whitespace-nowrap ${
                       item.outline ? 'ribbon-outline-dark' : 'text-[#131313]'
                     }`}
                   >
@@ -97,9 +97,9 @@ export default function Footer({ onNavigate }) {
         </div>
       </div>
 
-      <div className="w-full max-w-[1220px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16">
+      <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-10 pt-11 sm:pt-16">
         {/* Exact 4-Column Layout matching reference */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.15fr] gap-10 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.15fr] gap-8 sm:gap-10 items-start">
           {/* Column 1: ABOUT REGORTZ */}
           <div>
             <h3 className="text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] mb-4">
@@ -203,7 +203,7 @@ export default function Footer({ onNavigate }) {
             <div className="pb-3 border-b border-[#131313]/12">
               <a
                 href={`mailto:${BRAND.email}`}
-                className="inline-flex items-center gap-2.5 text-[13.5px] font-medium text-[#131313] hover:text-[#B88200] transition-colors"
+                className="inline-flex items-center gap-2.5 text-[13.5px] font-medium text-[#131313] hover:text-[#B88200] transition-colors break-all"
               >
                 <Mail size={15} strokeWidth={2.2} className="text-[#C99200] shrink-0" />
                 <span>{BRAND.email}</span>
@@ -217,13 +217,13 @@ export default function Footer({ onNavigate }) {
                 className="text-[#C99200] shrink-0 mt-1"
                 aria-hidden="true"
               />
-              <div className="w-full rounded-[10px] overflow-hidden border border-[#131313]/12 shadow-sm bg-[#F4F3EE]">
+              <div className="w-full min-w-0 rounded-[10px] overflow-hidden border border-[#131313]/12 shadow-sm bg-[#F4F3EE]">
                 <iframe
                   title="Regortz Bengaluru Office Map"
                   src={BRAND.mapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="w-full h-[136px] border-0 grayscale-[20%] hover:grayscale-0 transition-all duration-300"
+                  className="w-full h-[160px] sm:h-[136px] border-0 grayscale-[20%] hover:grayscale-0 transition-all duration-300"
                 />
               </div>
             </div>
@@ -231,8 +231,8 @@ export default function Footer({ onNavigate }) {
         </div>
 
         {/* Bottom Divider & Centered Copyright Bar */}
-        <div className="mt-12 pt-6 border-t border-[#131313]/10 flex flex-col sm:flex-row items-center justify-center gap-3 relative">
-          <p className="text-[13px] text-[#4A4F57] text-center">
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-[#131313]/10 flex flex-col sm:flex-row items-center justify-center gap-3 relative">
+          <p className="text-[12px] sm:text-[13px] leading-relaxed text-[#4A4F57] text-center">
             Copyright &copy; {new Date().getFullYear()} {BRAND.fullName} | All Rights Reserved |{' '}
             <a
               href="#hero"

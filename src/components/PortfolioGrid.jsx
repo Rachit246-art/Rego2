@@ -5,13 +5,13 @@ import {
   CASE_STUDIES,
   SERVICES,
 } from '../assets/assetsConfig';
-import { gsap, EASE_EDITORIAL, prefersReducedMotion } from '../animations/gsapConfig';
+import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
 
 const PORTFOLIO_ITEMS = [
   {
     id: 'pf-aurelia',
     brand: 'AURELIA',
-    brandStyle: 'tracking-[0.12em] font-black text-[#FFD200] text-[clamp(2rem,3.4vw,2.9rem)]',
+    brandStyle: 'tracking-[0.08em] sm:tracking-[0.12em] font-black text-[#FFD200] text-[clamp(1.15rem,4.6vw,2.9rem)]',
     brandPosition: 'top',
     labelTop: 'Brand',
     labelBottom: 'Consultancy',
@@ -26,7 +26,7 @@ const PORTFOLIO_ITEMS = [
   {
     id: 'pf-spicecraft',
     brand: 'SpiceCraft',
-    brandStyle: 'italic font-black tracking-[-0.03em] text-white text-[clamp(2.1rem,3.5vw,3rem)] drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]',
+    brandStyle: 'italic font-black tracking-[-0.03em] text-white text-[clamp(1.18rem,4.8vw,3rem)] drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]',
     brandPosition: 'top',
     labelTop: 'Branding',
     labelBottom: 'Exercise',
@@ -41,7 +41,7 @@ const PORTFOLIO_ITEMS = [
   {
     id: 'pf-kova',
     brand: 'KOVA',
-    brandStyle: 'tracking-[0.26em] font-bold text-[#FFD200] text-[clamp(2.2rem,3.6vw,3.1rem)]',
+    brandStyle: 'tracking-[0.14em] sm:tracking-[0.26em] font-bold text-[#FFD200] text-[clamp(1.3rem,5vw,3.1rem)]',
     brandPosition: 'top',
     labelTop: 'Rebranding',
     labelBottom: 'Exercise',
@@ -56,7 +56,7 @@ const PORTFOLIO_ITEMS = [
   {
     id: 'pf-brewline',
     brand: 'BREWLINE',
-    brandStyle: 'tracking-[0.14em] font-extrabold text-white text-[clamp(1.85rem,3vw,2.6rem)] drop-shadow-[0_4px_14px_rgba(0,0,0,0.6)]',
+    brandStyle: 'tracking-[0.07em] sm:tracking-[0.14em] font-extrabold text-white text-[clamp(1.05rem,4.1vw,2.6rem)] drop-shadow-[0_4px_14px_rgba(0,0,0,0.6)]',
     brandPosition: 'center',
     labelTop: 'Branding',
     labelBottom: 'and Digital',
@@ -71,7 +71,7 @@ const PORTFOLIO_ITEMS = [
   {
     id: 'pf-pulse',
     brand: 'NEXORA',
-    brandStyle: 'tracking-[0.2em] font-black text-[#131313] bg-[#FFD200] px-4 py-1 text-[clamp(1.5rem,2.6vw,2.2rem)]',
+    brandStyle: 'tracking-[0.1em] sm:tracking-[0.2em] font-black text-[#131313] bg-[#FFD200] px-2.5 sm:px-4 py-0.5 sm:py-1 text-[clamp(0.95rem,3.6vw,2.2rem)]',
     brandPosition: 'top',
     labelTop: 'Branding',
     labelBottom: 'and Digital',
@@ -87,7 +87,7 @@ const PORTFOLIO_ITEMS = [
   {
     id: 'pf-frame',
     brand: 'ORBITA',
-    brandStyle: 'tracking-[0.24em] font-bold text-white text-[clamp(1.9rem,3.1vw,2.7rem)] drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]',
+    brandStyle: 'tracking-[0.12em] sm:tracking-[0.24em] font-bold text-white text-[clamp(1.1rem,4.4vw,2.7rem)] drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]',
     brandPosition: 'top',
     labelTop: 'Rebranding',
     labelBottom: 'Exercise',
@@ -166,33 +166,35 @@ export default function PortfolioGrid({ onNavigate }) {
 
       gsap.fromTo(
         '.pf-heading',
-        { y: 50, opacity: 0 },
+        { y: 22, opacity: 0.2 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
+          duration: 0.42,
           ease: EASE_EDITORIAL,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 82%',
+            start: REVEAL_START,
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
 
       gsap.fromTo(
         '.pf-card',
-        { y: 40, opacity: 0 },
+        { y: 20, opacity: 0.2 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.72,
-          stagger: 0.08,
+          duration: 0.4,
+          stagger: 0.035,
           ease: EASE_EDITORIAL,
           scrollTrigger: {
             trigger: '.pf-grid',
-            start: 'top 85%',
+            start: REVEAL_START,
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
@@ -228,13 +230,13 @@ export default function PortfolioGrid({ onNavigate }) {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black to-transparent"
       />
 
-      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-10">
         {/* Giant Condensed Left-Aligned PORTFOLIO Heading */}
         <h2
           className="pf-heading text-white text-left uppercase select-none"
           style={{
             fontFamily: "'Antonio', 'Outfit', sans-serif",
-            fontSize: 'clamp(4.25rem, 11.5vw, 11.2rem)',
+            fontSize: 'clamp(3.25rem, 13vw, 11.2rem)',
             fontWeight: 500,
             lineHeight: 0.9,
             letterSpacing: '0.008em',
@@ -247,7 +249,7 @@ export default function PortfolioGrid({ onNavigate }) {
         <div
           role="tablist"
           aria-label="Portfolio categories"
-          className="mt-10 sm:mt-14 md:mt-16 flex items-center gap-3.5 sm:gap-5 overflow-x-auto pb-2"
+          className="mt-8 sm:mt-14 md:mt-16 -mx-4 px-4 sm:mx-0 sm:px-0 flex items-center gap-2.5 sm:gap-5 overflow-x-auto pb-2 no-scrollbar"
         >
           {CATEGORIES.map((cat) => {
             const isActive = activeCat === cat;
@@ -258,7 +260,7 @@ export default function PortfolioGrid({ onNavigate }) {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveCat(cat)}
-                className={`shrink-0 rounded-full px-4 sm:px-5 py-1.5 font-ui text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.04em] border transition-all duration-200 cursor-pointer ${
+                className={`shrink-0 rounded-full px-3.5 sm:px-5 py-1.5 min-h-[34px] font-ui text-[10.5px] sm:text-[13px] font-semibold uppercase tracking-[0.04em] border transition-all duration-200 cursor-pointer ${
                   isActive
                     ? 'bg-white text-[#323232] border-[#188758] hover:border-white hover:text-[#131313]'
                     : 'bg-transparent text-white border-white/75 hover:bg-white hover:text-[#131313] hover:border-white'
@@ -272,7 +274,7 @@ export default function PortfolioGrid({ onNavigate }) {
         </div>
 
         {/* 3-Column Desktop / 2-Column Mobile 3:4 Portrait Grid with Grayscale Hover */}
-        <div className="pf-grid mt-8 sm:mt-11 grid grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 lg:gap-12">
+        <div className="pf-grid mt-6 sm:mt-11 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8 lg:gap-12">
           <AnimatePresence mode="popLayout">
             {visibleItems.map((item) => (
               <motion.article
@@ -283,13 +285,13 @@ export default function PortfolioGrid({ onNavigate }) {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => setSelected(item)}
-                className="pf-card group relative aspect-[3/4] rounded-[22px] sm:rounded-[25px] overflow-hidden bg-[#111111] cursor-pointer"
+                className="pf-card group relative aspect-[3/4] rounded-[16px] sm:rounded-[25px] overflow-hidden bg-[#111111] cursor-pointer"
               >
                 {/* Full-bleed image — transitions to grayscale on hover matching reference */}
                 <img
                   src={item.image}
                   alt={item.imageAlt}
-                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover transition-[filter] duration-500 ease-out group-hover:grayscale"
                 />
 
@@ -301,14 +303,14 @@ export default function PortfolioGrid({ onNavigate }) {
 
                 {/* Bold Cover Brand Wordmark */}
                 <div
-                  className={`pointer-events-none absolute inset-x-4 sm:inset-x-6 flex justify-center text-center transition-[filter] duration-500 group-hover:grayscale ${
+                  className={`pointer-events-none absolute inset-x-2 sm:inset-x-6 flex justify-center text-center transition-[filter] duration-500 group-hover:grayscale ${
                     item.brandPosition === 'center'
                       ? 'top-1/2 -translate-y-1/2'
-                      : 'top-6 sm:top-9'
+                      : 'top-4 sm:top-9'
                   }`}
                 >
                   <span
-                    className={`leading-none ${item.brandStyle}`}
+                    className={`leading-none max-w-full ${item.brandStyle}`}
                     style={{ fontFamily: "'Outfit', 'Clash Display', sans-serif" }}
                   >
                     {item.brand}
@@ -317,13 +319,13 @@ export default function PortfolioGrid({ onNavigate }) {
 
                 {/* Bottom-Left Two-Line White Service Label (stays crisp pure white on hover) */}
                 <div
-                  className="absolute bottom-5 left-5 sm:bottom-7 sm:left-7 text-left text-white pointer-events-none"
+                  className="absolute bottom-3.5 left-3.5 sm:bottom-7 sm:left-7 text-left text-white pointer-events-none"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
-                  <span className="block text-[15px] sm:text-[18px] font-bold leading-[1.15]">
+                  <span className="block text-[12.5px] sm:text-[18px] font-bold leading-[1.15]">
                     {item.labelTop}
                   </span>
-                  <span className="block text-[14px] sm:text-[17px] font-light leading-[1.15] text-white/95">
+                  <span className="block text-[11.5px] sm:text-[17px] font-light leading-[1.15] text-white/95">
                     {item.labelBottom}
                   </span>
                 </div>
@@ -343,7 +345,7 @@ export default function PortfolioGrid({ onNavigate }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           >
             <motion.div
               initial={{ opacity: 0, y: 24, scale: 0.96 }}
@@ -351,10 +353,10 @@ export default function PortfolioGrid({ onNavigate }) {
               exit={{ opacity: 0, y: 16, scale: 0.96 }}
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl bg-[#0F0F11] border border-white/20 rounded-[20px] overflow-hidden text-white my-auto shadow-2xl"
+              className="w-full max-w-3xl max-h-[90svh] overflow-y-auto bg-[#0F0F11] border border-white/20 rounded-[20px] text-white my-auto shadow-2xl"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
-              <div className="relative aspect-[16/9] w-full bg-black">
+              <div className="relative aspect-[16/9] w-full bg-black shrink-0">
                 <img
                   src={selected.image}
                   alt={selected.imageAlt}
@@ -364,27 +366,27 @@ export default function PortfolioGrid({ onNavigate }) {
                   type="button"
                   onClick={() => setSelected(null)}
                   aria-label="Close portfolio preview"
-                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/80 border border-white/30 text-white flex items-center justify-center hover:bg-[#FFD200] hover:text-black transition-colors cursor-pointer"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/80 border border-white/30 text-white flex items-center justify-center hover:bg-[#FFD200] hover:text-black transition-colors cursor-pointer"
                 >
                   <X size={19} strokeWidth={2.4} />
                 </button>
               </div>
 
-              <div className="p-6 sm:p-9">
-                <div className="flex flex-wrap items-center gap-3 mb-3">
-                  <span className="rounded-full bg-white text-[#131313] border border-[#188758] px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em]">
+              <div className="p-5 sm:p-9">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
+                  <span className="rounded-full bg-white text-[#131313] border border-[#188758] px-3 py-0.5 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.06em]">
                     {selected.category}
                   </span>
-                  <span className="rounded-full bg-[#FFD200] text-black px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.05em]">
+                  <span className="rounded-full bg-[#FFD200] text-black px-3 py-0.5 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.05em]">
                     {selected.impact}
                   </span>
                   <span className="text-xs font-medium text-white/60">{selected.year}</span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-white">
+                <h3 className="text-xl sm:text-3xl font-bold text-white">
                   {selected.brand} — {selected.labelTop} {selected.labelBottom}
                 </h3>
-                <p className="mt-3 text-base text-white/75 leading-relaxed">{selected.summary}</p>
+                <p className="mt-3 text-sm sm:text-base text-white/75 leading-relaxed">{selected.summary}</p>
 
                 <div className="mt-5 flex flex-wrap gap-2">
                   {selected.deliverables.map((d) => (

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { gsap, EASE_EDITORIAL, prefersReducedMotion } from '../animations/gsapConfig';
+import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
 
 const PLATFORMS = [
   {
@@ -125,36 +125,38 @@ export default function SocialPlatforms() {
 
       gsap.fromTo(
         '.sp-header-item',
-        { y: 24, opacity: 0 },
+        { y: 14, opacity: 0.2 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          stagger: 0.08,
+          duration: 0.38,
+          stagger: 0.03,
           ease: EASE_EDITORIAL,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 84%',
+            start: REVEAL_START,
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
 
       gsap.fromTo(
         '.sp-card',
-        { y: 36, opacity: 0, rotateX: 8 },
+        { y: 18, opacity: 0.2, rotateX: 4 },
         {
           y: 0,
           opacity: 1,
           rotateX: 0,
-          duration: 0.7,
-          stagger: 0.075,
+          duration: 0.38,
+          stagger: 0.03,
           ease: EASE_EDITORIAL,
           transformPerspective: 900,
           scrollTrigger: {
             trigger: '.sp-grid',
-            start: 'top 86%',
+            start: REVEAL_START,
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
@@ -164,30 +166,32 @@ export default function SocialPlatforms() {
         { scaleX: 0 },
         {
           scaleX: 1,
-          duration: 1.05,
-          stagger: 0.09,
+          duration: 0.55,
+          stagger: 0.035,
           ease: 'power3.out',
           transformOrigin: 'left center',
           scrollTrigger: {
             trigger: '.sp-grid',
-            start: 'top 78%',
+            start: REVEAL_START,
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
 
       gsap.fromTo(
         '.sp-callout',
-        { y: 26, opacity: 0 },
+        { y: 14, opacity: 0.2 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.72,
+          duration: 0.38,
           ease: EASE_EDITORIAL,
           scrollTrigger: {
             trigger: '.sp-callout',
-            start: 'top 90%',
+            start: REVEAL_START,
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
@@ -197,13 +201,14 @@ export default function SocialPlatforms() {
         { scaleY: 0 },
         {
           scaleY: 1,
-          duration: 0.75,
+          duration: 0.42,
           ease: EASE_EDITORIAL,
           transformOrigin: 'top center',
           scrollTrigger: {
             trigger: '.sp-callout',
-            start: 'top 88%',
+            start: REVEAL_START,
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
@@ -217,10 +222,10 @@ export default function SocialPlatforms() {
       id="platforms"
       ref={sectionRef}
       aria-label="Social Media Platforms We Use"
-      className="relative bg-[#F9F8F5] py-20 sm:py-24 border-y border-[#131313]/8 overflow-hidden"
+      className="relative bg-[#F9F8F5] py-14 sm:py-24 border-y border-[#131313]/8 overflow-hidden"
       style={{ fontFamily: "'Outfit', 'Satoshi', sans-serif" }}
     >
-      <div className="w-full max-w-[1160px] mx-auto px-5 sm:px-8">
+      <div className="w-full max-w-[1160px] mx-auto px-4 sm:px-8">
         {/* Centered Header */}
         <div className="text-center max-w-3xl mx-auto">
           <div className="sp-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/12 bg-white shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
@@ -230,12 +235,12 @@ export default function SocialPlatforms() {
             </span>
           </div>
 
-          <h2 className="sp-header-item text-[clamp(1.85rem,3.3vw,2.65rem)] font-bold tracking-[-0.025em] leading-[1.18] text-[#131313]">
+          <h2 className="sp-header-item text-[clamp(1.6rem,3.3vw,2.65rem)] font-bold tracking-[-0.025em] leading-[1.18] text-[#131313]">
             Social Media Platforms We Use to{' '}
             <span className="luxury-gold-text font-extrabold">Reach Your Customers</span>
           </h2>
 
-          <p className="sp-header-item mt-4 text-[14.5px] sm:text-[16px] font-light leading-[1.65] text-[#1F2124]/75 max-w-2xl mx-auto">
+          <p className="sp-header-item mt-3.5 sm:mt-4 text-[14px] sm:text-[16px] font-light leading-[1.65] text-[#1F2124]/75 max-w-2xl mx-auto">
             Each platform reaches a different slice of India, so the right mix depends on who buys
             from you. Estimates are from{' '}
             <span className="font-semibold text-[#B88200]">DataReportal (Digital 2025–26)</span>;
@@ -244,11 +249,11 @@ export default function SocialPlatforms() {
         </div>
 
         {/* 3×2 Luxury Platform Grid */}
-        <div className="sp-grid mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="sp-grid mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
           {PLATFORMS.map((platform) => (
             <article
               key={platform.id}
-              className="sp-card group h-full flex flex-col justify-between bg-white rounded-[18px] border border-[#131313]/10 p-6 sm:p-7 shadow-[0_10px_30px_rgba(19,19,19,0.04)] hover:shadow-[0_20px_48px_rgba(19,19,19,0.1)] hover:border-[#FFD200] hover:-translate-y-1.5 transition-all duration-300"
+              className="sp-card group h-full flex flex-col justify-between bg-white rounded-[18px] border border-[#131313]/10 p-5 sm:p-7 shadow-[0_10px_30px_rgba(19,19,19,0.04)] hover:shadow-[0_20px_48px_rgba(19,19,19,0.1)] hover:border-[#FFD200] hover:-translate-y-1.5 transition-all duration-300"
             >
               <div>
                 {/* Icon + Platform Title */}
@@ -289,7 +294,7 @@ export default function SocialPlatforms() {
         </div>
 
         {/* Bottom Left-Accent Callout Card matching reference */}
-        <div className="sp-callout relative mt-8 sm:mt-10 bg-white rounded-[16px] border border-[#131313]/10 shadow-[0_12px_34px_rgba(19,19,19,0.05)] overflow-hidden pl-7 pr-6 sm:pl-9 sm:pr-10 py-6 sm:py-7">
+        <div className="sp-callout relative mt-7 sm:mt-10 bg-white rounded-[16px] border border-[#131313]/10 shadow-[0_12px_34px_rgba(19,19,19,0.05)] overflow-hidden pl-5 pr-4 sm:pl-9 sm:pr-10 py-5 sm:py-7">
           <span
             aria-hidden="true"
             className="sp-callout-bar absolute left-0 top-0 bottom-0 w-[5px]"
@@ -297,7 +302,7 @@ export default function SocialPlatforms() {
               background: 'linear-gradient(180deg, #FFE259 0%, #FFD200 55%, #C99200 100%)',
             }}
           />
-          <p className="text-[15px] sm:text-[16.5px] font-normal leading-[1.68] text-[#131313]/90">
+          <p className="text-[14px] sm:text-[16.5px] font-normal leading-[1.68] text-[#131313]/90">
             Many social media agencies in Bengaluru stop at the post. Because{' '}
             <strong className="font-bold text-[#131313]">REGO TECH</strong> builds your landing
             pages and sets up CRM &amp; sales tracking, you see exactly which content and ads lead

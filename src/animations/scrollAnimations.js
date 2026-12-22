@@ -1,4 +1,11 @@
-import { gsap, ScrollTrigger, EASE_EDITORIAL, EASE_SMOOTH, prefersReducedMotion } from './gsapConfig';
+import {
+  gsap,
+  ScrollTrigger,
+  EASE_EDITORIAL,
+  EASE_SMOOTH,
+  REVEAL_START,
+  prefersReducedMotion,
+} from './gsapConfig';
 
 /**
  * Staggered split-line headline reveal (SplitText-style).
@@ -6,9 +13,9 @@ import { gsap, ScrollTrigger, EASE_EDITORIAL, EASE_SMOOTH, prefersReducedMotion 
 export function animateSplitLines(targets, options = {}) {
   const {
     delay = 0,
-    stagger = 0.09,
-    duration = 0.95,
-    yPercent = 112,
+    stagger = 0.04,
+    duration = 0.48,
+    yPercent = 40,
     scrollTrigger = null,
   } = options;
 
@@ -18,7 +25,7 @@ export function animateSplitLines(targets, options = {}) {
 
   return gsap.fromTo(
     targets,
-    { yPercent, opacity: 0.01 },
+    { yPercent, opacity: 0.2 },
     {
       yPercent: 0,
       opacity: 1,
@@ -32,15 +39,15 @@ export function animateSplitLines(targets, options = {}) {
 }
 
 /**
- * Clip-path media reveal (bottom-to-top or left-to-right editorial wipe).
+ * Snappy clip-path media reveal (keeps imagery visible immediately while wiping cleanly).
  */
 export function animateClipReveal(target, options = {}) {
   const {
     trigger = target,
-    start = 'top 86%',
-    duration = 1.05,
+    start = REVEAL_START,
+    duration = 0.46,
     direction = 'up',
-    scaleFrom = 1.12,
+    scaleFrom = 1.045,
   } = options;
 
   const innerImg = target?.querySelector ? target.querySelector('img, video') : null;
@@ -53,16 +60,17 @@ export function animateClipReveal(target, options = {}) {
 
   const fromClip =
     direction === 'left'
-      ? 'inset(0% 100% 0% 0%)'
+      ? 'inset(0% 14% 0% 0%)'
       : direction === 'right'
-        ? 'inset(0% 0% 0% 100%)'
-        : 'inset(100% 0% 0% 0%)';
+        ? 'inset(0% 0% 0% 14%)'
+        : 'inset(14% 0% 0% 0%)';
 
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger,
       start,
       once: true,
+      fastScrollEnd: true,
     },
   });
 
@@ -83,7 +91,7 @@ export function animateClipReveal(target, options = {}) {
       { scale: scaleFrom },
       {
         scale: 1,
-        duration: duration * 1.15,
+        duration: duration * 1.1,
         ease: EASE_SMOOTH,
       },
       0

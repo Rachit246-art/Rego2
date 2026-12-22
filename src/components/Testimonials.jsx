@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BadgeCheck, CheckCircle2, ChevronLeft, ChevronRight, Star } from 'lucide-react';
-import { gsap, EASE_EDITORIAL, prefersReducedMotion } from '../animations/gsapConfig';
+import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
 
 const GOOGLE_REVIEWS_URL =
   'https://search.google.com/local/reviews?placeid=ChIJnQ9PkkAXrjsRY6JiCMG5KVo';
@@ -82,17 +82,20 @@ export default function Testimonials() {
   const [startIdx, setStartIdx] = useState(0);
 
   const visibleCount = 4;
-  const maxStart = Math.max(0, REVIEWS.length - visibleCount);
+  const totalReviews = REVIEWS.length;
 
   const handlePrev = () => {
-    setStartIdx((prev) => (prev <= 0 ? maxStart : prev - 1));
+    setStartIdx((prev) => (prev - 1 + totalReviews) % totalReviews);
   };
 
   const handleNext = () => {
-    setStartIdx((prev) => (prev >= maxStart ? 0 : prev + 1));
+    setStartIdx((prev) => (prev + 1) % totalReviews);
   };
 
-  const visibleReviews = REVIEWS.slice(startIdx, startIdx + visibleCount);
+  const orderedReviews = [
+    ...REVIEWS.slice(startIdx),
+    ...REVIEWS.slice(0, startIdx),
+  ];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -100,34 +103,36 @@ export default function Testimonials() {
 
       gsap.fromTo(
         '.rev-header-item',
-        { y: 24, opacity: 0 },
+        { y: 14, opacity: 0.2 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.72,
-          stagger: 0.08,
+          duration: 0.38,
+          stagger: 0.03,
           ease: EASE_EDITORIAL,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 84%',
+            start: REVEAL_START,
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
 
       gsap.fromTo(
         '.rev-card',
-        { y: 30, opacity: 0 },
+        { y: 16, opacity: 0.2 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.65,
-          stagger: 0.07,
+          duration: 0.36,
+          stagger: 0.03,
           ease: EASE_EDITORIAL,
           scrollTrigger: {
             trigger: '.rev-carousel-row',
-            start: 'top 86%',
+            start: REVEAL_START,
             once: true,
+            fastScrollEnd: true,
           },
         }
       );
@@ -141,12 +146,12 @@ export default function Testimonials() {
       id="testimonials"
       ref={sectionRef}
       aria-label="Client Testimonials and Google Reviews"
-      className="relative bg-white py-20 sm:py-24 md:py-28 overflow-x-clip"
+      className="relative bg-white py-14 sm:py-24 md:py-28 overflow-x-clip"
       style={{ fontFamily: "'Outfit', 'Satoshi', sans-serif" }}
     >
-      <div className="w-full max-w-[1220px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-10">
         {/* Centered Header matching reference */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-14">
           <div className="rev-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/12 bg-[#FFFDF4] shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
             <span className="w-2 h-2 rounded-[2px] bg-[#FFD200] border border-[#131313]/40 inline-block" />
             <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#131313]">
@@ -154,20 +159,20 @@ export default function Testimonials() {
             </span>
           </div>
 
-          <h2 className="rev-header-item text-[clamp(1.95rem,3.4vw,2.75rem)] font-extrabold tracking-[-0.025em] leading-[1.15] text-[#131313]">
+          <h2 className="rev-header-item text-[clamp(1.7rem,3.4vw,2.75rem)] font-extrabold tracking-[-0.025em] leading-[1.15] text-[#131313]">
             What Our <span className="luxury-gold-text">Clients Say</span> About Regortz
           </h2>
 
-          <p className="rev-header-item mt-3.5 text-[14.5px] sm:text-[16px] font-light leading-[1.65] text-[#1F2124]/75 max-w-xl mx-auto">
+          <p className="rev-header-item mt-3.5 text-[14px] sm:text-[16px] font-light leading-[1.65] text-[#1F2124]/75 max-w-xl mx-auto">
             Hear from businesses that chose Regortz for digital marketing, websites, and social
             media services in Bengaluru.
           </p>
         </div>
 
         {/* Google Rating Summary Bar matching reference */}
-        <div className="rev-header-item bg-white rounded-[14px] border border-[#131313]/10 shadow-[0_8px_28px_rgba(19,19,19,0.05)] px-5 sm:px-7 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-ui text-[22px] font-semibold tracking-[-0.03em] leading-none">
+        <div className="rev-header-item bg-white rounded-[14px] border border-[#131313]/10 shadow-[0_8px_28px_rgba(19,19,19,0.05)] px-4 sm:px-7 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 mb-5 sm:mb-6">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <span className="font-ui text-[20px] sm:text-[22px] font-semibold tracking-[-0.03em] leading-none">
               <span className="text-[#4285F4]">G</span>
               <span className="text-[#EA4335]">o</span>
               <span className="text-[#FBBC05]">o</span>
@@ -176,15 +181,15 @@ export default function Testimonials() {
               <span className="text-[#EA4335]">e</span>
             </span>
 
-            <span className="text-[15px] font-bold text-[#131313]">Excellent</span>
+            <span className="text-[14px] sm:text-[15px] font-bold text-[#131313]">Excellent</span>
 
             <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} size={17} fill="#FFD200" color="#C99200" strokeWidth={1.3} />
+                <Star key={i} size={16} fill="#FFD200" color="#C99200" strokeWidth={1.3} />
               ))}
             </div>
 
-            <span className="text-[14px] font-semibold text-[#131313]">
+            <span className="text-[13px] sm:text-[14px] font-semibold text-[#131313]">
               5.0 <span className="text-[#131313]/30 mx-1">|</span> 450+ reviews
             </span>
           </div>
@@ -193,19 +198,19 @@ export default function Testimonials() {
             href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-[8px] border border-[#131313]/25 bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] px-5 py-2 text-[13px] font-bold transition-all duration-200 self-start sm:self-center whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-[8px] border border-[#131313]/25 bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] px-5 py-2.5 sm:py-2 text-[13px] font-bold transition-all duration-200 whitespace-nowrap"
           >
             Write a review
           </a>
         </div>
 
-        {/* 4-Card Reviews Carousel with Edge Prev/Next Arrows */}
+        {/* 4-Card Desktop Carousel / All-6 Swipeable Scroll-Snap Strip on Mobile & Tablet */}
         <div className="rev-carousel-row relative">
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous reviews"
-            className="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] border border-[#131313]/15 shadow-[0_6px_18px_rgba(0,0,0,0.12)] items-center justify-center transition-all duration-200 cursor-pointer"
+            className="hidden lg:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] border border-[#131313]/15 shadow-[0_6px_18px_rgba(0,0,0,0.12)] items-center justify-center transition-all duration-200 cursor-pointer"
           >
             <ChevronLeft size={18} strokeWidth={2.4} />
           </button>
@@ -214,16 +219,18 @@ export default function Testimonials() {
             type="button"
             onClick={handleNext}
             aria-label="Next reviews"
-            className="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] border border-[#131313]/15 shadow-[0_6px_18px_rgba(0,0,0,0.12)] items-center justify-center transition-all duration-200 cursor-pointer"
+            className="hidden lg:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] border border-[#131313]/15 shadow-[0_6px_18px_rgba(0,0,0,0.12)] items-center justify-center transition-all duration-200 cursor-pointer"
           >
             <ChevronRight size={18} strokeWidth={2.4} />
           </button>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-            {visibleReviews.map((review) => (
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-3 -mx-4 px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible items-stretch no-scrollbar">
+            {orderedReviews.map((review, idx) => (
               <article
                 key={review.id}
-                className="rev-card h-full flex flex-col bg-white rounded-[16px] border border-[#131313]/10 p-5 sm:p-6 shadow-[0_10px_28px_rgba(19,19,19,0.05)] hover:shadow-[0_18px_42px_rgba(19,19,19,0.1)] hover:border-[#FFD200] hover:-translate-y-1 transition-all duration-300"
+                className={`rev-card shrink-0 w-[82vw] sm:w-[46vw] lg:w-auto snap-start flex flex-col bg-white rounded-[16px] border border-[#131313]/10 p-5 sm:p-6 shadow-[0_10px_28px_rgba(19,19,19,0.05)] hover:shadow-[0_18px_42px_rgba(19,19,19,0.1)] hover:border-[#FFD200] hover:-translate-y-1 transition-all duration-300 ${
+                  idx >= visibleCount ? 'lg:hidden' : ''
+                }`}
               >
                 {/* Header: Avatar + Name + Timestamp + Google G */}
                 <div className="flex items-start justify-between gap-2.5">
@@ -266,13 +273,16 @@ export default function Testimonials() {
           </div>
         </div>
 
-        {/* Bottom-Right Verified Pill matching reference */}
-        <div className="mt-5 flex justify-end">
+        {/* Bottom Swipe Hint (Mobile/Tablet) & Verified Pill */}
+        <div className="mt-4 sm:mt-5 flex items-center justify-between lg:justify-end gap-3">
+          <p className="lg:hidden text-[11.5px] font-medium tracking-[0.06em] uppercase text-[#69727D]">
+            Swipe for all {totalReviews} reviews →
+          </p>
           <a
             href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#FFF8DC] border border-[#FFD200]/65 px-3 py-1.5 text-[11.5px] font-bold text-[#131313] hover:bg-[#FFD200] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#FFF8DC] border border-[#FFD200]/65 px-3 py-1.5 text-[11.5px] font-bold text-[#131313] hover:bg-[#FFD200] transition-colors shrink-0"
           >
             <span>Verified on Google</span>
             <CheckCircle2 size={13} strokeWidth={2.5} className="text-[#131313]" />

@@ -77,17 +77,17 @@ export default function BrandShowcase() {
                 (item, idx) => (
                   <div
                     key={`rf-${idx}`}
-                    className="flex items-center gap-6 sm:gap-8 pr-6 sm:pr-8 shrink-0"
+                    className="flex items-center gap-4 sm:gap-8 pr-4 sm:pr-8 shrink-0"
                   >
                     <img
                       src={LOGOS.hero}
                       alt=""
                       aria-hidden="true"
-                      className="h-6 sm:h-7 md:h-8 w-auto object-contain select-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]"
+                      className="h-5 sm:h-7 md:h-8 w-auto object-contain select-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]"
                     />
                     <DiamondDot className="bg-[#131313]" />
                     <span
-                      className={`text-[clamp(1.2rem,2.2vw,1.95rem)] font-extrabold uppercase tracking-[0.045em] leading-none whitespace-nowrap ${
+                      className={`text-[clamp(0.95rem,3.8vw,1.95rem)] font-extrabold uppercase tracking-[0.045em] leading-none whitespace-nowrap ${
                         item.outline ? 'ribbon-outline-dark' : 'text-[#131313]'
                       }`}
                     >
@@ -109,17 +109,17 @@ export default function BrandShowcase() {
                 (item, idx) => (
                   <div
                     key={`rb-${idx}`}
-                    className="flex items-center gap-6 sm:gap-8 pr-6 sm:pr-8 shrink-0"
+                    className="flex items-center gap-4 sm:gap-8 pr-4 sm:pr-8 shrink-0"
                   >
                     <img
                       src={LOGOS.light}
                       alt=""
                       aria-hidden="true"
-                      className="h-6 sm:h-7 md:h-8 w-auto object-contain select-none"
+                      className="h-5 sm:h-7 md:h-8 w-auto object-contain select-none"
                     />
                     <DiamondDot className="bg-[#FFD200] shadow-[0_0_10px_rgba(255,210,0,0.65)]" />
                     <span
-                      className={`text-[clamp(1.2rem,2.2vw,1.95rem)] font-extrabold uppercase tracking-[0.045em] leading-none whitespace-nowrap ${
+                      className={`text-[clamp(0.95rem,3.8vw,1.95rem)] font-extrabold uppercase tracking-[0.045em] leading-none whitespace-nowrap ${
                         item.outline
                           ? 'ribbon-outline-gold'
                           : item.gold
