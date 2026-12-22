@@ -107,7 +107,6 @@ export default function Hero({ ready, onNavigate }) {
           key={isMobile ? 'hero-mobile' : 'hero-desktop'}
           className="mil-banner-video"
           src={isMobile ? HERO_MEDIA.mobileVideoSrc : HERO_MEDIA.desktopVideoSrc}
-          poster={HERO_MEDIA.posterSrc}
           autoPlay
           muted
           loop
@@ -173,60 +172,6 @@ export default function Hero({ ready, onNavigate }) {
           </div>
         </div>
       </section>
-
-      {/* Floating Google Rating Card (revealed after 5s on desktop) */}
-      <AnimatePresence>
-        {showFloating && (
-          <motion.div
-            key="google-rating-card"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="rating-card"
-          >
-            <GoogleMark />
-            <div className="rating-info">
-              <h4>Google Rating</h4>
-              <div className="flex items-center gap-0.5 mt-0.5" aria-label="5 out of 5 stars">
-                {Array.from({ length: 5 }).map((_, idx) => (
-                  <Star
-                    key={idx}
-                    size={12}
-                    fill="#FF9800"
-                    color="#FF9800"
-                    strokeWidth={1.5}
-                  />
-                ))}
-              </div>
-              <small>5 Star Reviews</small>
-            </div>
-            <button type="button" onClick={openReviewPopup} className="google-button">
-              View
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Floating WhatsApp Button (revealed after 5s) */}
-      <AnimatePresence>
-        {showFloating && (
-          <motion.a
-            key="whatsapp-float"
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat with Regortz on WhatsApp"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="whatsapp-float"
-          >
-            <WhatsAppMark />
-          </motion.a>
-        )}
-      </AnimatePresence>
     </>
   );
 }

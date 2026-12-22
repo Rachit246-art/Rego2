@@ -8,7 +8,7 @@ import team5 from '../assets/images/team-5.webp';
 import team6 from '../assets/images/team-6.webp';
 import officeStrategist from '../assets/images/office-strategist.webp';
 import officeFilmmaker from '../assets/images/office-filmmaker.webp';
-import { CASE_STUDIES, HERO_MEDIA, SERVICES } from '../assets/assetsConfig';
+import { CASE_STUDIES, SERVICES, SHOWREEL_MEDIA } from '../assets/assetsConfig';
 import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
 
 const TEAM_MEMBERS = [
@@ -53,7 +53,7 @@ const OFFICE_SHOTS_BOTTOM = [
     label: 'Rego Tech Lab',
   },
   {
-    src: HERO_MEDIA.posterSrc,
+    src: SHOWREEL_MEDIA.posterSrc,
     alt: 'Regortz cinema camera production setup',
     span: 'col-span-1 md:col-span-3',
     rotate: 'md:-rotate-[1.8deg]',

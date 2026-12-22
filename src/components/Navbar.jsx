@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { BRAND, LOGOS, SERVICES } from '../assets/assetsConfig';
+import { getPillarSlug, slugifyService } from '../data/servicesPagesData';
 
 const SERVICE_ICONS = {
   growth: TrendingUp,
@@ -21,10 +22,11 @@ const NAV_ITEMS = [
   { label: 'Home', href: '#hero' },
   {
     label: 'About Us',
-    href: '#why-choose-us',
+    href: '#/about-us',
     dropdownType: 'simple',
     children: [
-      { label: 'Our Team', subtitle: 'Meet the people behind Regortz', href: '#team' },
+      { label: 'About Regortz', subtitle: 'Our story, mission & timeline', href: '#/about-us' },
+      { label: 'Our Team', subtitle: 'Meet the people behind Regortz', href: '#/team' },
     ],
   },
   {
@@ -32,21 +34,41 @@ const NAV_ITEMS = [
     href: '#services',
     dropdownType: 'mega',
   },
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Case Study', href: '#case-studies' },
-  { label: 'FAQs', href: '#faq' },
-  { label: 'Careers', href: '#team' },
-  { label: 'Blogs', href: '#creative-campaigns' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'Portfolio', href: '#/portfolio' },
+  { label: 'Case Study', href: '#/case-studies' },
+  { label: 'FAQs', href: '#/faqs' },
+  { label: 'Careers', href: '#/careers' },
+  { label: 'Blogs', href: '#/blogs' },
+  { label: 'Contact Us', href: '#/contact' },
 ];
 
-export default function Navbar({ onNavigate }) {
+export default function Navbar({ onNavigate, currentPage = 'home' }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [mobileExpanded, setMobileExpanded] = useState(null);
   const [mobileServiceOpen, setMobileServiceOpen] = useState('growth');
-  const [activeLabel, setActiveLabel] = useState('Home');
+  const [activeLabel, setActiveLabel] = useState(currentPage === 'about' ? 'About Us' : 'Home');
+
+  useEffect(() => {
+    if (currentPage === 'about' || currentPage === 'team') {
+      setActiveLabel('About Us');
+    } else if (currentPage === 'service') {
+      setActiveLabel('Our Services');
+    } else if (currentPage === 'portfolio') {
+      setActiveLabel('Portfolio');
+    } else if (currentPage === 'careers') {
+      setActiveLabel('Careers');
+    } else if (currentPage === 'case-studies' || currentPage === 'case-study-detail') {
+      setActiveLabel('Case Study');
+    } else if (currentPage === 'faqs') {
+      setActiveLabel('FAQs');
+    } else if (currentPage === 'blogs' || currentPage === 'blog-detail') {
+      setActiveLabel('Blogs');
+    } else if (currentPage === 'contact') {
+      setActiveLabel('Contact Us');
+    }
+  }, [currentPage]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -293,9 +315,13 @@ export default function Navbar({ onNavigate }) {
                       <div key={service.id} className="px-5 py-1 flex flex-col">
                         {/* Pillar Header Link */}
                         <a
-                          href={`#service-${service.id}`}
+                          href={`#/services/${getPillarSlug(service.id)}`}
                           onClick={(e) =>
-                            handleLinkClick(e, 'Our Services', `#service-${service.id}`)
+                            handleLinkClick(
+                              e,
+                              'Our Services',
+                              `#/services/${getPillarSlug(service.id)}`
+                            )
                           }
                           className="group flex items-center gap-3 pb-4 mb-3 border-b border-white/10"
                         >
@@ -322,9 +348,13 @@ export default function Navbar({ onNavigate }) {
                           {service.items.map((subItem) => (
                             <li key={subItem}>
                               <a
-                                href={`#service-${service.id}`}
+                                href={`#/services/${slugifyService(subItem)}`}
                                 onClick={(e) =>
-                                  handleLinkClick(e, 'Our Services', `#service-${service.id}`)
+                                  handleLinkClick(
+                                    e,
+                                    'Our Services',
+                                    `#/services/${slugifyService(subItem)}`
+                                  )
                                 }
                                 className="group flex items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-[13.5px] font-medium text-white/78 hover:text-[#131313] hover:bg-[#FFD200] transition-all duration-150"
                               >
@@ -522,12 +552,12 @@ export default function Navbar({ onNavigate }) {
                                               {service.items.map((subItem) => (
                                                 <li key={subItem}>
                                                   <a
-                                                    href={`#service-${service.id}`}
+                                                    href={`#/services/${slugifyService(subItem)}`}
                                                     onClick={(e) =>
                                                       handleLinkClick(
                                                         e,
                                                         'Our Services',
-                                                        `#service-${service.id}`
+                                                        `#/services/${slugifyService(subItem)}`
                                                       )
                                                     }
                                                     className="flex items-center gap-2 text-[13px] text-white/75 hover:text-[#FFD200] py-1 transition-colors"

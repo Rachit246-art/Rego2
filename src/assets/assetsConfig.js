@@ -75,7 +75,6 @@ export const LOGOS = {
 export const HERO_MEDIA = {
   desktopVideoSrc: heroDesktopVideo,
   mobileVideoSrc: heroMobileVideo,
-  posterSrc: showreelPoster,
 };
 
 export const SHOWREEL_MEDIA = {

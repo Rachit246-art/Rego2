@@ -2,25 +2,25 @@ import { ChevronUp, Facebook, Instagram, Linkedin, Mail, Navigation, Youtube } f
 import { BRAND, LOGOS } from '../assets/assetsConfig';
 
 const GROWTH_AND_SOCIAL_LINKS = [
-  { label: 'Meta Ads', href: '#service-growth' },
-  { label: 'Google Ads', href: '#service-growth' },
-  { label: 'LinkedIn Ads', href: '#service-growth' },
-  { label: 'GPT / AI Ads', href: '#service-growth' },
-  { label: 'CRM Integration & Sales Tracking', href: '#service-growth' },
-  { label: 'Bulk WhatsApp & Bulk SMS', href: '#service-growth' },
-  { label: 'CGI Ads', href: '#service-social' },
-  { label: 'AI-Assisted Video Production', href: '#service-social' },
+  { label: 'Meta Ads', href: '#/services/meta-ads' },
+  { label: 'Google Ads', href: '#/services/google-ads' },
+  { label: 'LinkedIn Ads', href: '#/services/linkedin-ads' },
+  { label: 'GPT / AI Ads', href: '#/services/gpt-ai-ads' },
+  { label: 'CRM Integration & Sales Tracking', href: '#/services/crm-integration' },
+  { label: 'Bulk WhatsApp & Bulk SMS', href: '#/services/bulk-whatsapp' },
+  { label: 'CGI Ads', href: '#/services/cgi-ads' },
+  { label: 'AI-Assisted Video Production', href: '#/services/ai-assisted-video-production' },
 ];
 
 const TECH_AND_CREATIVE_LINKS = [
-  { label: 'Single Page Site', href: '#service-tech' },
-  { label: 'Landing Pages', href: '#service-tech' },
-  { label: 'Websites & E-Commerce', href: '#service-tech' },
-  { label: 'Apps', href: '#service-tech' },
-  { label: 'CRMs & SaaS / Micro SaaS', href: '#service-tech' },
-  { label: 'Social Media & Branding', href: '#service-social' },
-  { label: 'Original Content Creation', href: '#service-social' },
-  { label: 'Content Creation / Handling', href: '#service-social' },
+  { label: 'Single Page Site', href: '#/services/single-page-site' },
+  { label: 'Landing Pages', href: '#/services/landing-pages' },
+  { label: 'Websites & E-Commerce', href: '#/services/websites' },
+  { label: 'Apps', href: '#/services/apps' },
+  { label: 'CRMs & SaaS / Micro SaaS', href: '#/services/crms' },
+  { label: 'Social Media & Branding', href: '#/services/social-media' },
+  { label: 'Original Content Creation', href: '#/services/original-content-creation' },
+  { label: 'Content Creation / Handling', href: '#/services/content-creation-handling' },
 ];
 
 const SOCIAL_ICON_MAP = {

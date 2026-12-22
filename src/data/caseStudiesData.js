@@ -1,0 +1,450 @@
+import { CASE_STUDIES, SERVICES, VIRAL_REELS } from '../assets/assetsConfig';
+
+export const DETAILED_CASE_STUDIES = [
+  {
+    slug: 'aurelia-brand-recall',
+    featured: true,
+    brand: 'AURELIA',
+    client: 'Aurelia Luxury Living',
+    industry: 'Real Estate & Luxury Interiors',
+    location: 'Bengaluru, India',
+    duration: '8 Weeks',
+    tags: ['REGO GROWTH', 'REGO SOCIAL'],
+    title: 'Over 240% Growth in Brand Recall & High-Intent Enquiries',
+    heroHeadline: 'From Quiet Showroom to Bengaluru’s Most Talked-About Address',
+    image: CASE_STUDIES[0].image,
+    cardStats: [
+      { value: '240%', label: 'Growth in Brand Recall' },
+      { value: '3.8×', label: 'Qualified Site Visits' },
+    ],
+    heroStats: [
+      { value: '240%', label: 'Increase in Brand Recall' },
+      { value: '3.8×', label: 'Increase in Site Visits' },
+      { value: '-32%', label: 'Lower Cost Per Lead' },
+    ],
+    servicesProvided: 'Brand Identity, Meta Ads, Google Search, Landing Pages, CRM Integration',
+    intro: [
+      'Aurelia Luxury Living partnered with Regortz to elevate its digital presence across Bengaluru and capture high-intent luxury homebuyers.',
+      'In just 8 weeks, our integrated Growth, Tech, and Social teams rebuilt their funnel from first impression to scheduled site visit.',
+    ],
+    challenge: [
+      'Strong offline reputation, but low organic search visibility and inconsistent digital branding.',
+      'Generic social creatives failing to attract qualified high-ticket buyer enquiries.',
+      'No closed-loop CRM tracking connecting ad spend to actual showroom visits.',
+    ],
+    objectives: [
+      'Position Aurelia as a category leader in luxury Bengaluru living.',
+      'Drive qualified site-visit bookings through Meta and Google Ads.',
+      'Unify landing pages, WhatsApp responses, and CRM attribution.',
+    ],
+    approach: [
+      {
+        title: 'Brand & Visual Refresh',
+        desc: 'We crafted an editorial gold-and-obsidian creative system tailored to luxury buyers.',
+        points: ['Custom typography & visual grid', 'High-contrast social templates', 'Cohesive brochure & deck design', 'Story-driven launch film'],
+      },
+      {
+        title: 'Full-Funnel Paid Acquisition',
+        desc: 'Targeted campaigns capturing both high-intent searchers and affluent lookalike audiences.',
+        points: ['Google Search & PMax setup', 'Meta Reels & Carousel ads', 'Dedicated landing pages', 'CRM & WhatsApp lead sync'],
+      },
+    ],
+    summary: 'By combining luxury creative direction with disciplined attribution, Aurelia scaled qualified enquiries while reducing cost per lead by 32%.',
+  },
+  {
+    slug: 'spicecraft-organic-views',
+    brand: 'SpiceCraft',
+    client: 'SpiceCraft Kitchen',
+    industry: 'Food & Hospitality',
+    location: 'Bengaluru, India',
+    duration: '12 Weeks',
+    tags: ['REGO SOCIAL', 'REGO GROWTH'],
+    title: 'How SpiceCraft Generated 18M+ Organic Views & 4.2× Orders',
+    heroHeadline: 'Turning Everyday Recipes Into Viral Reels & Repeat Orders',
+    image: CASE_STUDIES[1].image,
+    cardStats: [
+      { value: '18M+', label: 'Organic Reels Views' },
+      { value: '4.2×', label: 'Direct Order Growth' },
+    ],
+    heroStats: [
+      { value: '18M+', label: 'Organic Video Views' },
+      { value: '4.2×', label: 'Increase in Direct Orders' },
+      { value: '62K+', label: 'New Instagram Followers' },
+    ],
+    servicesProvided: 'Original Content Creation, Reels Strategy, Meta Ads, WhatsApp Broadcasts',
+    intro: [
+      'SpiceCraft needed to break through crowded food feeds and reduce reliance on high-commission aggregator apps.',
+      'Regortz built a studio-led Reels engine paired with hyperlocal Meta Ads and automated WhatsApp order drops.',
+    ],
+    challenge: [
+      'Flat organic engagement despite strong in-store customer satisfaction.',
+      'Heavy commission fees eroding margins on third-party delivery platforms.',
+      'Inconsistent posting cadence with no hook-testing framework.',
+    ],
+    objectives: [
+      'Build repeatable viral Reels formats showcasing signature dishes.',
+      'Grow direct website and WhatsApp orders across key Bengaluru zones.',
+      'Retain repeat diners through automated broadcast offers.',
+    ],
+    approach: [
+      {
+        title: 'Studio Reels Engine',
+        desc: 'Weekly high-speed tabletop shoots designed for the first 2 seconds of retention.',
+        points: ['Scripted hook testing', '4K macro food cinematography', 'Trend-synced audio editing', 'Creator collab cutdowns'],
+      },
+      {
+        title: 'Hyperlocal Conversion Ads',
+        desc: 'Geo-fenced Meta campaigns turning video viewers into same-day diners.',
+        points: ['3km radius offer ads', 'Click-to-WhatsApp menus', 'Retargeting video engagers', 'Weekly ROAS optimization'],
+      },
+    ],
+    summary: 'SpiceCraft turned social media into its highest-margin growth channel with 18M+ views and a 4.2× surge in direct orders.',
+  },
+  {
+    slug: 'kova-cgi-launch',
+    brand: 'KOVA',
+    client: 'Kova Audio',
+    industry: 'Consumer Electronics / D2C',
+    location: 'Pan-India',
+    duration: '6 Weeks',
+    tags: ['REGO SOCIAL', 'REGO TECH'],
+    title: 'How Kova’s CGI Launch Campaign Delivered 4.6× ROAS',
+    heroHeadline: 'Stopping Scrolls With Photorealistic 3D & FOOH Storytelling',
+    image: CASE_STUDIES[2].image,
+    cardStats: [
+      { value: '4.6×', label: 'Launch Campaign ROAS' },
+      { value: '12M+', label: 'Shareable Reach' },
+    ],
+    heroStats: [
+      { value: '4.6×', label: 'Product Launch ROAS' },
+      { value: '12M+', label: 'Total Campaign Reach' },
+      { value: '+88%', label: 'Pre-Order Lift' },
+    ],
+    servicesProvided: 'CGI Ads, AI-Assisted Video, E-Commerce Landing Page, Paid Social',
+    intro: [
+      'Launching a flagship audio product against global giants meant Kova needed an unforgettable visual hook.',
+      'Our CGI and performance teams engineered a faux-out-of-home campaign paired with a blazing-fast launch page.',
+    ],
+    challenge: [
+      'High ad fatigue across standard product-shot carousels.',
+      'Slow legacy product page hurting mobile conversion rates.',
+      'Limited launch window requiring rapid creative iteration.',
+    ],
+    objectives: [
+      'Spark organic shares and earned media with CGI launch films.',
+      'Achieve sub-second mobile page load for paid traffic.',
+      'Drive profitable pre-orders within the first 30 days.',
+    ],
+    approach: [
+      {
+        title: 'CGI & AI Video Production',
+        desc: 'Photorealistic 3D visuals placed into iconic urban settings for instant curiosity.',
+        points: ['3D product lighting & VFX', 'Sound-designed teaser cuts', 'AI variant hook testing', 'Vertical 9:16 exports'],
+      },
+      {
+        title: 'High-Velocity Launch Store',
+        desc: 'A distraction-free mobile checkout engineered to convert viral traffic.',
+        points: ['Single-page launch funnel', 'UPI express checkout', 'Pixel & CAPI tracking', 'Urgency wait-list flows'],
+      },
+    ],
+    summary: 'Kova sold out its first production batch with a 4.6× ROAS and over 12M campaign impressions.',
+  },
+  {
+    slug: 'brewline-d2c-growth',
+    brand: 'BREWLINE',
+    client: 'Brewline Roasters',
+    industry: 'Specialty Coffee / D2C',
+    location: 'Bengaluru & Mumbai',
+    duration: '10 Weeks',
+    tags: ['REGO GROWTH', 'REGO TECH'],
+    title: 'How Brewline Grew Direct D2C Orders by 175%',
+    heroHeadline: 'Scaling Subscription Coffee Through Speed, Tracking & Retention',
+    image: CASE_STUDIES[3].image,
+    cardStats: [
+      { value: '175%', label: 'Direct Order Growth' },
+      { value: '3.1×', label: 'Customer LTV Lift' },
+    ],
+    heroStats: [
+      { value: '175%', label: 'Increase in Direct Orders' },
+      { value: '3.1×', label: 'Subscription LTV Lift' },
+      { value: '29%', label: 'Cart Recovery Rate' },
+    ],
+    servicesProvided: 'E-Commerce Site, Meta Ads, Bulk WhatsApp, CRM Retention',
+    intro: [
+      'Brewline wanted to turn one-time coffee buyers into loyal monthly subscribers buying directly from their storefront.',
+      'We redesigned their D2C experience and wired automated WhatsApp and email retention sequences.',
+    ],
+    challenge: [
+      'High cart abandonment on mobile checkout screens.',
+      'No automated post-purchase replenishment reminders.',
+      'Fragmented attribution across Instagram and Google.',
+    ],
+    objectives: [
+      'Boost mobile checkout conversion and average order value.',
+      'Launch automated WhatsApp cart recovery and refill nudges.',
+      'Scale paid acquisition profitably across Bengaluru and Mumbai.',
+    ],
+    approach: [
+      {
+        title: 'Conversion-First Storefront',
+        desc: 'Streamlined subscription toggles, bundle upsells, and one-tap UPI payments.',
+        points: ['Mobile-first UX redesign', 'Bundle & save flows', 'Fast image delivery', 'GA4 enhanced ecommerce'],
+      },
+      {
+        title: 'Retention Automation',
+        desc: 'Timely WhatsApp reminders synced to each customer’s roast schedule.',
+        points: ['Abandoned cart nudges', '21-day refill broadcasts', 'VIP tasting invites', 'Cohort LTV dashboards'],
+      },
+    ],
+    summary: 'Brewline achieved a 175% jump in direct orders and tripled subscriber lifetime value.',
+  },
+  {
+    slug: 'nexora-lead-velocity',
+    brand: 'NEXORA',
+    client: 'Nexora Cloud Systems',
+    industry: 'B2B SaaS',
+    location: 'Bengaluru, India',
+    duration: '9 Weeks',
+    tags: ['REGO GROWTH', 'REGO TECH'],
+    title: 'How Nexora Increased Qualified B2B Leads by 3.8×',
+    heroHeadline: 'Precision LinkedIn ABM & High-Converting Demo Funnels',
+    image: SERVICES[0].image,
+    cardStats: [
+      { value: '3.8×', label: 'Lead Velocity Lift' },
+      { value: '62%', label: 'Demo Show-Up Rate' },
+    ],
+    heroStats: [
+      { value: '3.8×', label: 'Qualified Lead Velocity' },
+      { value: '62%', label: 'Demo Show-Up Rate' },
+      { value: '-28%', label: 'Cost Per SQL' },
+    ],
+    servicesProvided: 'LinkedIn Ads, Google Ads, Landing Pages, CRM Integration',
+    intro: [
+      'Nexora needed consistent enterprise demo requests from CTOs and product leaders across India.',
+      'We combined LinkedIn ABM targeting with crisp product-led landing pages and instant CRM routing.',
+    ],
+    challenge: [
+      'Broad campaigns generating unqualified student and freelancer sign-ups.',
+      'Slow manual follow-ups causing hot demo leads to go cold.',
+      'Unclear reporting between marketing spend and sales pipeline.',
+    ],
+    objectives: [
+      'Filter targeting exclusively to decision-makers at funded companies.',
+      'Automate instant CRM assignment and WhatsApp demo reminders.',
+      'Lower cost per sales-qualified lead quarter over quarter.',
+    ],
+    approach: [
+      {
+        title: 'ABM & Search Precision',
+        desc: 'Account-based LinkedIn ads paired with bottom-funnel Google Search.',
+        points: ['CXO title segmentation', 'Lead Gen Form sync', 'Competitor search defense', 'Retargeting case studies'],
+      },
+      {
+        title: 'RevOps & Speed-to-Lead',
+        desc: 'Sub-30-second lead routing into HubSpot with automated reminders.',
+        points: ['Dedicated demo pages', 'Instant Slack & CRM alerts', 'Calendar reminder flows', 'Pipeline ROI tracking'],
+      },
+    ],
+    summary: 'Nexora scaled enterprise SQL volume by 3.8× while cutting cost per qualified demo by 28%.',
+  },
+  {
+    slug: 'orbita-video-plays',
+    brand: 'ORBITA',
+    client: 'Orbita Mobility',
+    industry: 'EV & Automotive',
+    location: 'South India',
+    duration: '8 Weeks',
+    tags: ['REGO SOCIAL', 'REGO GROWTH'],
+    title: 'How Orbita Reached 12M+ Plays & Doubled Test Rides',
+    heroHeadline: 'High-Energy Launch Films Built for Modern EV Riders',
+    image: SERVICES[2].image,
+    cardStats: [
+      { value: '12M+', label: 'Campaign Video Plays' },
+      { value: '2.1×', label: 'Test-Ride Bookings' },
+    ],
+    heroStats: [
+      { value: '12M+', label: 'Video Campaign Plays' },
+      { value: '2.1×', label: 'Test-Ride Bookings' },
+      { value: '4.1%', label: 'Average CTR' },
+    ],
+    servicesProvided: 'Brand Film, Reels Production, YouTube Ads, Meta Lead Ads',
+    intro: [
+      'Orbita wanted to make its new electric scooter launch feel cinematic, youthful, and unmistakably local.',
+      'Our studio produced a hero launch film and 14 vertical ad cutdowns optimized for YouTube and Instagram.',
+    ],
+    challenge: [
+      'Low differentiation against established EV competitors.',
+      'High drop-off on long-form product explainer videos.',
+      'Disconnected test-ride booking flow on mobile.',
+    ],
+    objectives: [
+      'Create thumb-stopping video assets tailored for Gen Z riders.',
+      'Capture test-ride bookings directly inside Meta and YouTube.',
+      'Track dealership visits back to city-level campaigns.',
+    ],
+    approach: [
+      {
+        title: 'Cinematic Street Production',
+        desc: 'Fast-paced Bengaluru street shoots paired with punchy motion graphics.',
+        points: ['Hero 60s launch film', '14 vertical ad cutdowns', 'Sound & color grading', 'Creator ride-along edits'],
+      },
+      {
+        title: 'City-Level Booking Funnel',
+        desc: 'Geo-targeted campaigns routing directly to nearest dealership slots.',
+        points: ['YouTube in-stream ads', 'Meta instant booking forms', 'WhatsApp slot confirmation', 'Showroom attribution'],
+      },
+    ],
+    summary: 'Orbita crossed 12M video plays and more than doubled showroom test-ride bookings.',
+  },
+  {
+    slug: 'velour-clinics-seo',
+    brand: 'VELOUR',
+    client: 'Velour Skin & Hair Clinics',
+    industry: 'Healthcare & Aesthetics',
+    location: 'Bengaluru, India',
+    duration: '12 Weeks',
+    tags: ['REGO GROWTH', 'REGO TECH'],
+    title: 'How Velour Clinics Grew Patient Enquiries by 310%',
+    heroHeadline: 'Building Trust Across Search, AI Answers & WhatsApp',
+    image: VIRAL_REELS[0].image,
+    cardStats: [
+      { value: '310%', label: 'Patient Enquiry Growth' },
+      { value: '5.0★', label: 'Google Profile Rating' },
+    ],
+    heroStats: [
+      { value: '310%', label: 'Growth in Enquiries' },
+      { value: '5.0★', label: 'Verified Google Rating' },
+      { value: '-36%', label: 'Cost Per Consultation' },
+    ],
+    servicesProvided: 'Google Ads, Landing Pages, WhatsApp Automation, Social Media',
+    intro: [
+      'Velour wanted consistent consultation bookings for high-value dermatology treatments across 3 Bengaluru clinics.',
+      'We aligned treatment-specific landing pages with Google Search, social proof, and fast WhatsApp scheduling.',
+    ],
+    challenge: [
+      'High competition driving inflated CPCs on broad skin-care keywords.',
+      'Patients dropping off before completing long booking forms.',
+      'Minimal structured trust signals on treatment pages.',
+    ],
+    objectives: [
+      'Rank and convert on high-intent treatment searches.',
+      'Simplify mobile consultation booking to under 20 seconds.',
+      'Build authentic doctor-led Reels for organic trust.',
+    ],
+    approach: [
+      {
+        title: 'Treatment Landing Architecture',
+        desc: 'Dedicated mobile-first pages for each core clinic service.',
+        points: ['Doctor authority sections', 'Before/after trust blocks', 'One-tap WhatsApp booking', 'Fast call tracking'],
+      },
+      {
+        title: 'High-Intent Search & Reels',
+        desc: 'Capturing demand at search while educating audiences on Instagram.',
+        points: ['Exact-match Google Ads', 'Negative keyword sculpting', 'Doctor Q&A reels', 'Automated reminders'],
+      },
+    ],
+    summary: 'Velour grew patient enquiries by 310% while lowering cost per consultation by 36%.',
+  },
+  {
+    slug: 'kinetics-app-growth',
+    brand: 'KINETICS',
+    client: 'Kinetics Fitness App',
+    industry: 'Health & Wellness App',
+    location: 'Pan-India',
+    duration: '10 Weeks',
+    tags: ['REGO TECH', 'REGO GROWTH'],
+    title: 'How Kinetics Scaled App Sign-Ups by 220% in 10 Weeks',
+    heroHeadline: 'Frictionless Onboarding Meets Creative-Led Paid Social',
+    image: VIRAL_REELS[4].image,
+    cardStats: [
+      { value: '220%', label: 'Growth in Sign-Ups' },
+      { value: '4.1×', label: 'Trial-to-Paid Lift' },
+    ],
+    heroStats: [
+      { value: '220%', label: 'Increase in App Sign-Ups' },
+      { value: '4.1×', label: 'Trial-to-Paid Lift' },
+      { value: '4.8★', label: 'App Store Rating' },
+    ],
+    servicesProvided: 'Mobile App UX, Meta App Ads, AI Video Production, Analytics',
+    intro: [
+      'Kinetics had strong retention once users finished onboarding, but top-of-funnel install costs were stalling growth.',
+      'We redesigned the first 3 screens and rolled out AI-assisted video creatives across Meta and YouTube.',
+    ],
+    challenge: [
+      'High cost per install on generic fitness stock creatives.',
+      'Drop-offs during account creation and plan selection.',
+      'Limited visibility into which creative drove paid subscribers.',
+    ],
+    objectives: [
+      'Lower CPI through authentic creator and AI video variants.',
+      'Streamline onboarding to boost day-7 activation.',
+      'Connect ad-set attribution to subscription revenue.',
+    ],
+    approach: [
+      {
+        title: 'Onboarding UX Sprint',
+        desc: 'Simplified user flow getting new riders to their first workout faster.',
+        points: ['3-step sign-up flow', 'Social login integration', 'Clear trial pricing UI', 'Event funnel tracking'],
+      },
+      {
+        title: 'Creative-Led App Scaling',
+        desc: 'Continuous weekly testing of hooks, formats, and AI scenes.',
+        points: ['Meta App Install ads', 'YouTube Shorts testing', 'In-app event optimization', 'Weekly cohort audits'],
+      },
+    ],
+    summary: 'Kinetics scaled sign-ups by 220% and boosted trial-to-paid conversions 4.1×.',
+  },
+  {
+    slug: 'aroma-brand-system',
+    brand: 'AROMA',
+    client: 'Aroma Botanicals',
+    industry: 'Beauty & Personal Care',
+    location: 'Bengaluru, India',
+    duration: '7 Weeks',
+    tags: ['REGO SOCIAL', 'REGO TECH'],
+    title: 'How Aroma’s Rebrand Lifted E-Commerce Conversion by 68%',
+    heroHeadline: 'Elevating Clean Beauty Into a Category-Defining Storefront',
+    image: VIRAL_REELS[1].image,
+    cardStats: [
+      { value: '68%', label: 'Conversion Rate Lift' },
+      { value: '+44%', label: 'Average Order Value' },
+    ],
+    heroStats: [
+      { value: '68%', label: 'Higher Store Conversion' },
+      { value: '+44%', label: 'Average Order Value' },
+      { value: '2.7×', label: 'Repeat Purchase Rate' },
+    ],
+    servicesProvided: 'Branding, E-Commerce Site, Packaging Direction, Social Content',
+    intro: [
+      'Aroma Botanicals wanted to move beyond marketplace discounts and build a luxury direct-to-consumer brand.',
+      'Regortz reimagined their visual identity, rebuilt the storefront, and launched studio-grade product content.',
+    ],
+    challenge: [
+      'Generic storefront failing to justify premium ingredient pricing.',
+      'Weak product storytelling on mobile PDPs.',
+      'Low repeat purchase rates after initial discount orders.',
+    ],
+    objectives: [
+      'Establish a cohesive, luxury botanical brand world.',
+      'Redesign mobile PDPs for higher trust and AOV.',
+      'Create repeatable studio imagery for ads and organic feeds.',
+    ],
+    approach: [
+      {
+        title: 'Luxury Brand Identity',
+        desc: 'Editorial typography, refined color tokens, and art-directed product stills.',
+        points: ['Brand book & logo suite', 'Art-directed studio shoot', 'Ingredient story cards', 'Social launch kit'],
+      },
+      {
+        title: 'E-Commerce Upgrade',
+        desc: 'Blazing-fast mobile product pages with bundle builders and reviews.',
+        points: ['Custom PDP layouts', 'Routine bundle upsells', 'UPI express checkout', 'WhatsApp post-care flows'],
+      },
+    ],
+    summary: 'Aroma’s rebrand lifted store conversion rate by 68% and boosted average order value by 44%.',
+  },
+];
+
+export function getDetailedCaseStudy(slug) {
+  return DETAILED_CASE_STUDIES.find((item) => item.slug === slug) || DETAILED_CASE_STUDIES[0];
+}

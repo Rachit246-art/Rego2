@@ -114,8 +114,8 @@ export default function Services({ onNavigate }) {
                 key={service.id}
                 className="luxury-service-card group h-full flex flex-col bg-white rounded-[22px] border border-[#131313]/12 shadow-[0_14px_38px_rgba(19,19,19,0.06)] hover:shadow-[0_26px_58px_rgba(19,19,19,0.12)] hover:border-[#FFD200]/90 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
               >
-                {/* Top Full-Bleed 16:10 Visual */}
-                <div className="service-media-reveal clip-reveal-media relative aspect-[16/10] w-full bg-[#111111] overflow-hidden shrink-0">
+                {/* Top Full-Bleed Compact Visual */}
+                <div className="service-media-reveal clip-reveal-media relative aspect-[16/8.5] w-full bg-[#111111] overflow-hidden shrink-0">
                   <img
                     src={service.image}
                     alt={service.imageAlt}
@@ -133,36 +133,36 @@ export default function Services({ onNavigate }) {
                   </span>
                 </div>
 
-                {/* Equal-Height Card Body */}
-                <div className="flex-1 flex flex-col p-5 sm:p-7 xl:p-8">
+                {/* Equal-Height Compact Card Body */}
+                <div className="flex-1 flex flex-col p-5 sm:p-6">
                   {/* Inline Sculpted Icon + Title Row */}
-                  <div className="flex items-center gap-3 sm:gap-3.5 min-h-[48px] sm:min-h-[56px]">
+                  <div className="flex items-center gap-3 min-h-[44px]">
                     <div
-                      className={`w-11 h-11 sm:w-13 sm:h-13 rounded-full shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
+                      className={`w-10 h-10 rounded-full shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
                         isGold
                           ? 'milestone-orb-gold text-[#141108]'
                           : 'milestone-orb-coral text-[#FFD200]'
                       }`}
                     >
-                      <Icon size={20} strokeWidth={2.2} />
+                      <Icon size={18} strokeWidth={2.2} />
                     </div>
 
-                    <h3 className="text-[1.18rem] sm:text-[1.35rem] xl:text-[1.5rem] font-extrabold tracking-[0.01em] leading-[1.15] text-[#131313] uppercase">
+                    <h3 className="text-[1.12rem] sm:text-[1.24rem] font-extrabold tracking-[0.01em] leading-[1.15] text-[#131313] uppercase">
                       {service.title}
                     </h3>
                   </div>
 
                   {/* Description */}
-                  <p className="mt-3.5 sm:mt-4 text-[14px] sm:text-[15px] font-light leading-[1.65] text-[#1F2124]/75">
+                  <p className="mt-3 text-[13.5px] font-light leading-[1.58] text-[#1F2124]/75">
                     {service.description}
                   </p>
 
-                  {/* Clean Deliverable List */}
-                  <ul className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-[#131313]/10 space-y-2 sm:space-y-2.5 flex-1">
+                  {/* Compact 2-Column Deliverable List */}
+                  <ul className="mt-4 pt-4 border-t border-[#131313]/10 grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 flex-1 content-start">
                     {service.items.map((item) => (
                       <li
                         key={item}
-                        className="flex items-center gap-2.5 text-[13.5px] sm:text-[14.5px] font-medium text-[#131313]/90"
+                        className="flex items-center gap-2 text-[12.5px] sm:text-[13px] font-medium text-[#131313]/90 leading-snug"
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full shrink-0 ${
@@ -175,14 +175,14 @@ export default function Services({ onNavigate }) {
                   </ul>
 
                   {/* Aligned Bottom Action Footer */}
-                  <div className="mt-7 pt-5 border-t border-[#131313]/10 flex items-center justify-between gap-4">
+                  <div className="mt-5 pt-4 border-t border-[#131313]/10 flex items-center justify-between gap-4">
                     <a
                       href={service.href}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate?.(service.href);
                       }}
-                      className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.16em] text-[#131313] group-hover:text-[#C87D00] transition-colors"
+                      className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#131313] group-hover:text-[#C87D00] transition-colors"
                     >
                       See Our Work
                     </a>
@@ -194,10 +194,10 @@ export default function Services({ onNavigate }) {
                         onNavigate?.(service.href);
                       }}
                       aria-label={`Explore ${service.title}`}
-                      className="w-10 h-10 rounded-full bg-[#131313] text-[#FFD200] flex items-center justify-center group-hover:bg-[#FFD200] group-hover:text-[#131313] transition-all duration-300 group-hover:scale-105"
+                      className="w-9 h-9 rounded-full bg-[#131313] text-[#FFD200] flex items-center justify-center group-hover:bg-[#FFD200] group-hover:text-[#131313] transition-all duration-300 group-hover:scale-105"
                     >
                       <ArrowUpRight
-                        size={17}
+                        size={16}
                         strokeWidth={2.5}
                         className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       />

@@ -279,7 +279,11 @@ export default function SocialPlatforms() {
 
               {/* Animated Relative Reach Meter */}
               <div className="mt-5 pt-4 border-t border-[#131313]/8">
-                <div className="w-full h-1.5 rounded-full bg-[#131313]/8 overflow-hidden">
+                <div className="flex items-center justify-between text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#69727D] mb-2">
+                  <span>India Reach Share</span>
+                  <span className="text-[#131313] tabular-nums">{platform.barPct}%</span>
+                </div>
+                <div className="w-full h-2 rounded-full bg-[#131313]/8 overflow-hidden">
                   <div
                     className="sp-bar-fill h-full rounded-full"
                     style={{
@@ -293,8 +297,8 @@ export default function SocialPlatforms() {
           ))}
         </div>
 
-        {/* Bottom Left-Accent Callout Card matching reference */}
-        <div className="sp-callout relative mt-7 sm:mt-10 bg-white rounded-[16px] border border-[#131313]/10 shadow-[0_12px_34px_rgba(19,19,19,0.05)] overflow-hidden pl-5 pr-4 sm:pl-9 sm:pr-10 py-5 sm:py-7">
+        {/* Bottom Luxury Obsidian & Gold Callout Card */}
+        <div className="sp-callout relative mt-8 sm:mt-10 bg-[#0B0B0D] rounded-[18px] border border-[#FFD200]/30 shadow-[0_20px_48px_rgba(19,19,19,0.16)] overflow-hidden pl-6 pr-5 sm:pl-10 sm:pr-10 py-6 sm:py-7">
           <span
             aria-hidden="true"
             className="sp-callout-bar absolute left-0 top-0 bottom-0 w-[5px]"
@@ -302,9 +306,9 @@ export default function SocialPlatforms() {
               background: 'linear-gradient(180deg, #FFE259 0%, #FFD200 55%, #C99200 100%)',
             }}
           />
-          <p className="text-[14px] sm:text-[16.5px] font-normal leading-[1.68] text-[#131313]/90">
+          <p className="text-[14px] sm:text-[16.5px] font-light leading-[1.68] text-white/88">
             Many social media agencies in Bengaluru stop at the post. Because{' '}
-            <strong className="font-bold text-[#131313]">REGO TECH</strong> builds your landing
+            <strong className="font-extrabold text-[#FFD200]">REGO TECH</strong> builds your landing
             pages and sets up CRM &amp; sales tracking, you see exactly which content and ads lead
             to enquiries — not just likes.
           </p>
