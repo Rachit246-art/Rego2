@@ -5,12 +5,14 @@ import { CASE_STUDIES } from '../assets/assetsConfig';
 import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
 import { animateClipReveal } from '../animations/scrollAnimations';
 
-function CaseStudyDodecahedron({ positionStyle }) {
+function CaseStudyDodecahedron({ positionStyle, scale = 1 }) {
   return (
     <div
       className="mil-animation"
       style={{
         display: 'inline-block',
+        transform: `scale(${scale})`,
+        transformOrigin: 'center center',
         ...positionStyle,
       }}
       aria-hidden="true"
@@ -19,7 +21,7 @@ function CaseStudyDodecahedron({ positionStyle }) {
         {Array.from({ length: 12 }).map((_, i) => (
           <div key={i} className="mil-pentagon">
             {Array.from({ length: 5 }).map((__, j) => (
-              <div key={j} style={{ borderTopColor: 'rgba(19, 19, 19, 0.42)' }} />
+              <div key={j} style={{ borderTopColor: 'rgba(19, 19, 19, 0.65)' }} />
             ))}
           </div>
         ))}
@@ -222,25 +224,32 @@ export default function CaseStudies({ onNavigate }) {
       {/* Hero-style floating rotating wireframe dodecahedrons */}
       <div className="mil-animation-frame" aria-hidden="true">
         <CaseStudyDodecahedron
-          positionStyle={{
-            top: '2rem',
-            left: '-5.5rem',
-            opacity: 0.45,
-          }}
+          scale={1.55}
+          positionStyle={{ top: '2rem', left: '-2rem', opacity: 0.72 }}
         />
         <CaseStudyDodecahedron
-          positionStyle={{
-            top: '38%',
-            right: '-6rem',
-            opacity: 0.4,
-          }}
+          scale={1.4}
+          positionStyle={{ top: '6%', right: '6%', opacity: 0.64 }}
         />
         <CaseStudyDodecahedron
-          positionStyle={{
-            bottom: '-5rem',
-            left: '26%',
-            opacity: 0.32,
-          }}
+          scale={1.65}
+          positionStyle={{ top: '36%', left: '6%', opacity: 0.58 }}
+        />
+        <CaseStudyDodecahedron
+          scale={1.5}
+          positionStyle={{ top: '32%', right: '18%', opacity: 0.48 }}
+        />
+        <CaseStudyDodecahedron
+          scale={1.85}
+          positionStyle={{ top: '52%', right: '-3rem', opacity: 0.68 }}
+        />
+        <CaseStudyDodecahedron
+          scale={1.5}
+          positionStyle={{ bottom: '-3rem', left: '16%', opacity: 0.6 }}
+        />
+        <CaseStudyDodecahedron
+          scale={1.35}
+          positionStyle={{ bottom: '2rem', right: '22%', opacity: 0.52 }}
         />
       </div>
 

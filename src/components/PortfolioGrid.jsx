@@ -104,12 +104,14 @@ const PORTFOLIO_ITEMS = [
 
 const CATEGORIES = ['BRAND CONSULTANCY', 'ALL WORK', 'CGI & FILM', 'DIGITAL & SOCIAL'];
 
-function PortfolioDodecahedron({ positionStyle }) {
+function PortfolioDodecahedron({ positionStyle, scale = 1 }) {
   return (
     <div
       className="mil-animation"
       style={{
         display: 'inline-block',
+        transform: `scale(${scale})`,
+        transformOrigin: 'center center',
         ...positionStyle,
       }}
       aria-hidden="true"
@@ -197,13 +199,32 @@ export default function PortfolioGrid({ onNavigate }) {
       {/* Pure Black + Floating Rotating Wireframe Dodecahedrons (same as Hero) */}
       <div className="mil-animation-frame" aria-hidden="true">
         <PortfolioDodecahedron
-          positionStyle={{ top: '4%', left: '6%', opacity: 0.2 }}
+          scale={1.55}
+          positionStyle={{ top: '2%', left: '4%', opacity: 0.24 }}
         />
         <PortfolioDodecahedron
-          positionStyle={{ top: '46%', right: '5%', opacity: 0.18 }}
+          scale={1.35}
+          positionStyle={{ top: '6%', right: '8%', opacity: 0.2 }}
         />
         <PortfolioDodecahedron
-          positionStyle={{ bottom: '-60px', left: '22%', opacity: 0.16 }}
+          scale={1.7}
+          positionStyle={{ top: '34%', left: '42%', opacity: 0.14 }}
+        />
+        <PortfolioDodecahedron
+          scale={1.45}
+          positionStyle={{ top: '42%', left: '-2%', opacity: 0.18 }}
+        />
+        <PortfolioDodecahedron
+          scale={1.85}
+          positionStyle={{ top: '48%', right: '2%', opacity: 0.22 }}
+        />
+        <PortfolioDodecahedron
+          scale={1.5}
+          positionStyle={{ bottom: '-40px', left: '16%', opacity: 0.2 }}
+        />
+        <PortfolioDodecahedron
+          scale={1.4}
+          positionStyle={{ bottom: '-20px', right: '18%', opacity: 0.18 }}
         />
       </div>
 

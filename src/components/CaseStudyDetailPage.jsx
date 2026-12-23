@@ -26,6 +26,25 @@ export default function CaseStudyDetailPage({ slug, onNavigate }) {
     setActiveId('overview');
   }, [slug]);
 
+  // Automatically highlight the active sidebar section on scroll
+  useEffect(() => {
+    const onScroll = () => {
+      const triggerY = 180;
+      let current = SIDEBAR_LINKS[0].id;
+      for (const item of SIDEBAR_LINKS) {
+        const el = document.getElementById(`cs-sec-${item.id}`);
+        if (el && el.getBoundingClientRect().top <= triggerY) {
+          current = item.id;
+        }
+      }
+      setActiveId(current);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [slug]);
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) return;
@@ -154,8 +173,8 @@ export default function CaseStudyDetailPage({ slug, onNavigate }) {
               <span>All Case Studies</span>
             </button>
 
-            <div className="hidden lg:flex flex-col items-center justify-center w-24 h-24 rounded-full bg-[#0B0B0D] border-2 border-[#FFCC00] text-[#FFCC00] font-black tracking-[0.12em] text-sm shadow-md mb-6">
-              {study.brand.slice(0, 6)}
+            <div className="hidden lg:flex flex-col items-center justify-center w-24 h-24 rounded-full bg-[#0B0B0D] border-2 border-[#FFCC00] text-[#FFCC00] font-black tracking-[0.08em] text-[11px] px-2 text-center leading-tight shadow-md mb-6">
+              {study.brand}
             </div>
 
             <nav className="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0 no-scrollbar">

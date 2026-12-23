@@ -36,6 +36,7 @@ import FaqPage from './components/FaqPage';
 import BlogPage from './components/BlogPage';
 import BlogDetailPage from './components/BlogDetailPage';
 import ContactPage from './components/ContactPage';
+import LegalPage from './components/LegalPage';
 import FloatingWidgets from './components/FloatingWidgets';
 
 function getRouteFromHash() {
@@ -49,6 +50,8 @@ function getRouteFromHash() {
   if (h === '#/faqs') return { page: 'faqs', slug: null };
   if (h === '#/blogs') return { page: 'blogs', slug: null };
   if (h === '#/contact') return { page: 'contact', slug: null };
+  if (h === '#/privacy-policy') return { page: 'privacy', slug: null };
+  if (h === '#/terms-and-conditions') return { page: 'terms', slug: null };
   if (h === '#/services') return { page: 'services', slug: null };
   if (h.startsWith('#/blogs/')) {
     return { page: 'blog-detail', slug: h.replace('#/blogs/', '').trim() };
@@ -241,6 +244,28 @@ export default function App() {
       return;
     }
 
+    if (selector === '#/privacy-policy' || selector === 'privacy') {
+      window.location.hash = '#/privacy-policy';
+      setRoute({ page: 'privacy', slug: null });
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      return;
+    }
+
+    if (selector === '#/terms-and-conditions' || selector === 'terms') {
+      window.location.hash = '#/terms-and-conditions';
+      setRoute({ page: 'terms', slug: null });
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      return;
+    }
+
     if (selector === '#/services' || selector === 'services') {
       window.location.hash = '#/services';
       setRoute({ page: 'services', slug: null });
@@ -400,6 +425,26 @@ export default function App() {
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             >
               <ContactPage onNavigate={handleNavigate} />
+            </motion.div>
+          )}
+          {currentPage === 'privacy' && (
+            <motion.div
+              key="page-privacy"
+              initial={{ opacity: 0.92, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <LegalPage type="privacy" onNavigate={handleNavigate} />
+            </motion.div>
+          )}
+          {currentPage === 'terms' && (
+            <motion.div
+              key="page-terms"
+              initial={{ opacity: 0.92, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <LegalPage type="terms" onNavigate={handleNavigate} />
             </motion.div>
           )}
           {currentPage === 'services' && (

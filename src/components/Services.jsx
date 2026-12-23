@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Clapperboard, Code2, TrendingUp } from 'lucide-react';
 import { SERVICES } from '../assets/assetsConfig';
+import { slugifyService } from '../data/servicesPagesData';
 import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
 import { animateClipReveal } from '../animations/scrollAnimations';
 
@@ -160,21 +161,43 @@ export default function Services({ onNavigate }) {
                     {service.description}
                   </p>
 
-                  {/* Compact 2-Column Deliverable List */}
-                  <ul className="mt-4 pt-4 border-t border-[#131313]/10 grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 flex-1 content-start">
-                    {service.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2 text-[12.5px] sm:text-[13px] font-medium text-[#131313]/90 leading-snug"
-                      >
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                            isGold ? 'bg-[#D99B00]' : 'bg-[#131313]'
-                          }`}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
+                  {/* Highlighted Clickable 2-Column Main Services Grid */}
+                  <ul className="mt-4 pt-4 border-t border-[#131313]/10 grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 content-start">
+                    {service.items.map((item) => {
+                      const itemHref = `#/services/${slugifyService(item)}`;
+                      return (
+                        <li key={item}>
+                          <a
+                            href={itemHref}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigate?.(itemHref);
+                            }}
+                            className={`group/item flex items-center justify-between gap-1.5 rounded-[9px] px-2.5 py-2 text-[12px] sm:text-[12.5px] font-semibold leading-snug border transition-all duration-200 ${
+                              isGold
+                                ? 'bg-[#FFFDF2] border-[#FFCC00]/45 text-[#131313] hover:bg-[#FFCC00] hover:border-[#FFCC00] hover:shadow-[0_4px_12px_rgba(255,204,0,0.28)]'
+                                : 'bg-[#F7F6F2] border-[#131313]/14 text-[#131313] hover:bg-[#131313] hover:border-[#131313] hover:text-[#FFCC00] hover:shadow-[0_4px_12px_rgba(19,19,19,0.18)]'
+                            }`}
+                          >
+                            <span className="flex items-center gap-1.5 min-w-0">
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${
+                                  isGold
+                                    ? 'bg-[#D99B00] group-hover/item:bg-[#131313]'
+                                    : 'bg-[#131313] group-hover/item:bg-[#FFCC00]'
+                                }`}
+                              />
+                              <span className="truncate">{item}</span>
+                            </span>
+                            <ArrowUpRight
+                              size={12}
+                              strokeWidth={2.5}
+                              className="shrink-0 opacity-45 group-hover/item:opacity-100 transition-transform duration-200 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5"
+                            />
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ul>
 
                   {/* Aligned Bottom Action Footer */}

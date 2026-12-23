@@ -328,7 +328,7 @@
   100% { transform: translateY(-28px); }
 }
 
-@media (max-width: 1400px) {
+@media (max-width: 768px) {
   .mil-position-2,
   .mil-position-3 {
     display: none;

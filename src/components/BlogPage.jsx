@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import HeroDodecahedrons from './HeroDodecahedrons';
 import { BLOG_POSTS } from '../data/blogsData';
 import {
   gsap,
@@ -82,6 +83,7 @@ export default function BlogPage({ onNavigate }) {
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/80 to-[#FFCC00]/0"
         />
+        <HeroDodecahedrons />
 
         <div className="relative z-10 w-full max-w-[900px] mx-auto px-4 sm:px-8">
           <div className="bp-hero-item inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.22em] text-white/65 mb-3">

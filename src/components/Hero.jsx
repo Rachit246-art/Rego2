@@ -62,7 +62,7 @@ function Dodecahedron({ positionClass }) {
   );
 }
 
-const SLIDE_INTERVAL_MS = 6500;
+const SLIDE_INTERVAL_MS = 3000;
 
 // Client will provide separate desktop & mobile videos for slides 2 and 3 later.
 const HERO_SLIDES = [

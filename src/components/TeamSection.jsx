@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Linkedin } from 'lucide-react';
 import team1 from '../assets/images/team-1.webp';
 import team2 from '../assets/images/team-2.webp';
 import team3 from '../assets/images/team-3.webp';
@@ -12,12 +12,12 @@ import { CASE_STUDIES, SERVICES, SHOWREEL_MEDIA } from '../assets/assetsConfig';
 import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
 
 const TEAM_MEMBERS = [
-  { id: 'tm-1', name: 'Rohan Sharma', role: 'Founder & CEO', image: team1 },
-  { id: 'tm-2', name: 'Ananya Nair', role: 'Creative Director', image: team2 },
-  { id: 'tm-3', name: 'Vikram Mehta', role: 'Head of Rego Tech', image: team3 },
-  { id: 'tm-4', name: 'Arjun Rao', role: 'Growth & Ads Director', image: team4 },
-  { id: 'tm-6', name: 'Kabir Verma', role: 'Film & CGI Lead', image: team6 },
-  { id: 'tm-5', name: 'Priya Menon', role: 'Head of Rego Social', image: team5 },
+  { id: 'tm-1', name: 'Rohan Sharma', role: 'Founder & CEO', image: team1, linkedin: 'https://www.linkedin.com' },
+  { id: 'tm-2', name: 'Ananya Nair', role: 'Creative Director', image: team2, linkedin: 'https://www.linkedin.com' },
+  { id: 'tm-3', name: 'Vikram Mehta', role: 'Head of Rego Tech', image: team3, linkedin: 'https://www.linkedin.com' },
+  { id: 'tm-4', name: 'Arjun Rao', role: 'Growth & Ads Director', image: team4, linkedin: 'https://www.linkedin.com' },
+  { id: 'tm-6', name: 'Kabir Verma', role: 'Film & CGI Lead', image: team6, linkedin: 'https://www.linkedin.com' },
+  { id: 'tm-5', name: 'Priya Menon', role: 'Head of Rego Social', image: team5, linkedin: 'https://www.linkedin.com' },
 ];
 
 const OFFICE_SHOTS_TOP = [
@@ -70,6 +70,8 @@ const OFFICE_SHOTS_BOTTOM = [
 
 export default function TeamSection({ onNavigate }) {
   const sectionRef = useRef(null);
+  const trackRef = useRef(null);
+  const pausedRef = useRef(false);
   const [startIdx, setStartIdx] = useState(0);
 
   const visibleCount = 5;
@@ -151,6 +153,27 @@ export default function TeamSection({ onNavigate }) {
     return () => ctx.revert();
   }, []);
 
+  // Auto-slide horizontally on mobile/tablet every 3s
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const track = trackRef.current;
+    if (!track) return undefined;
+
+    const timer = window.setInterval(() => {
+      if (!mq.matches || pausedRef.current) return;
+      const card = track.querySelector('.team-card');
+      const step = card ? card.offsetWidth + 16 : track.clientWidth;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= maxScroll - 8) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <section
       id="team"
@@ -199,7 +222,12 @@ export default function TeamSection({ onNavigate }) {
             <ChevronRight size={20} strokeWidth={2.4} />
           </button>
 
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 px-4 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible no-scrollbar">
+          <div
+            ref={trackRef}
+            onTouchStart={() => { pausedRef.current = true; }}
+            onTouchEnd={() => { window.setTimeout(() => { pausedRef.current = false; }, 4000); }}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 px-4 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible no-scrollbar"
+          >
             {orderedMembers.map((member, idx) => (
               <article
                 key={member.id}
@@ -216,14 +244,25 @@ export default function TeamSection({ onNavigate }) {
                   />
                 </div>
 
-                {/* Sleek Pure-Black Name & Gold Role Bar matching reference */}
-                <div className="bg-[#0B0B0D] px-3.5 py-3 sm:px-4 sm:py-4 text-left mt-auto border-t-2 border-[#FFCC00]/80">
-                  <h3 className="text-[14px] sm:text-[16px] font-bold text-white leading-tight truncate">
-                    {member.name}
-                  </h3>
-                  <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-[12px] font-medium text-[#FFCC00] truncate">
-                    {member.role}
-                  </p>
+                {/* Sleek Pure-Black Name, Gold Role & LinkedIn Bar */}
+                <div className="bg-[#0B0B0D] px-3.5 py-3 sm:px-4 sm:py-4 flex items-center justify-between gap-2.5 mt-auto border-t-2 border-[#FFCC00]/80">
+                  <div className="min-w-0 text-left">
+                    <h3 className="text-[14px] sm:text-[16px] font-bold text-white leading-tight truncate">
+                      {member.name}
+                    </h3>
+                    <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-[12px] font-medium text-[#FFCC00] truncate">
+                      {member.role}
+                    </p>
+                  </div>
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${member.name} on LinkedIn`}
+                    className="w-8 h-8 rounded-[8px] bg-[#0A66C2] hover:bg-[#FFCC00] text-white hover:text-[#131313] flex items-center justify-center shrink-0 transition-colors duration-200"
+                  >
+                    <Linkedin size={15} strokeWidth={2.2} />
+                  </a>
                 </div>
               </article>
             ))}
@@ -244,10 +283,10 @@ export default function TeamSection({ onNavigate }) {
             <p className="mt-3 text-[14px] sm:text-[15.5px] font-light text-[#1F2124]/75">
               A look inside our Bengaluru office and the people behind our client campaigns.{' '}
               <a
-                href="#contact"
+                href="#/team"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate?.('#contact');
+                  onNavigate?.('#/team');
                 }}
                 className="font-semibold text-[#B88200] hover:text-[#131313] underline underline-offset-4 transition-colors"
               >

@@ -277,7 +277,7 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
               onClick={(e) => handleLinkClick(e, 'Contact Us', '#contact')}
               className="inline-flex items-center justify-center bg-[#FFCC00] hover:bg-[#FFD93B] text-black text-[12px] font-semibold uppercase tracking-[0.06em] px-6 py-2.5 rounded-full transition-all duration-200 hover:scale-[1.03] whitespace-nowrap"
             >
-              CREATIVE LAB
+              REGORTZ CREATIVE LAB
             </a>
           </div>
 
@@ -604,7 +604,7 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
                     onClick={(e) => handleLinkClick(e, 'Contact Us', '#contact')}
                     className="flex items-center justify-center w-full bg-[#FFCC00] hover:bg-[#FFD93B] text-black text-[13px] font-semibold uppercase tracking-[0.08em] py-3.5 rounded-full transition-colors"
                   >
-                    CREATIVE LAB
+                    REGORTZ CREATIVE LAB
                   </a>
                 </div>
               </div>

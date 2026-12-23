@@ -56,6 +56,18 @@ const SOCIAL_ICON_MAP = {
   YouTube: Youtube,
 };
 
+const MAIN_MENU_LINKS = [
+  { label: 'Home', href: '#hero' },
+  { label: 'About Us', href: '#/about-us' },
+  { label: 'Our Services', href: '#/services' },
+  { label: 'Portfolio', href: '#/portfolio' },
+  { label: 'Case Study', href: '#/case-studies' },
+  { label: 'FAQs', href: '#/faqs' },
+  { label: 'Careers', href: '#/careers' },
+  { label: 'Blogs', href: '#/blogs' },
+  { label: 'Contact Us', href: '#/contact' },
+];
+
 const FOOTER_STRIP_ITEMS = [
   { text: 'REGO GROWTH', outline: false },
   { text: 'EVERYTHING IS CONTENT', outline: true },
@@ -119,10 +131,10 @@ export default function Footer({ onNavigate }) {
       </div>
 
       <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 pt-14 sm:pt-18 pb-2">
-        {/* Clean 5-Column Native Footer Layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.95fr_0.95fr_1.05fr_1.2fr] gap-10 lg:gap-8 items-start">
+        {/* Clean 5-Column Native Footer Layout (2-col on mobile to stay compact) */}
+        <div className="grid grid-cols-2 lg:grid-cols-[1.25fr_0.95fr_0.95fr_1.05fr_1.2fr] gap-x-5 gap-y-8 lg:gap-8 items-start">
           {/* Column 1: ABOUT REGORTZ */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h3 className="text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] mb-4">
               About Regortz
             </h3>
@@ -202,7 +214,7 @@ export default function Footer({ onNavigate }) {
           ))}
 
           {/* Column 5: CONTACT + Map Embed */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h3 className="text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] mb-4">
               Contact
             </h3>
@@ -237,16 +249,38 @@ export default function Footer({ onNavigate }) {
           </div>
         </div>
 
+        {/* Main Menu Quick Links Strip */}
+        <div className="mt-10 pt-6 border-t border-[#131313]/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
+          {MAIN_MENU_LINKS.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={(e) => handleLink(e, item.href)}
+              className="text-[12.5px] sm:text-[13px] font-semibold uppercase tracking-[0.06em] text-[#131313]/80 hover:text-[#B88200] transition-colors whitespace-nowrap"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+
         {/* Bottom Divider & Centered Copyright Bar */}
-        <div className="mt-10 sm:mt-12 pt-6 border-t border-[#131313]/10 flex flex-col sm:flex-row items-center justify-center gap-3 relative">
+        <div className="mt-5 pt-5 border-t border-[#131313]/10 flex flex-col sm:flex-row items-center justify-center gap-3 relative">
           <p className="text-[12px] sm:text-[13px] leading-relaxed text-[#4A4F57] text-center">
             Copyright &copy; {new Date().getFullYear()} {BRAND.fullName} | All Rights Reserved |{' '}
             <a
-              href="#hero"
-              onClick={(e) => handleLink(e, '#hero')}
+              href="#/privacy-policy"
+              onClick={(e) => handleLink(e, '#/privacy-policy')}
               className="text-[#B88200] font-semibold underline underline-offset-4 hover:text-[#131313] transition-colors"
             >
-              Sitemap
+              Privacy Policy
+            </a>{' '}
+            |{' '}
+            <a
+              href="#/terms-and-conditions"
+              onClick={(e) => handleLink(e, '#/terms-and-conditions')}
+              className="text-[#B88200] font-semibold underline underline-offset-4 hover:text-[#131313] transition-colors"
+            >
+              Terms &amp; Conditions
             </a>
           </p>
 

@@ -11,6 +11,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { SERVICES } from '../assets/assetsConfig';
+import HeroDodecahedrons from './HeroDodecahedrons';
 import { getPillarSlug, slugifyService } from '../data/servicesPagesData';
 import {
   gsap,
@@ -30,7 +31,7 @@ const PILLAR_META = {
     eyebrow: 'Performance & Revenue',
     tagline: 'Data-backed acquisition engineered for compounding ROI.',
     metric: '3.8× Avg. ROAS',
-    theme: 'light',
+    theme: 'dark',
   },
   tech: {
     eyebrow: 'Digital Engineering',
@@ -73,9 +74,18 @@ const PROCESS_STEPS = [
   },
 ];
 
-function Dodecahedron({ positionClass }) {
+function Dodecahedron({ positionStyle, scale = 1 }) {
   return (
-    <div className={`mil-animation ${positionClass}`} aria-hidden="true">
+    <div
+      className="mil-animation"
+      style={{
+        display: 'inline-block',
+        transform: `scale(${scale})`,
+        transformOrigin: 'center center',
+        ...positionStyle,
+      }}
+      aria-hidden="true"
+    >
       <div className="mil-dodecahedron">
         {Array.from({ length: 12 }).map((_, i) => (
           <div key={i} className="mil-pentagon">
@@ -237,6 +247,7 @@ export default function ServicesPage({ onNavigate }) {
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/80 to-[#FFCC00]/0"
         />
+        <HeroDodecahedrons />
 
         <div className="relative z-10 w-full max-w-[980px] mx-auto px-4 sm:px-8">
           <div className="svp-hero-item inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.22em] text-white/65 mb-4">
@@ -330,11 +341,29 @@ export default function ServicesPage({ onNavigate }) {
                   className="pointer-events-none absolute -right-40 top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-[#FFCC00]/10 blur-[140px]"
                 />
                 <div
-                  className="mil-animation-frame pointer-events-none opacity-60"
+                  className="mil-animation-frame pointer-events-none"
                   aria-hidden="true"
                 >
-                  <Dodecahedron positionClass="mil-position-2" />
-                  <Dodecahedron positionClass="mil-position-3" />
+                  <Dodecahedron
+                    scale={1.5}
+                    positionStyle={{ top: '2%', left: '3%', opacity: 0.28 }}
+                  />
+                  <Dodecahedron
+                    scale={1.35}
+                    positionStyle={{ top: '8%', right: '7%', opacity: 0.24 }}
+                  />
+                  <Dodecahedron
+                    scale={1.6}
+                    positionStyle={{ top: '38%', left: '44%', opacity: 0.16 }}
+                  />
+                  <Dodecahedron
+                    scale={1.45}
+                    positionStyle={{ bottom: '-30px', left: '14%', opacity: 0.22 }}
+                  />
+                  <Dodecahedron
+                    scale={1.7}
+                    positionStyle={{ bottom: '-20px', right: '4%', opacity: 0.26 }}
+                  />
                 </div>
               </>
             )}

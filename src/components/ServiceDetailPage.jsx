@@ -2,12 +2,38 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Plus } from 'lucide-react';
 import { getPillarSubServices, getServicePage } from '../data/servicesPagesData';
+import HeroDodecahedrons from './HeroDodecahedrons';
 import {
   gsap,
   EASE_EDITORIAL,
   REVEAL_START,
   prefersReducedMotion,
 } from '../animations/gsapConfig';
+
+function ServiceDodecahedron({ positionStyle, scale = 1, lineColor = 'rgba(255, 255, 255, 0.7)' }) {
+  return (
+    <div
+      className="mil-animation"
+      style={{
+        display: 'inline-block',
+        transform: `scale(${scale})`,
+        transformOrigin: 'center center',
+        ...positionStyle,
+      }}
+      aria-hidden="true"
+    >
+      <div className="mil-dodecahedron">
+        {Array.from({ length: 12 }).map((_, i) => (
+          <div key={i} className="mil-pentagon">
+            {Array.from({ length: 5 }).map((__, j) => (
+              <div key={j} style={{ borderTopColor: lineColor }} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const WHATSAPP_URL = 'https://wa.me/917411909493';
 
@@ -350,10 +376,10 @@ function ServiceHero({ service, onNavigate }) {
       </a>
       <span className={darkText ? 'text-[#B88200]' : 'text-[#FFCC00]'}>/</span>
       <a
-        href="#services"
+        href="#/services"
         onClick={(e) => {
           e.preventDefault();
-          onNavigate?.('#services');
+          onNavigate?.('#/services');
         }}
         className="hover:text-[#FFCC00] transition-colors"
       >
@@ -386,6 +412,7 @@ function ServiceHero({ service, onNavigate }) {
         className="relative overflow-hidden pt-[118px] pb-14 sm:pt-[140px] sm:pb-20 border-b border-[#131313]/15"
         style={{ background: 'linear-gradient(125deg, #FFE466 0%, #FFCC00 55%, #E8AF00 100%)' }}
       >
+        <HeroDodecahedrons dark />
         <div className="relative z-10 w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
             {breadcrumb(true)}
@@ -427,34 +454,92 @@ function ServiceHero({ service, onNavigate }) {
     return (
       <section
         aria-label={service.title}
-        className="relative overflow-hidden bg-white pt-[124px] pb-14 sm:pt-[148px] sm:pb-20 border-b border-[#131313]/12"
+        className="relative overflow-hidden bg-[#0A0A0C] text-white pt-[124px] pb-16 sm:pt-[148px] sm:pb-22 border-b border-[#FFCC00]/30"
       >
-        <div className="relative z-10 w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10">
-          {breadcrumb(true)}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8">
-              <p className="srv-hero-item text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#B88200] mb-3">
-                {service.eyebrow}
-              </p>
-              <h1 className="srv-hero-item text-[clamp(2.4rem,5.5vw,4.6rem)] font-extrabold tracking-[-0.035em] leading-[1.0] text-[#131313]">
+        {/* Subtle gold grid & ambient glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #FFCC00 1px, transparent 1px), linear-gradient(to bottom, #FFCC00 1px, transparent 1px)',
+            backgroundSize: '56px 56px',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 top-0 w-[480px] h-[340px] rounded-full bg-[#FFCC00]/18 blur-[120px]"
+        />
+        <div className="mil-animation-frame pointer-events-none" aria-hidden="true">
+          <ServiceDodecahedron
+            scale={1.45}
+            positionStyle={{ top: '4%', right: '4%', opacity: 0.24 }}
+          />
+          <ServiceDodecahedron
+            scale={1.25}
+            positionStyle={{ bottom: '-40px', left: '10%', opacity: 0.16 }}
+          />
+        </div>
+
+        <div className="relative z-10 w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-10">
+          {breadcrumb(false)}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7">
+              <div className="srv-hero-item inline-flex items-center gap-2 rounded-full bg-white/[0.07] border border-[#FFCC00]/40 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFCC00] mb-5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FFCC00]" />
+                <span>{service.eyebrow}</span>
+              </div>
+              <h1 className="srv-hero-item text-[clamp(2.5rem,5.8vw,4.9rem)] font-extrabold tracking-[-0.035em] leading-[0.98] text-white uppercase">
                 {service.title}
               </h1>
-            </div>
-            <div className="lg:col-span-4">
-              <p className="srv-hero-item text-[15px] font-light leading-[1.66] text-[#1F2124]/80">
+              <p className="srv-hero-item mt-5 text-[15px] sm:text-[17.5px] font-light leading-[1.68] text-white/78 max-w-xl">
                 {service.description}
               </p>
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate?.('#contact');
-                }}
-                className="srv-hero-item mt-5 inline-flex items-center gap-2 rounded-full bg-[#FFCC00] hover:bg-[#131313] text-[#131313] hover:text-[#FFCC00] px-7 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.12em] transition-colors"
-              >
-                <span>{service.ctaLabel}</span>
-                <ArrowUpRight size={15} strokeWidth={2.5} />
-              </a>
+              <div className="srv-hero-item mt-8 flex flex-wrap items-center gap-3.5">
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('#contact');
+                  }}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FFCC00] hover:bg-white text-[#131313] px-8 py-3.5 text-[12.5px] font-extrabold uppercase tracking-[0.12em] transition-all duration-200 hover:scale-[1.03]"
+                >
+                  <span>{service.ctaLabel}</span>
+                  <ArrowUpRight size={16} strokeWidth={2.5} />
+                </a>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 hover:border-[#FFCC00] text-white hover:text-[#FFCC00] px-7 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.1em] transition-colors"
+                >
+                  WhatsApp Expert
+                </a>
+              </div>
+            </div>
+
+            <div className="srv-hero-item lg:col-span-5">
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -inset-3 rounded-[26px] border border-[#FFCC00]/30 translate-x-2 translate-y-2 pointer-events-none"
+                />
+                <div className="relative aspect-[4/3] rounded-[22px] overflow-hidden border border-white/15 shadow-[0_28px_68px_rgba(0,0,0,0.55)] bg-[#141416]">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
+                  />
+                  <span className="absolute bottom-4 left-4 rounded-full bg-black/70 backdrop-blur-md border border-[#FFCC00]/45 px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#FFCC00]">
+                    {service.pillarTitle}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -478,6 +563,7 @@ function ServiceHero({ service, onNavigate }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050506] via-[#050506]/82 to-[#050506]/65"
         />
+        <HeroDodecahedrons />
         <div className="relative z-10 w-full max-w-[1000px] mx-auto px-4 sm:px-8 text-center">
           {breadcrumb(false)}
           <p className="srv-hero-item text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#FFCC00] mb-3">
@@ -541,6 +627,7 @@ function ServiceHero({ service, onNavigate }) {
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/80 to-[#FFCC00]/0"
       />
+      <HeroDodecahedrons />
       <div className="relative z-10 w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10 text-center">
         {breadcrumb(false)}
         <p className="srv-hero-item text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#FFCC00] mb-3">
@@ -642,32 +729,88 @@ export default function ServiceDetailPage({ slug, onNavigate }) {
       {service.layoutVariant === 'metrics-matrix' && <MetricsMatrixLayout service={service} />}
 
       {/* 3. 4-STEP PROCESS BAND */}
-      <section className="py-14 sm:py-20 bg-[#F9F8F5] border-y border-[#131313]/8">
-        <div className="w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10">
-          <div className="text-center max-w-xl mx-auto mb-10 sm:mb-12">
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B88200]">
+      <section
+        className={`relative py-16 sm:py-22 overflow-hidden border-y ${
+          service.layoutVariant === 'editorial' || service.layoutVariant === 'showcase'
+            ? 'bg-[#09090B] text-white border-[#FFCC00]/25'
+            : 'bg-[#F9F8F5] text-[#131313] border-[#131313]/8'
+        }`}
+      >
+        {(service.layoutVariant === 'editorial' || service.layoutVariant === 'showcase') && (
+          <div className="mil-animation-frame pointer-events-none" aria-hidden="true">
+            <ServiceDodecahedron
+              scale={1.4}
+              positionStyle={{ top: '-10px', right: '4%', opacity: 0.2 }}
+            />
+            <ServiceDodecahedron
+              scale={1.3}
+              positionStyle={{ bottom: '-30px', left: '6%', opacity: 0.16 }}
+            />
+          </div>
+        )}
+
+        <div className="relative z-10 w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10">
+          <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14">
+            <span
+              className={`text-[11px] font-bold uppercase tracking-[0.22em] ${
+                service.layoutVariant === 'editorial' || service.layoutVariant === 'showcase'
+                  ? 'text-[#FFCC00]'
+                  : 'text-[#B88200]'
+              }`}
+            >
               How We Deliver
             </span>
-            <h2 className="mt-2 text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold tracking-[-0.02em] text-[#131313]">
+            <h2
+              className={`mt-2 text-[clamp(1.75rem,3.2vw,2.6rem)] font-extrabold tracking-[-0.02em] ${
+                service.layoutVariant === 'editorial' || service.layoutVariant === 'showcase'
+                  ? 'text-white'
+                  : 'text-[#131313]'
+              }`}
+            >
               Our Proven <span className="luxury-gold-text">4-Step Process</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {service.processSteps.map((st) => (
-              <div
-                key={st.step}
-                className="srv-reveal rounded-[18px] bg-white border border-[#131313]/10 p-6 shadow-sm"
-              >
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#131313] text-[#FFCC00] text-xs font-extrabold">
-                  {st.step}
-                </span>
-                <h3 className="mt-4 text-[1.08rem] font-extrabold text-[#131313]">{st.title}</h3>
-                <p className="mt-1.5 text-[14px] font-light leading-[1.6] text-[#69727D]">
-                  {st.desc}
-                </p>
-              </div>
-            ))}
+            {service.processSteps.map((st) => {
+              const isDarkProcess =
+                service.layoutVariant === 'editorial' || service.layoutVariant === 'showcase';
+              return (
+                <div
+                  key={st.step}
+                  className={`srv-reveal group rounded-[20px] p-6 sm:p-7 border transition-all duration-300 hover:-translate-y-1 ${
+                    isDarkProcess
+                      ? 'bg-white/[0.04] border-white/12 hover:border-[#FFCC00] hover:bg-white/[0.07]'
+                      : 'bg-white border-[#131313]/10 hover:border-[#FFCC00] shadow-sm hover:shadow-[0_18px_40px_rgba(19,19,19,0.08)]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#FFCC00] text-[#131313] text-xs font-extrabold shadow-sm">
+                      {st.step}
+                    </span>
+                    <span
+                      className={`h-[2px] w-10 transition-all duration-300 group-hover:w-14 ${
+                        isDarkProcess ? 'bg-[#FFCC00]/50' : 'bg-[#FFCC00]'
+                      }`}
+                    />
+                  </div>
+                  <h3
+                    className={`text-[1.1rem] font-extrabold ${
+                      isDarkProcess ? 'text-white' : 'text-[#131313]'
+                    }`}
+                  >
+                    {st.title}
+                  </h3>
+                  <p
+                    className={`mt-2 text-[14px] font-light leading-[1.62] ${
+                      isDarkProcess ? 'text-white/70' : 'text-[#69727D]'
+                    }`}
+                  >
+                    {st.desc}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -731,8 +874,8 @@ export default function ServiceDetailPage({ slug, onNavigate }) {
               {service.isPillar ? 'Inside' : 'More in'}{' '}
               <span className="luxury-gold-text">{service.pillarTitle}</span>
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {relatedServices.map((rel) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {relatedServices.map((rel, idx) => (
                 <a
                   key={rel.slug}
                   href={`#/services/${rel.slug}`}
@@ -740,14 +883,28 @@ export default function ServiceDetailPage({ slug, onNavigate }) {
                     e.preventDefault();
                     onNavigate?.(`#/services/${rel.slug}`);
                   }}
-                  className="group flex items-center justify-between gap-2 rounded-[12px] border border-[#131313]/12 bg-[#F9F8F5] hover:bg-[#131313] hover:border-[#131313] px-4 py-3.5 text-[14px] font-bold text-[#131313] hover:text-[#FFCC00] transition-all duration-200"
+                  className="group relative overflow-hidden flex items-center justify-between gap-3 rounded-[16px] border border-[#131313]/12 bg-[#FAF9F5] hover:bg-[#131313] hover:border-[#131313] px-4 py-4 text-[#131313] hover:text-[#FFCC00] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(19,19,19,0.14)]"
                 >
-                  <span>{rel.title}</span>
-                  <ArrowRight
-                    size={15}
-                    strokeWidth={2.4}
-                    className="shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"
-                  />
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-8 h-8 rounded-full bg-[#FFF8DC] border border-[#FFCC00]/45 text-[#A67800] group-hover:bg-[#FFCC00] group-hover:text-[#131313] text-[11px] font-extrabold flex items-center justify-center shrink-0 transition-colors">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <div className="min-w-0">
+                      <span className="block text-[13.5px] sm:text-[14px] font-bold leading-snug truncate">
+                        {rel.title}
+                      </span>
+                      <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#131313]/45 group-hover:text-[#FFCC00]/75 mt-0.5">
+                        Explore
+                      </span>
+                    </div>
+                  </div>
+                  <span className="w-7 h-7 rounded-full bg-white group-hover:bg-[#FFCC00] text-[#131313] flex items-center justify-center shrink-0 transition-all duration-200">
+                    <ArrowRight
+                      size={14}
+                      strokeWidth={2.5}
+                      className="group-hover:translate-x-0.5 transition-transform"
+                    />
+                  </span>
                 </a>
               ))}
             </div>

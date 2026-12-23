@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Linkedin, X } from 'lucide-react';
+import HeroDodecahedrons from './HeroDodecahedrons';
 import team1 from '../assets/images/team-1.webp';
 import team2 from '../assets/images/team-2.webp';
 import team3 from '../assets/images/team-3.webp';
@@ -44,6 +45,87 @@ const LEADERS = [
     linkedin: 'https://www.linkedin.com',
     bio: 'Architects high-converting landing pages, SaaS products, mobile apps, and closed-loop CRM & sales attribution systems.',
     specialties: ['Web & SaaS', 'CRM Attribution', 'Conversion Engineering'],
+  },
+  {
+    id: 'ld-4',
+    name: 'Arjun Rao',
+    role: 'Growth & Performance Ads Director',
+    image: team4,
+    linkedin: 'https://www.linkedin.com',
+    bio: 'Scales paid acquisition across Meta, Google, and LinkedIn with disciplined attribution and full-funnel optimization.',
+    specialties: ['Meta & Google Ads', 'Funnel Optimization', 'ROAS Scaling'],
+  },
+  {
+    id: 'ld-5',
+    name: 'Priya Menon',
+    role: 'Head of Rego Social',
+    image: team5,
+    linkedin: 'https://www.linkedin.com',
+    bio: 'Leads social media strategy, community growth, and creator partnerships for fast-growing consumer brands.',
+    specialties: ['Social Strategy', 'Content Systems', 'Community Growth'],
+  },
+  {
+    id: 'ld-6',
+    name: 'Kabir Verma',
+    role: 'Film & CGI Production Lead',
+    image: team6,
+    linkedin: 'https://www.linkedin.com',
+    bio: 'Directs commercial product films, CGI ads, and AI-assisted video campaigns engineered to stop the scroll.',
+    specialties: ['CGI Ads', 'Brand Films', 'Art Direction'],
+  },
+  {
+    id: 'ld-7',
+    name: 'Meera Iyer',
+    role: 'Senior Brand Strategist',
+    image: team2,
+    linkedin: 'https://www.linkedin.com',
+    bio: 'Translates market insights into sharp positioning, messaging frameworks, and memorable brand architectures.',
+    specialties: ['Positioning', 'Brand Voice', 'Market Research'],
+  },
+  {
+    id: 'ld-8',
+    name: 'Siddharth Kulkarni',
+    role: 'Full-Stack Engineering Lead',
+    image: team1,
+    linkedin: 'https://www.linkedin.com',
+    bio: 'Builds fast, scalable web applications, e-commerce platforms, and custom integrations for client growth.',
+    specialties: ['React & Next.js', 'E-Commerce', 'API Architecture'],
+  },
+  {
+    id: 'ld-9',
+    name: 'Devika Reddy',
+    role: 'Content & Copy Lead',
+    image: team5,
+    linkedin: 'https://www.linkedin.com',
+    bio: 'Crafts conversion-focused ad copy, scripts, and editorial storytelling in English and regional languages.',
+    specialties: ['Copywriting', 'Reel Scripting', 'Editorial'],
+  },
+  {
+    id: 'ld-10',
+    name: 'Nikhil Joshi',
+    role: 'AI Automation Specialist',
+    image: team3,
+    linkedin: 'https://www.linkedin.com',
+    bio: 'Deploys WhatsApp automation, CRM workflows, and AI-driven lead nurturing pipelines that close faster.',
+    specialties: ['CRM Workflows', 'Bulk WhatsApp', 'AI Automation'],
+  },
+  {
+    id: 'ld-11',
+    name: 'Kavya Deshmukh',
+    role: 'UI/UX & Visual Designer',
+    image: team2,
+    linkedin: 'https://www.linkedin.com',
+    bio: 'Designs high-converting landing pages, design systems, and luxury visual identities across digital touchpoints.',
+    specialties: ['UI/UX Design', 'Design Systems', 'Brand Visuals'],
+  },
+  {
+    id: 'ld-12',
+    name: 'Rahul Chatterjee',
+    role: 'Client Success & Accounts Lead',
+    image: team4,
+    linkedin: 'https://www.linkedin.com',
+    bio: 'Ensures smooth delivery, transparent reporting, and long-term growth alignment for every studio partner.',
+    specialties: ['Account Strategy', 'Reporting', 'Client Growth'],
   },
 ];
 
@@ -229,6 +311,7 @@ export default function TeamPage({ onNavigate }) {
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/80 to-[#FFCC00]/0"
         />
+        <HeroDodecahedrons />
 
         <div className="relative z-10 w-full max-w-[900px] mx-auto px-4 sm:px-8">
           <div className="tp-hero-item inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.22em] text-white/65 mb-4">
@@ -257,9 +340,15 @@ export default function TeamPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* 2. FEATURED LEADERSHIP CARDS (3-Column Grid) */}
+      {/* 2. MEET OUR TEAM (12 Members — 3 Per Row) */}
       <section className="py-14 sm:py-20 md:py-24 bg-white">
         <div className="w-full max-w-[1160px] mx-auto px-4 sm:px-8 lg:px-10">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+            <h2 className="text-[clamp(1.9rem,3.6vw,2.85rem)] font-extrabold tracking-[-0.025em] leading-[1.12] text-[#131313]">
+              Meet <span className="luxury-gold-text">Our Team</span>
+            </h2>
+          </div>
+
           <div className="tp-leader-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8 items-stretch">
             {LEADERS.map((leader) => (
               <article
@@ -357,82 +446,6 @@ export default function TeamPage({ onNavigate }) {
                 </figcaption>
               </figure>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. "MEET THE TEAM" CAROUSEL (5 Visible Desktop / Swipeable Mobile) */}
-      <section className="py-14 sm:py-20 md:py-24 bg-white overflow-x-clip">
-        <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-10">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#131313]/12 bg-[#FFFDF4] mb-4">
-              <span className="w-2 h-2 rounded-[2px] bg-[#FFCC00] border border-[#131313]/30" />
-              <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#131313]">
-                Regortz Team
-              </span>
-            </div>
-
-            <h2 className="text-[clamp(1.9rem,3.6vw,2.85rem)] font-extrabold tracking-[-0.025em] leading-[1.12] text-[#131313]">
-              Meet <span className="luxury-gold-text">The Team</span>
-            </h2>
-
-            <p className="mt-3.5 text-[14.5px] sm:text-[16px] font-light leading-[1.65] text-[#1F2124]/75">
-              A team of digital marketing specialists, creative thinkers, and growth experts committed
-              to driving real business results in Bengaluru and across India.
-            </p>
-          </div>
-
-          <div className="tp-carousel-row relative">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous team members"
-              className="hidden lg:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] border-2 border-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer"
-            >
-              <ChevronLeft size={20} strokeWidth={2.4} />
-            </button>
-
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next team members"
-              className="hidden lg:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] border-2 border-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer"
-            >
-              <ChevronRight size={20} strokeWidth={2.4} />
-            </button>
-
-            <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-3 -mx-4 px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible no-scrollbar">
-              {orderedMembers.map((member, idx) => (
-                <article
-                  key={member.id}
-                  className={`tp-carousel-card group shrink-0 w-[64vw] min-[420px]:w-[44vw] sm:w-[30vw] lg:w-auto snap-start rounded-[16px] overflow-hidden border border-[#131313]/10 shadow-[0_14px_34px_rgba(19,19,19,0.09)] hover:shadow-[0_24px_52px_rgba(19,19,19,0.18)] hover:-translate-y-1.5 transition-all duration-300 bg-white flex flex-col ${
-                    idx >= visibleCount ? 'lg:hidden' : ''
-                  }`}
-                >
-                  <div className="aspect-[3/3.6] w-full overflow-hidden bg-[#EFECE3]">
-                    <img
-                      src={member.image}
-                      alt={`${member.name} — ${member.role}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="bg-[#0B0B0D] px-3.5 py-3 sm:px-4 sm:py-4 text-left mt-auto border-t-2 border-[#FFCC00]/80">
-                    <h3 className="text-[14px] sm:text-[16px] font-bold text-white leading-tight truncate">
-                      {member.name}
-                    </h3>
-                    <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-[12px] font-medium text-[#FFCC00] truncate">
-                      {member.role}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <p className="lg:hidden mt-2 text-center text-[11.5px] font-medium tracking-[0.08em] uppercase text-[#69727D]">
-              Swipe to meet all {totalMembers} specialists →
-            </p>
           </div>
         </div>
       </section>

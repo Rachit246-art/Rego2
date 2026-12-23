@@ -79,6 +79,8 @@ function GoogleMiniG() {
 
 export default function Testimonials() {
   const sectionRef = useRef(null);
+  const trackRef = useRef(null);
+  const pausedRef = useRef(false);
   const [startIdx, setStartIdx] = useState(0);
 
   const visibleCount = 4;
@@ -139,6 +141,27 @@ export default function Testimonials() {
     }, sectionRef);
 
     return () => ctx.revert();
+  }, []);
+
+  // Auto-slide horizontally on mobile/tablet every 3s
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const track = trackRef.current;
+    if (!track) return undefined;
+
+    const timer = window.setInterval(() => {
+      if (!mq.matches || pausedRef.current) return;
+      const card = track.querySelector('.rev-card');
+      const step = card ? card.offsetWidth + 16 : track.clientWidth;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= maxScroll - 8) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    }, 3000);
+
+    return () => window.clearInterval(timer);
   }, []);
 
   return (
@@ -224,7 +247,12 @@ export default function Testimonials() {
             <ChevronRight size={18} strokeWidth={2.4} />
           </button>
 
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 px-4 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible items-stretch no-scrollbar">
+          <div
+            ref={trackRef}
+            onTouchStart={() => { pausedRef.current = true; }}
+            onTouchEnd={() => { window.setTimeout(() => { pausedRef.current = false; }, 4000); }}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 px-4 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible items-stretch no-scrollbar"
+          >
             {orderedReviews.map((review, idx) => (
               <article
                 key={review.id}
