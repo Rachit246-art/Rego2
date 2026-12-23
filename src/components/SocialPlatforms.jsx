@@ -229,7 +229,7 @@ export default function SocialPlatforms() {
         {/* Centered Header */}
         <div className="text-center max-w-3xl mx-auto">
           <div className="sp-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/12 bg-white shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
-            <span className="w-2 h-2 rotate-45 bg-[#FFD200] border border-[#131313]/40 inline-block" />
+            <span className="w-2 h-2 rotate-45 bg-[#FFCC00] border border-[#131313]/40 inline-block" />
             <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#131313]">
               Audience Reach · India
             </span>
@@ -253,7 +253,7 @@ export default function SocialPlatforms() {
           {PLATFORMS.map((platform) => (
             <article
               key={platform.id}
-              className="sp-card group h-full flex flex-col justify-between bg-white rounded-[18px] border border-[#131313]/10 p-5 sm:p-7 shadow-[0_10px_30px_rgba(19,19,19,0.04)] hover:shadow-[0_20px_48px_rgba(19,19,19,0.1)] hover:border-[#FFD200] hover:-translate-y-1.5 transition-all duration-300"
+              className="sp-card group h-full flex flex-col justify-between bg-white rounded-[18px] border border-[#131313]/10 p-5 sm:p-7 shadow-[0_10px_30px_rgba(19,19,19,0.04)] hover:shadow-[0_20px_48px_rgba(19,19,19,0.1)] hover:border-[#FFCC00] hover:-translate-y-1.5 transition-all duration-300"
             >
               <div>
                 {/* Icon + Platform Title */}
@@ -288,7 +288,7 @@ export default function SocialPlatforms() {
                     className="sp-bar-fill h-full rounded-full"
                     style={{
                       width: `${platform.barPct}%`,
-                      background: 'linear-gradient(90deg, #FFE259 0%, #FFD200 55%, #C99200 100%)',
+                      background: 'linear-gradient(90deg, #FFE259 0%, #FFCC00 55%, #C99200 100%)',
                     }}
                   />
                 </div>
@@ -298,17 +298,17 @@ export default function SocialPlatforms() {
         </div>
 
         {/* Bottom Luxury Obsidian & Gold Callout Card */}
-        <div className="sp-callout relative mt-8 sm:mt-10 bg-[#0B0B0D] rounded-[18px] border border-[#FFD200]/30 shadow-[0_20px_48px_rgba(19,19,19,0.16)] overflow-hidden pl-6 pr-5 sm:pl-10 sm:pr-10 py-6 sm:py-7">
+        <div className="sp-callout relative mt-8 sm:mt-10 bg-[#0B0B0D] rounded-[18px] border border-[#FFCC00]/30 shadow-[0_20px_48px_rgba(19,19,19,0.16)] overflow-hidden pl-6 pr-5 sm:pl-10 sm:pr-10 py-6 sm:py-7">
           <span
             aria-hidden="true"
             className="sp-callout-bar absolute left-0 top-0 bottom-0 w-[5px]"
             style={{
-              background: 'linear-gradient(180deg, #FFE259 0%, #FFD200 55%, #C99200 100%)',
+              background: 'linear-gradient(180deg, #FFE259 0%, #FFCC00 55%, #C99200 100%)',
             }}
           />
           <p className="text-[14px] sm:text-[16.5px] font-light leading-[1.68] text-white/88">
             Many social media agencies in Bengaluru stop at the post. Because{' '}
-            <strong className="font-extrabold text-[#FFD200]">REGO TECH</strong> builds your landing
+            <strong className="font-extrabold text-[#FFCC00]">REGO TECH</strong> builds your landing
             pages and sets up CRM &amp; sales tracking, you see exactly which content and ads lead
             to enquiries — not just likes.
           </p>

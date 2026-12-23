@@ -85,7 +85,7 @@ export default function Services({ onNavigate }) {
         {/* Perfectly Centered Luxury Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <div className="services-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/15 bg-[#FFFDF4] shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
-            <span className="w-2 h-2 rotate-45 bg-[#FFD200] border border-[#131313]/40 inline-block" />
+            <span className="w-2 h-2 rotate-45 bg-[#FFCC00] border border-[#131313]/40 inline-block" />
             <span className="font-ui text-[11px] font-bold uppercase tracking-[0.24em] text-[#131313]">
               What We Do Best
             </span>
@@ -112,7 +112,7 @@ export default function Services({ onNavigate }) {
               <article
                 id={`service-${service.id}`}
                 key={service.id}
-                className="luxury-service-card group h-full flex flex-col bg-white rounded-[22px] border border-[#131313]/12 shadow-[0_14px_38px_rgba(19,19,19,0.06)] hover:shadow-[0_26px_58px_rgba(19,19,19,0.12)] hover:border-[#FFD200]/90 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
+                className="luxury-service-card group h-full flex flex-col bg-white rounded-[22px] border border-[#131313]/12 shadow-[0_14px_38px_rgba(19,19,19,0.06)] hover:shadow-[0_26px_58px_rgba(19,19,19,0.12)] hover:border-[#FFCC00]/90 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
               >
                 {/* Top Full-Bleed Compact Visual */}
                 <div className="service-media-reveal clip-reveal-media relative aspect-[16/8.5] w-full bg-[#111111] overflow-hidden shrink-0">
@@ -128,27 +128,30 @@ export default function Services({ onNavigate }) {
                   />
 
                   {/* Minimal Number Pill */}
-                  <span className="absolute top-4 left-4 rounded-full bg-black/75 backdrop-blur-md border border-white/25 px-3.5 py-1 font-ui text-[11px] font-bold tracking-[0.16em] text-[#FFD200]">
+                  <span className="absolute top-4 left-4 rounded-full bg-black/75 backdrop-blur-md border border-white/25 px-3.5 py-1 font-ui text-[11px] font-bold tracking-[0.16em] text-[#FFCC00]">
                     {service.number}
                   </span>
                 </div>
 
                 {/* Equal-Height Compact Card Body */}
                 <div className="flex-1 flex flex-col p-5 sm:p-6">
-                  {/* Inline Sculpted Icon + Title Row */}
+                  {/* Inline Flat 2D Icon + Highlighted Title Row */}
                   <div className="flex items-center gap-3 min-h-[44px]">
                     <div
                       className={`w-10 h-10 rounded-full shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
                         isGold
-                          ? 'milestone-orb-gold text-[#141108]'
-                          : 'milestone-orb-coral text-[#FFD200]'
+                          ? 'bg-[#FFCC00] text-[#131313] border border-[#131313]/15'
+                          : 'bg-[#131313] text-[#FFCC00] border border-[#FFCC00]/70'
                       }`}
                     >
                       <Icon size={18} strokeWidth={2.2} />
                     </div>
 
                     <h3 className="text-[1.12rem] sm:text-[1.24rem] font-extrabold tracking-[0.01em] leading-[1.15] text-[#131313] uppercase">
-                      {service.title}
+                      {service.title.split(' ').slice(0, -1).join(' ')}{' '}
+                      <span className="inline-block bg-[#FFCC00] text-[#131313] px-2 py-0.5 rounded-[5px]">
+                        {service.title.split(' ').slice(-1)[0]}
+                      </span>
                     </h3>
                   </div>
 
@@ -194,7 +197,7 @@ export default function Services({ onNavigate }) {
                         onNavigate?.(service.href);
                       }}
                       aria-label={`Explore ${service.title}`}
-                      className="w-9 h-9 rounded-full bg-[#131313] text-[#FFD200] flex items-center justify-center group-hover:bg-[#FFD200] group-hover:text-[#131313] transition-all duration-300 group-hover:scale-105"
+                      className="w-9 h-9 rounded-full bg-[#131313] text-[#FFCC00] flex items-center justify-center group-hover:bg-[#FFCC00] group-hover:text-[#131313] transition-all duration-300 group-hover:scale-105"
                     >
                       <ArrowUpRight
                         size={16}

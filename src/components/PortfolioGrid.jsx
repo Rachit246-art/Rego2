@@ -11,7 +11,7 @@ const PORTFOLIO_ITEMS = [
   {
     id: 'pf-aurelia',
     brand: 'AURELIA',
-    brandStyle: 'tracking-[0.08em] sm:tracking-[0.12em] font-black text-[#FFD200] text-[clamp(1.15rem,4.6vw,2.9rem)]',
+    brandStyle: 'tracking-[0.08em] sm:tracking-[0.12em] font-black text-[#FFCC00] text-[clamp(1.15rem,4.6vw,2.9rem)]',
     brandPosition: 'top',
     labelTop: 'Brand',
     labelBottom: 'Consultancy',
@@ -41,7 +41,7 @@ const PORTFOLIO_ITEMS = [
   {
     id: 'pf-kova',
     brand: 'KOVA',
-    brandStyle: 'tracking-[0.14em] sm:tracking-[0.26em] font-bold text-[#FFD200] text-[clamp(1.3rem,5vw,3.1rem)]',
+    brandStyle: 'tracking-[0.14em] sm:tracking-[0.26em] font-bold text-[#FFCC00] text-[clamp(1.3rem,5vw,3.1rem)]',
     brandPosition: 'top',
     labelTop: 'Rebranding',
     labelBottom: 'Exercise',
@@ -71,7 +71,7 @@ const PORTFOLIO_ITEMS = [
   {
     id: 'pf-pulse',
     brand: 'NEXORA',
-    brandStyle: 'tracking-[0.1em] sm:tracking-[0.2em] font-black text-[#131313] bg-[#FFD200] px-2.5 sm:px-4 py-0.5 sm:py-1 text-[clamp(0.95rem,3.6vw,2.2rem)]',
+    brandStyle: 'tracking-[0.1em] sm:tracking-[0.2em] font-black text-[#131313] bg-[#FFCC00] px-2.5 sm:px-4 py-0.5 sm:py-1 text-[clamp(0.95rem,3.6vw,2.2rem)]',
     brandPosition: 'top',
     labelTop: 'Branding',
     labelBottom: 'and Digital',
@@ -104,49 +104,26 @@ const PORTFOLIO_ITEMS = [
 
 const CATEGORIES = ['BRAND CONSULTANCY', 'ALL WORK', 'CGI & FILM', 'DIGITAL & SOCIAL'];
 
-/**
- * Curved "Black Hole Grid" radial wireframe SVG reproducing the exact
- * dark teal perspective grid backdrop over pure #000000 black.
- */
-function BlackHoleGridBackground() {
+function PortfolioDodecahedron({ positionStyle }) {
   return (
-    <svg
+    <div
+      className="mil-animation"
+      style={{
+        display: 'inline-block',
+        ...positionStyle,
+      }}
       aria-hidden="true"
-      className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-[0.36]"
-      viewBox="0 0 1440 1600"
-      preserveAspectRatio="xMidYMid slice"
-      fill="none"
     >
-      <g stroke="#2C7A82" strokeWidth="1.25">
-        {/* Concentric curved perspective arcs radiating from top-center vortex */}
-        {[160, 270, 390, 520, 665, 820, 985, 1165, 1360, 1570].map((ry, i) => (
-          <ellipse
-            key={`arc-${i}`}
-            cx="720"
-            cy="-160"
-            rx={ry * 1.18}
-            ry={ry}
-          />
+      <div className="mil-dodecahedron">
+        {Array.from({ length: 12 }).map((_, i) => (
+          <div key={i} className="mil-pentagon">
+            {Array.from({ length: 5 }).map((__, j) => (
+              <div key={j} />
+            ))}
+          </div>
         ))}
-
-        {/* Sweeping curved radial meridians */}
-        {[
-          'M720 -160 Q720 650 720 1700',
-          'M720 -160 Q630 580 420 1700',
-          'M720 -160 Q520 520 80 1700',
-          'M720 -160 Q390 420 -140 1320',
-          'M720 -160 Q280 280 -180 860',
-          'M720 -160 Q220 150 -160 440',
-          'M720 -160 Q810 580 1020 1700',
-          'M720 -160 Q920 520 1360 1700',
-          'M720 -160 Q1050 420 1580 1320',
-          'M720 -160 Q1160 280 1620 860',
-          'M720 -160 Q1220 150 1600 440',
-        ].map((d, i) => (
-          <path key={`ray-${i}`} d={d} />
-        ))}
-      </g>
-    </svg>
+      </div>
+    </div>
   );
 }
 
@@ -217,8 +194,18 @@ export default function PortfolioGrid({ onNavigate }) {
       aria-label="Portfolio"
       className="relative bg-black py-16 sm:py-24 md:py-28 overflow-hidden"
     >
-      {/* Pure Black + Curved Teal "Black Hole Grid" Backdrop */}
-      <BlackHoleGridBackground />
+      {/* Pure Black + Floating Rotating Wireframe Dodecahedrons (same as Hero) */}
+      <div className="mil-animation-frame" aria-hidden="true">
+        <PortfolioDodecahedron
+          positionStyle={{ top: '4%', left: '6%', opacity: 0.2 }}
+        />
+        <PortfolioDodecahedron
+          positionStyle={{ top: '46%', right: '5%', opacity: 0.18 }}
+        />
+        <PortfolioDodecahedron
+          positionStyle={{ bottom: '-60px', left: '22%', opacity: 0.16 }}
+        />
+      </div>
 
       {/* Subtle top & bottom dark vignettes */}
       <div
@@ -366,7 +353,7 @@ export default function PortfolioGrid({ onNavigate }) {
                   type="button"
                   onClick={() => setSelected(null)}
                   aria-label="Close portfolio preview"
-                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/80 border border-white/30 text-white flex items-center justify-center hover:bg-[#FFD200] hover:text-black transition-colors cursor-pointer"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/80 border border-white/30 text-white flex items-center justify-center hover:bg-[#FFCC00] hover:text-black transition-colors cursor-pointer"
                 >
                   <X size={19} strokeWidth={2.4} />
                 </button>
@@ -377,7 +364,7 @@ export default function PortfolioGrid({ onNavigate }) {
                   <span className="rounded-full bg-white text-[#131313] border border-[#188758] px-3 py-0.5 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.06em]">
                     {selected.category}
                   </span>
-                  <span className="rounded-full bg-[#FFD200] text-black px-3 py-0.5 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.05em]">
+                  <span className="rounded-full bg-[#FFCC00] text-black px-3 py-0.5 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.05em]">
                     {selected.impact}
                   </span>
                   <span className="text-xs font-medium text-white/60">{selected.year}</span>

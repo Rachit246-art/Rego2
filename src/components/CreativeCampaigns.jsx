@@ -123,7 +123,7 @@ export default function CreativeCampaigns({ onNavigate }) {
         {/* Centered Header matching reference */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <div className="cc-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/15 bg-[#FFFDF4] shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
-            <span className="w-2 h-2 rotate-45 bg-[#FFD200] border border-[#131313]/40 inline-block" />
+            <span className="w-2 h-2 rotate-45 bg-[#FFCC00] border border-[#131313]/40 inline-block" />
             <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#131313]">
               Rego Social · Reels &amp; Films
             </span>
@@ -146,7 +146,7 @@ export default function CreativeCampaigns({ onNavigate }) {
             <article
               key={reel.id}
               onClick={() => setActiveReel(reel)}
-              className="cc-card group bg-white rounded-[14px] sm:rounded-[20px] border border-[#131313]/10 shadow-[0_14px_38px_rgba(19,19,19,0.06)] hover:shadow-[0_26px_60px_rgba(19,19,19,0.14)] hover:border-[#FFD200] hover:-translate-y-2 transition-all duration-300 overflow-hidden cursor-pointer flex flex-col"
+              className="cc-card group bg-white rounded-[14px] sm:rounded-[20px] border border-[#131313]/10 shadow-[0_14px_38px_rgba(19,19,19,0.06)] hover:shadow-[0_26px_60px_rgba(19,19,19,0.14)] hover:border-[#FFCC00] hover:-translate-y-2 transition-all duration-300 overflow-hidden cursor-pointer flex flex-col"
             >
               {/* Tall Portrait Video Thumbnail */}
               <div className="relative aspect-[9/14] w-full bg-[#111111] overflow-hidden">
@@ -165,7 +165,7 @@ export default function CreativeCampaigns({ onNavigate }) {
 
                 {/* Top Tag & Views */}
                 <div className="absolute top-2 left-2 right-2 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex items-center justify-between gap-1.5 sm:gap-2">
-                  <span className="rounded-full bg-black/70 backdrop-blur-md border border-white/20 px-2 sm:px-3 py-0.5 sm:py-1 font-ui text-[8.5px] sm:text-[10px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#FFD200] truncate">
+                  <span className="rounded-full bg-black/70 backdrop-blur-md border border-white/20 px-2 sm:px-3 py-0.5 sm:py-1 font-ui text-[8.5px] sm:text-[10px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#FFCC00] truncate">
                     {reel.tag}
                   </span>
                   <span className="hidden min-[420px]:inline-block shrink-0 rounded-full bg-white/90 px-2 sm:px-2.5 py-0.5 sm:py-1 font-ui text-[8.5px] sm:text-[10px] font-bold text-[#131313]">
@@ -178,9 +178,9 @@ export default function CreativeCampaigns({ onNavigate }) {
                   <span className="relative flex items-center justify-center">
                     <span
                       aria-hidden="true"
-                      className="absolute w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-[#FFD200]/60 scale-90 opacity-0 group-hover:scale-125 group-hover:opacity-100 transition-all duration-500"
+                      className="absolute w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-[#FFCC00]/60 scale-90 opacity-0 group-hover:scale-125 group-hover:opacity-100 transition-all duration-500"
                     />
-                    <span className="relative w-11 h-11 sm:w-16 sm:h-16 rounded-full bg-[#FFD200] group-hover:bg-[#131313] text-[#131313] group-hover:text-[#FFD200] border-2 border-[#131313]/15 group-hover:border-[#FFD200] shadow-[0_12px_30px_rgba(0,0,0,0.38)] flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                    <span className="relative w-11 h-11 sm:w-16 sm:h-16 rounded-full bg-[#FFCC00] group-hover:bg-[#131313] text-[#131313] group-hover:text-[#FFCC00] border-2 border-[#131313]/15 group-hover:border-[#FFCC00] shadow-[0_12px_30px_rgba(0,0,0,0.38)] flex items-center justify-center transition-all duration-300 group-hover:scale-110">
                       <Play size={18} fill="currentColor" strokeWidth={1.6} className="ml-0.5 sm:w-[22px] sm:h-[22px]" />
                     </span>
                   </span>
@@ -198,7 +198,7 @@ export default function CreativeCampaigns({ onNavigate }) {
                   </p>
                 </div>
 
-                <span className="hidden sm:flex w-8 h-8 rounded-full bg-[#F6F5F0] group-hover:bg-[#FFD200] text-[#131313] items-center justify-center shrink-0 transition-colors duration-250">
+                <span className="hidden sm:flex w-8 h-8 rounded-full bg-[#F6F5F0] group-hover:bg-[#FFCC00] text-[#131313] items-center justify-center shrink-0 transition-colors duration-250">
                   <ArrowUpRight size={15} strokeWidth={2.4} />
                 </span>
               </div>
@@ -214,7 +214,7 @@ export default function CreativeCampaigns({ onNavigate }) {
               e.preventDefault();
               onNavigate?.('#portfolio');
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] px-6 sm:px-8 py-3.5 sm:py-4 text-[13px] sm:text-[13.5px] font-bold tracking-[0.04em] shadow-[0_12px_30px_rgba(19,19,19,0.16)] transition-all duration-300 hover:scale-[1.03]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] px-6 sm:px-8 py-3.5 sm:py-4 text-[13px] sm:text-[13.5px] font-bold tracking-[0.04em] shadow-[0_12px_30px_rgba(19,19,19,0.16)] transition-all duration-300 hover:scale-[1.03]"
           >
             <span>View More Video Projects</span>
             <ArrowUpRight size={17} strokeWidth={2.4} />
@@ -240,7 +240,7 @@ export default function CreativeCampaigns({ onNavigate }) {
               exit={{ opacity: 0, y: 16, scale: 0.95 }}
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl max-h-[90svh] overflow-y-auto bg-[#0F0F11] rounded-[20px] sm:rounded-[22px] border border-[#FFD200]/35 shadow-2xl text-white my-auto"
+              className="w-full max-w-2xl max-h-[90svh] overflow-y-auto bg-[#0F0F11] rounded-[20px] sm:rounded-[22px] border border-[#FFCC00]/35 shadow-2xl text-white my-auto"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               <div className="relative aspect-video w-full bg-black">
@@ -256,7 +256,7 @@ export default function CreativeCampaigns({ onNavigate }) {
                   type="button"
                   onClick={() => setActiveReel(null)}
                   aria-label="Close video preview"
-                  className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/80 border border-white/25 text-white hover:bg-[#FFD200] hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+                  className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/80 border border-white/25 text-white hover:bg-[#FFCC00] hover:text-black flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <X size={18} strokeWidth={2.4} />
                 </button>
@@ -265,7 +265,7 @@ export default function CreativeCampaigns({ onNavigate }) {
               <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2.5 mb-1.5">
-                    <span className="rounded-full bg-[#FFD200] text-[#131313] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em]">
+                    <span className="rounded-full bg-[#FFCC00] text-[#131313] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em]">
                       {activeReel.tag}
                     </span>
                     <span className="text-xs font-semibold text-white/70">{activeReel.views}</span>
@@ -281,7 +281,7 @@ export default function CreativeCampaigns({ onNavigate }) {
                     setActiveReel(null);
                     onNavigate?.('#contact');
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FFD200] hover:bg-white text-[#131313] px-6 py-3 text-xs font-bold uppercase tracking-[0.1em] transition-colors shrink-0"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FFCC00] hover:bg-white text-[#131313] px-6 py-3 text-xs font-bold uppercase tracking-[0.1em] transition-colors shrink-0"
                 >
                   Produce Similar
                   <ArrowUpRight size={15} strokeWidth={2.5} />

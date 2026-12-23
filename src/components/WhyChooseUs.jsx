@@ -50,7 +50,7 @@ function GoldRingBadge({ value, label, subId }) {
           <defs>
             <linearGradient id={`ringGrad-${subId}`} x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#FFE259" />
-              <stop offset="55%" stopColor="#FFD200" />
+              <stop offset="55%" stopColor="#FFCC00" />
               <stop offset="100%" stopColor="#C99200" />
             </linearGradient>
           </defs>
@@ -163,13 +163,13 @@ export default function WhyChooseUs({ onNavigate }) {
             {/* Soft warm golden halo behind collage */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden sm:block absolute w-[320px] h-[320px] sm:w-[390px] sm:h-[390px] rounded-full bg-[#FFD200]/16 blur-[70px]"
+              className="pointer-events-none hidden sm:block absolute w-[320px] h-[320px] sm:w-[390px] sm:h-[390px] rounded-full bg-[#FFCC00]/16 blur-[70px]"
             />
 
             {/* Minimal decorative + and rings */}
             <span
               aria-hidden="true"
-              className="pointer-events-none hidden sm:block absolute top-6 left-8 text-2xl font-bold text-[#FFD200] select-none"
+              className="pointer-events-none hidden sm:block absolute top-6 left-8 text-2xl font-bold text-[#FFCC00] select-none"
             >
               +
             </span>
@@ -179,7 +179,7 @@ export default function WhyChooseUs({ onNavigate }) {
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none hidden sm:block absolute top-12 right-10 w-4 h-4 rounded-full bg-[#FFD200] border border-[#131313]/30"
+              className="pointer-events-none hidden sm:block absolute top-12 right-10 w-4 h-4 rounded-full bg-[#FFCC00] border border-[#131313]/30"
             />
 
             {/* Primary Rounded Editorial Frame */}
@@ -196,14 +196,14 @@ export default function WhyChooseUs({ onNavigate }) {
               />
               <div className="absolute bottom-7 sm:bottom-5 left-4 right-4 sm:left-5 sm:right-5 flex items-center justify-between gap-2 text-white">
                 <div className="min-w-0">
-                  <span className="block text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.18em] text-[#FFD200]">
+                  <span className="block text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.18em] text-[#FFCC00]">
                     Rego Growth Suite
                   </span>
                   <span className="block text-sm sm:text-lg font-bold truncate">
                     Full-Funnel Tracking
                   </span>
                 </div>
-                <span className="shrink-0 rounded-full bg-[#FFD200] text-[#131313] px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-extrabold">
+                <span className="shrink-0 rounded-full bg-[#FFCC00] text-[#131313] px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-extrabold">
                   LIVE ROI
                 </span>
               </div>
@@ -217,11 +217,11 @@ export default function WhyChooseUs({ onNavigate }) {
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="relative sm:absolute sm:-top-2 sm:right-2 z-20 w-full sm:w-[178px] bg-white rounded-[16px] border border-[#131313]/10 shadow-[0_18px_40px_rgba(19,19,19,0.14)] p-3.5 sm:p-4"
               >
-                <span className="absolute -top-2 -right-1.5 sm:-top-2.5 sm:-right-2.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#131313] text-[#FFD200] border-2 border-white flex items-center justify-center shadow-md">
+                <span className="absolute -top-2 -right-1.5 sm:-top-2.5 sm:-right-2.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#131313] text-[#FFCC00] border-2 border-white flex items-center justify-center shadow-md">
                   <Check size={13} strokeWidth={3} />
                 </span>
 
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] bg-[#FFD200] flex items-center justify-center text-[#131313] mb-2">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] bg-[#FFCC00] flex items-center justify-center text-[#131313] mb-2">
                   <TrendingUp size={17} strokeWidth={2.5} />
                 </div>
 
@@ -230,7 +230,7 @@ export default function WhyChooseUs({ onNavigate }) {
 
                 <div className="mt-2 flex items-center gap-0.5">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={11} fill="#FFD200" color="#C99200" strokeWidth={1.5} />
+                    <Star key={i} size={11} fill="#FFCC00" color="#C99200" strokeWidth={1.5} />
                   ))}
                 </div>
               </motion.div>
@@ -255,7 +255,7 @@ export default function WhyChooseUs({ onNavigate }) {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  <circle cx="128" cy="3" r="3.5" fill="#131313" stroke="#FFD200" strokeWidth="1.5" />
+                  <circle cx="128" cy="3" r="3.5" fill="#131313" stroke="#FFCC00" strokeWidth="1.5" />
                 </svg>
               </motion.div>
 
@@ -263,13 +263,13 @@ export default function WhyChooseUs({ onNavigate }) {
               <motion.div
                 animate={prefersReducedMotion() ? {} : { y: [0, -6, 0] }}
                 transition={{ duration: 4.9, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-                className="relative sm:absolute sm:-bottom-3 sm:right-4 z-20 w-full sm:w-[228px] bg-[#131313] text-white rounded-[16px] border border-[#FFD200]/45 shadow-[0_20px_44px_rgba(0,0,0,0.28)] p-3.5 sm:p-4"
+                className="relative sm:absolute sm:-bottom-3 sm:right-4 z-20 w-full sm:w-[228px] bg-[#131313] text-white rounded-[16px] border border-[#FFCC00]/45 shadow-[0_20px_44px_rgba(0,0,0,0.28)] p-3.5 sm:p-4"
               >
                 <div className="flex items-center gap-1.5 mb-2">
-                  <span className="w-2 h-2 rounded-full bg-[#FFD200]" />
+                  <span className="w-2 h-2 rounded-full bg-[#FFCC00]" />
                   <span className="w-2 h-2 rounded-full bg-white/30" />
                   <span className="w-2 h-2 rounded-full bg-white/30" />
-                  <span className="ml-auto text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#FFD200]">
+                  <span className="ml-auto text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#FFCC00]">
                     Rego Tech
                   </span>
                 </div>
@@ -277,7 +277,7 @@ export default function WhyChooseUs({ onNavigate }) {
                   Your Business, Built for Success
                 </p>
                 <p className="text-[10px] sm:text-[10.5px] text-white/65 mt-0.5">Modern. Fast. Tracked.</p>
-                <div className="mt-2.5 inline-flex items-center rounded-full bg-[#FFD200] text-[#131313] px-2.5 sm:px-3 py-1 text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.06em]">
+                <div className="mt-2.5 inline-flex items-center rounded-full bg-[#FFCC00] text-[#131313] px-2.5 sm:px-3 py-1 text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.06em]">
                   4.8× Avg ROAS
                 </div>
               </motion.div>
@@ -287,7 +287,7 @@ export default function WhyChooseUs({ onNavigate }) {
           {/* Right Column: Copy, Gold Ring Badges, CTAs & Trust Line */}
           <div className="lg:col-span-6 lg:pl-4">
             <div className="wcu-copy-item inline-flex items-center gap-2.5 mb-4">
-              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#FFD200] border border-[#131313]/40 inline-block" />
+              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#FFCC00] border border-[#131313]/40 inline-block" />
               <span className="font-ui text-[12px] font-bold uppercase tracking-[0.2em] text-[#131313]">
                 Why Choose Us
               </span>
@@ -318,7 +318,7 @@ export default function WhyChooseUs({ onNavigate }) {
                   e.preventDefault();
                   onNavigate?.('#contact');
                 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-[10px] border-2 border-[#131313] bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] px-7 py-3.5 text-[14px] font-bold tracking-[0.01em] transition-all duration-300 hover:scale-[1.02] whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-[10px] border-2 border-[#131313] bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFCC00] px-7 py-3.5 text-[14px] font-bold tracking-[0.01em] transition-all duration-300 hover:scale-[1.02] whitespace-nowrap"
               >
                 <FileText size={16} strokeWidth={2.2} />
                 <span>Get a Quote</span>
@@ -328,7 +328,7 @@ export default function WhyChooseUs({ onNavigate }) {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-[#FFD200] hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] border-2 border-[#FFD200] hover:border-[#131313] px-7 py-3.5 text-[14px] font-bold tracking-[0.01em] shadow-[0_10px_26px_rgba(255,210,0,0.3)] transition-all duration-300 hover:scale-[1.02] whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-[#FFCC00] hover:bg-[#131313] text-[#131313] hover:text-[#FFCC00] border-2 border-[#FFCC00] hover:border-[#131313] px-7 py-3.5 text-[14px] font-bold tracking-[0.01em] shadow-[0_10px_26px_rgba(255,210,0,0.3)] transition-all duration-300 hover:scale-[1.02] whitespace-nowrap"
               >
                 <WhatsAppIcon />
                 <span>Chat With Expert</span>
@@ -339,7 +339,7 @@ export default function WhyChooseUs({ onNavigate }) {
             <div className="wcu-copy-item mt-7 flex flex-wrap items-center gap-2.5">
               <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={15} fill="#FFD200" color="#C99200" strokeWidth={1.4} />
+                  <Star key={i} size={15} fill="#FFCC00" color="#C99200" strokeWidth={1.4} />
                 ))}
               </div>
               <p className="text-[13px] sm:text-[13.5px] font-semibold text-[#131313]/85">

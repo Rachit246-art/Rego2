@@ -67,7 +67,7 @@ export default function BlogDetailPage({ slug, onNavigate }) {
               <button
                 type="button"
                 onClick={() => onNavigate?.('#/blogs')}
-                className="bd-hero-item inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#FFD200] mb-5 cursor-pointer"
+                className="bd-hero-item inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#FFCC00] mb-5 cursor-pointer"
               >
                 <ArrowLeft size={14} /> All Articles
               </button>
@@ -82,7 +82,7 @@ export default function BlogDetailPage({ slug, onNavigate }) {
               </p>
             </div>
             <div className="bd-hero-item lg:col-span-6">
-              <div className="aspect-[16/10] rounded-[18px] overflow-hidden border border-[#FFD200]/35 shadow-2xl">
+              <div className="aspect-[16/10] rounded-[18px] overflow-hidden border border-[#FFCC00]/35 shadow-2xl">
                 <img src={post.image} alt={post.title} decoding="async" className="w-full h-full object-cover" />
               </div>
             </div>
@@ -93,7 +93,7 @@ export default function BlogDetailPage({ slug, onNavigate }) {
           className="relative pt-[104px] pb-12 sm:pt-[144px] sm:pb-18 text-center"
           style={{
             background: isSplit
-              ? 'linear-gradient(125deg, #FFE466 0%, #FFD200 60%, #E8AF00 100%)'
+              ? 'linear-gradient(125deg, #FFE466 0%, #FFCC00 60%, #E8AF00 100%)'
               : 'linear-gradient(125deg, #050506 0%, #151005 55%, #281D03 100%)',
           }}
         >
@@ -102,7 +102,7 @@ export default function BlogDetailPage({ slug, onNavigate }) {
               type="button"
               onClick={() => onNavigate?.('#/blogs')}
               className={`bd-hero-item inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] mb-4 cursor-pointer ${
-                isSplit ? 'text-[#131313]/80' : 'text-[#FFD200]'
+                isSplit ? 'text-[#131313]/80' : 'text-[#FFCC00]'
               }`}
             >
               <ArrowLeft size={14} /> All Articles
@@ -139,14 +139,14 @@ export default function BlogDetailPage({ slug, onNavigate }) {
           }`}
         >
           {isSplit && (
-            <aside className="bd-reveal lg:col-span-4 lg:sticky lg:top-[104px] rounded-[18px] bg-[#0B0B0D] text-white p-6 border border-[#FFD200]/30">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FFD200] mb-4">
+            <aside className="bd-reveal lg:col-span-4 lg:sticky lg:top-[104px] rounded-[18px] bg-[#0B0B0D] text-white p-6 border border-[#FFCC00]/30">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FFCC00] mb-4">
                 Key Takeaways
               </p>
               <ul className="space-y-3">
                 {post.takeaways.map((t) => (
                   <li key={t} className="flex items-start gap-2.5 text-[13.5px] font-light text-white/85">
-                    <CheckCircle2 size={15} className="text-[#FFD200] shrink-0 mt-0.5" />
+                    <CheckCircle2 size={15} className="text-[#FFCC00] shrink-0 mt-0.5" />
                     <span>{t}</span>
                   </li>
                 ))}
@@ -166,7 +166,7 @@ export default function BlogDetailPage({ slug, onNavigate }) {
             </p>
 
             {!isSplit && (
-              <div className="bd-reveal rounded-[16px] sm:rounded-[18px] bg-[#FFFDF4] border border-[#FFD200]/70 p-5 sm:p-7">
+              <div className="bd-reveal rounded-[16px] sm:rounded-[18px] bg-[#FFFDF4] border border-[#FFCC00]/70 p-5 sm:p-7">
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#B88200] mb-3">
                   Key Takeaways
                 </p>
@@ -192,7 +192,7 @@ export default function BlogDetailPage({ slug, onNavigate }) {
               </section>
             ))}
 
-            <div className="bd-reveal rounded-[18px] bg-[#0B0B0D] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#FFD200]/30">
+            <div className="bd-reveal rounded-[18px] bg-[#0B0B0D] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#FFCC00]/30">
               <div>
                 <h3 className="text-xl font-extrabold">Need help executing this?</h3>
                 <p className="mt-1 text-sm text-white/75">Talk with our Bengaluru strategy team.</p>
@@ -203,7 +203,7 @@ export default function BlogDetailPage({ slug, onNavigate }) {
                   e.preventDefault();
                   onNavigate?.('#contact');
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FFD200] hover:bg-white text-[#131313] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.12em] transition-colors shrink-0"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FFCC00] hover:bg-white text-[#131313] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.12em] transition-colors shrink-0"
               >
                 <span>Book Audit</span>
                 <ArrowUpRight size={15} strokeWidth={2.5} />
@@ -224,7 +224,7 @@ export default function BlogDetailPage({ slug, onNavigate }) {
               <article
                 key={item.slug}
                 onClick={() => onNavigate?.(`#/blogs/${item.slug}`)}
-                className="group bg-white rounded-[14px] border border-[#131313]/10 hover:border-[#FFD200] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1"
+                className="group bg-white rounded-[14px] border border-[#131313]/10 hover:border-[#FFCC00] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="aspect-[16/10] bg-[#131313] overflow-hidden">
                   <img

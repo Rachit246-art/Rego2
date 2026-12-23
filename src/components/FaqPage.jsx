@@ -146,13 +146,13 @@ export default function FaqPage({ onNavigate }) {
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #FFD200 1px, transparent 1px), linear-gradient(to bottom, #FFD200 1px, transparent 1px)',
+              'linear-gradient(to right, #FFCC00 1px, transparent 1px), linear-gradient(to bottom, #FFCC00 1px, transparent 1px)',
             backgroundSize: '56px 56px',
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/80 to-[#FFD200]/0"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/80 to-[#FFCC00]/0"
         />
 
         <div className="relative z-10 w-full max-w-[820px] mx-auto px-4 sm:px-8">
@@ -163,16 +163,16 @@ export default function FaqPage({ onNavigate }) {
                 e.preventDefault();
                 onNavigate?.('#hero');
               }}
-              className="hover:text-[#FFD200] transition-colors"
+              className="hover:text-[#FFCC00] transition-colors"
             >
               Home
             </a>
-            <span className="text-[#FFD200]">/</span>
-            <span className="text-[#FFD200]">FAQs</span>
+            <span className="text-[#FFCC00]">/</span>
+            <span className="text-[#FFCC00]">FAQs</span>
           </div>
 
           <h1 className="faqp-hero-item text-[clamp(2.1rem,5.2vw,4rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
-            Frequently Asked <span className="text-[#FFD200]">Questions</span>
+            Frequently Asked <span className="text-[#FFCC00]">Questions</span>
           </h1>
 
           <p className="faqp-hero-item mt-3.5 text-[14.5px] sm:text-[17px] font-light leading-[1.65] text-white/78 max-w-xl mx-auto">
@@ -184,7 +184,7 @@ export default function FaqPage({ onNavigate }) {
           <div className="faqp-hero-item mt-7 max-w-lg mx-auto relative">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#FFD200] pointer-events-none"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#FFCC00] pointer-events-none"
             />
             <input
               type="search"
@@ -194,7 +194,7 @@ export default function FaqPage({ onNavigate }) {
                 setOpenIdx(0);
               }}
               placeholder="Search questions (e.g., pricing, WhatsApp, Meta Ads)..."
-              className="w-full rounded-full bg-white/10 border border-white/25 focus:border-[#FFD200] focus:bg-white/15 pl-11 pr-5 py-3.5 text-[16px] sm:text-[14.5px] text-white placeholder:text-white/55 outline-none transition-all"
+              className="w-full rounded-full bg-white/10 border border-white/25 focus:border-[#FFCC00] focus:bg-white/15 pl-11 pr-5 py-3.5 text-[16px] sm:text-[14.5px] text-white placeholder:text-white/55 outline-none transition-all"
             />
           </div>
         </div>
@@ -216,8 +216,8 @@ export default function FaqPage({ onNavigate }) {
                   }}
                   className={`shrink-0 rounded-full px-4 sm:px-5 py-2 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.12em] border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#131313] text-[#FFD200] border-[#131313]'
-                      : 'bg-white text-[#131313]/80 border-[#131313]/15 hover:border-[#FFD200]'
+                      ? 'bg-[#131313] text-[#FFCC00] border-[#131313]'
+                      : 'bg-white text-[#131313]/80 border-[#131313]/15 hover:border-[#FFCC00]'
                   }`}
                 >
                   {cat}
@@ -244,7 +244,7 @@ export default function FaqPage({ onNavigate }) {
                     setQuery('');
                     setActiveCat('ALL');
                   }}
-                  className="mt-4 rounded-full bg-[#131313] text-[#FFD200] px-5 py-2 text-xs font-bold uppercase tracking-[0.1em] cursor-pointer"
+                  className="mt-4 rounded-full bg-[#131313] text-[#FFCC00] px-5 py-2 text-xs font-bold uppercase tracking-[0.1em] cursor-pointer"
                 >
                   Reset Filters
                 </button>
@@ -257,7 +257,7 @@ export default function FaqPage({ onNavigate }) {
                     key={item.q}
                     className={`faqp-item rounded-[14px] bg-white border overflow-hidden transition-all duration-200 ${
                       isOpen
-                        ? 'border-[#FFD200] shadow-[0_14px_34px_rgba(19,19,19,0.08)]'
+                        ? 'border-[#FFCC00] shadow-[0_14px_34px_rgba(19,19,19,0.08)]'
                         : 'border-[#131313]/12 hover:border-[#131313]/30'
                     }`}
                   >
@@ -279,7 +279,7 @@ export default function FaqPage({ onNavigate }) {
                       <span
                         className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${
                           isOpen
-                            ? 'bg-[#FFD200] text-[#131313] rotate-45'
+                            ? 'bg-[#FFCC00] text-[#131313] rotate-45'
                             : 'bg-[#F5F4EE] text-[#131313]'
                         }`}
                       >
@@ -309,12 +309,12 @@ export default function FaqPage({ onNavigate }) {
 
           {/* Right: Sticky Support Card */}
           <aside className="lg:col-span-4 lg:sticky lg:top-[104px]">
-            <div className="rounded-[20px] bg-[#0B0B0D] text-white border border-[#FFD200]/35 p-6 sm:p-8 shadow-[0_20px_48px_rgba(19,19,19,0.16)]">
-              <div className="w-12 h-12 rounded-full bg-[#FFD200] text-[#131313] flex items-center justify-center mb-5">
+            <div className="rounded-[20px] bg-[#0B0B0D] text-white border border-[#FFCC00]/35 p-6 sm:p-8 shadow-[0_20px_48px_rgba(19,19,19,0.16)]">
+              <div className="w-12 h-12 rounded-full bg-[#FFCC00] text-[#131313] flex items-center justify-center mb-5">
                 <MessageCircle size={22} strokeWidth={2.3} />
               </div>
               <h2 className="text-[1.4rem] font-extrabold leading-snug">
-                Still have a <span className="text-[#FFD200]">question?</span>
+                Still have a <span className="text-[#FFCC00]">question?</span>
               </h2>
               <p className="mt-2.5 text-[14px] font-light leading-[1.65] text-white/78">
                 Chat directly with our Bengaluru strategy team—average reply time is under 24
@@ -328,7 +328,7 @@ export default function FaqPage({ onNavigate }) {
                     e.preventDefault();
                     onNavigate?.('#contact');
                   }}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#FFD200] hover:bg-white text-[#131313] py-3.5 text-[12.5px] font-extrabold uppercase tracking-[0.12em] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#FFCC00] hover:bg-white text-[#131313] py-3.5 text-[12.5px] font-extrabold uppercase tracking-[0.12em] transition-colors"
                 >
                   <span>Ask Our Team</span>
                   <ArrowUpRight size={15} strokeWidth={2.5} />
@@ -337,7 +337,7 @@ export default function FaqPage({ onNavigate }) {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center rounded-full border border-white/25 hover:border-[#FFD200] text-white hover:text-[#FFD200] py-3 text-[12.5px] font-bold uppercase tracking-[0.1em] transition-colors"
+                  className="w-full inline-flex items-center justify-center rounded-full border border-white/25 hover:border-[#FFCC00] text-white hover:text-[#FFCC00] py-3 text-[12.5px] font-bold uppercase tracking-[0.1em] transition-colors"
                 >
                   Chat on WhatsApp
                 </a>

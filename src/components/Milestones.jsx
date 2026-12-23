@@ -74,112 +74,41 @@ function CounterNumber({ value, suffix, className }) {
 }
 
 function Milestone3DItem({ item, index }) {
-  const cardRef = useRef(null);
   const [hovered, setHovered] = useState(false);
-
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const springConfig = { stiffness: 180, damping: 18, mass: 0.6 };
-
-  const rotateX = useSpring(useTransform(rawY, [-0.5, 0.5], [16, -16]), springConfig);
-  const rotateY = useSpring(useTransform(rawX, [-0.5, 0.5], [-16, 16]), springConfig);
-  const glareX = useSpring(useTransform(rawX, [-0.5, 0.5], [15, 85]), springConfig);
-  const glareY = useSpring(useTransform(rawY, [-0.5, 0.5], [15, 85]), springConfig);
-
-  const glareBg = useTransform(
-    [glareX, glareY],
-    ([gx, gy]) =>
-      `radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 60%)`
-  );
-
-  const handleMove = (e) => {
-    if (prefersReducedMotion() || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    rawX.set(px);
-    rawY.set(py);
-  };
-
-  const handleLeave = () => {
-    setHovered(false);
-    rawX.set(0);
-    rawY.set(0);
-  };
-
-  const isGold = item.tone === 'coral'; // Alternating gold (years, clients) & coral (team, reviews)
+  const isGold = item.tone === 'coral'; // Alternating gold (years, clients) & obsidian (team, reviews)
 
   return (
     <div
-      ref={cardRef}
-      onMouseMove={handleMove}
       onMouseEnter={() => setHovered(true)}
-      onMouseLeave={handleLeave}
+      onMouseLeave={() => setHovered(false)}
       className="milestone-stat flex flex-col items-center cursor-default select-none"
-      style={{ perspective: '950px' }}
     >
-      <motion.div
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: 'preserve-3d',
-        }}
-        className="flex flex-col items-center"
-      >
-        {/* Levitating 3D Metallic Orb + Orbiting Ring */}
+      <div className="flex flex-col items-center">
+        {/* Clean Flat 2D Circle Badge with Floating & Spinning Ring Animation */}
         <div
-          className="milestone-orb-float relative mb-4"
-          style={{
-            animationDelay: `${index * 0.55}s`,
-            transformStyle: 'preserve-3d',
-          }}
+          className="milestone-orb-float relative mb-5"
+          style={{ animationDelay: `${index * 0.55}s` }}
         >
-          {/* Orbiting 3D Halo Ring */}
+          {/* Flat 2D Spinning Halo Ring */}
           <div
             aria-hidden="true"
             className={`milestone-orb-ring ${isGold ? '' : 'milestone-orb-ring-coral'}`}
           />
 
-          {/* Sculpted Metallic Sphere */}
+          {/* Crisp Flat 2D Circle */}
           <div
-            className={`relative w-[80px] h-[80px] sm:w-[96px] sm:h-[96px] md:w-[104px] md:h-[104px] rounded-full flex items-center justify-center overflow-hidden border border-white/60 transition-transform duration-300 ${
-              isGold ? 'milestone-orb-gold text-[#141108]' : 'milestone-orb-coral text-[#FFD200]'
+            className={`relative w-[80px] h-[80px] sm:w-[96px] sm:h-[96px] md:w-[104px] md:h-[104px] rounded-full flex items-center justify-center transition-transform duration-300 ${
+              isGold
+                ? 'bg-[#FFCC00] text-[#131313] border-2 border-[#131313]/15'
+                : 'bg-[#131313] text-[#FFCC00] border-2 border-[#FFCC00]/70'
             } ${hovered ? 'scale-110' : 'scale-100'}`}
-            style={{ transform: 'translateZ(26px)' }}
           >
-            {/* Dynamic Cursor Specular Glare */}
-            <motion.div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{ background: glareBg }}
-            />
-
-            {/* Crisp Top Rim Reflection */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-[3px] rounded-full border border-white/40"
-            />
-
-            {/* Embossed Floating Icon */}
-            <div
-              className="relative z-10 drop-shadow-[0_3px_6px_rgba(0,0,0,0.22)]"
-              style={{ transform: 'translateZ(14px)' }}
-            >
-              <MilestoneIcon id={item.id} />
-            </div>
+            <MilestoneIcon id={item.id} />
           </div>
-
-          {/* Ground Contact Shadow under Floating Orb */}
-          <div
-            aria-hidden="true"
-            className={`mx-auto mt-2 h-2 w-16 rounded-full blur-md transition-all duration-300 ${
-              isGold ? 'bg-[#C68A00]/35' : 'bg-[#131313]/30'
-            } ${hovered ? 'scale-125 opacity-95' : 'scale-100 opacity-65'}`}
-          />
         </div>
 
         {/* Monumental Animated Numeral */}
-        <div style={{ transform: 'translateZ(20px)' }}>
+        <div>
           <CounterNumber
             value={item.value}
             suffix={item.suffix}
@@ -194,18 +123,18 @@ function Milestone3DItem({ item, index }) {
         </div>
 
         {/* Clean Label with Expanding Accent Hairline */}
-        <div style={{ transform: 'translateZ(12px)' }} className="mt-1.5 flex flex-col items-center">
+        <div className="mt-1.5 flex flex-col items-center">
           <p className="font-display text-[13.5px] sm:text-[16px] md:text-[17px] leading-snug font-semibold tracking-[0.01em] text-[#131313]/85">
             {item.label}
           </p>
           <span
             aria-hidden="true"
             className={`mt-2 h-[2px] rounded-full transition-all duration-300 ${
-              isGold ? 'bg-[#FFD200]' : 'bg-[#131313]'
+              isGold ? 'bg-[#FFCC00]' : 'bg-[#131313]'
             } ${hovered ? 'w-14 opacity-100' : 'w-6 opacity-65'}`}
           />
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -270,7 +199,7 @@ export default function Milestones() {
         {/* Exact Centered Layout Matching Reference */}
         <div className="text-center max-w-2xl mx-auto">
           <div className="milestone-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/15 bg-[#FFFDF4] shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-3.5">
-            <span className="w-2 h-2 rotate-45 bg-[#FFD200] border border-[#131313]/40 inline-block" />
+            <span className="w-2 h-2 rotate-45 bg-[#FFCC00] border border-[#131313]/40 inline-block" />
             <span className="font-ui text-[11px] font-bold uppercase tracking-[0.24em] text-[#131313]">
               Achievements
             </span>

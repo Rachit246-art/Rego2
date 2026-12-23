@@ -98,17 +98,17 @@ export default function ViralFactor() {
 
               {/* Top tag */}
               <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                <span className="inline-block bg-[#FFD200] border border-[#131313] px-2.5 py-1 font-ui text-[10px] font-bold uppercase tracking-[0.12em] text-[#131313]">
+                <span className="inline-block bg-[#FFCC00] border border-[#131313] px-2.5 py-1 font-ui text-[10px] font-bold uppercase tracking-[0.12em] text-[#131313]">
                   {reel.tag}
                 </span>
-                <span className="w-8 h-8 rounded-full bg-white/95 border border-[#131313] flex items-center justify-center text-[#131313] group-hover:bg-[#FFD200] transition-colors">
+                <span className="w-8 h-8 rounded-full bg-white/95 border border-[#131313] flex items-center justify-center text-[#131313] group-hover:bg-[#FFCC00] transition-colors">
                   <Play size={13} className="fill-current ml-0.5" />
                 </span>
               </div>
 
               {/* Bottom caption */}
               <div className="absolute bottom-4 left-4 right-4 text-white">
-                <p className="font-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFD200]">
+                <p className="font-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFCC00]">
                   {reel.views}
                 </p>
                 <h3 className="mt-1 font-editorial text-lg sm:text-xl font-semibold leading-tight">
@@ -116,7 +116,7 @@ export default function ViralFactor() {
                 </h3>
                 <a
                   href="#case-studies"
-                  className="mt-2.5 inline-flex items-center gap-1 font-ui text-[11px] font-bold uppercase tracking-[0.12em] text-white/90 group-hover:text-[#FFD200] transition-colors"
+                  className="mt-2.5 inline-flex items-center gap-1 font-ui text-[11px] font-bold uppercase tracking-[0.12em] text-white/90 group-hover:text-[#FFCC00] transition-colors"
                 >
                   Explore Work
                   <ArrowUpRight size={13} strokeWidth={2.5} />

@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --brand-yellow: #ffd200;
-  --brand-orange: #e5a900;
-  --brand-orange-hover: #ffd200;
+  --brand-yellow: #FFCC00;
+  --brand-orange: #FFCC00;
+  --brand-orange-hover: #FFCC00;
   --brand-blue: #7e91ff;
   --brand-ink: #131313;
   --brand-ink-soft: #1f2124;
@@ -182,7 +182,7 @@
 }
 
 .btn-brutal-orange:hover {
-  background-color: #ffd200;
+  background-color: #FFCC00;
   box-shadow: 0px 0px 0px #131313;
   transform: translate(3px, 3px);
 }

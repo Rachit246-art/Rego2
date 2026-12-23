@@ -76,7 +76,7 @@ export default function QuoteBanner({ onNavigate, id = 'quote-cta' }) {
       id={id}
       ref={sectionRef}
       aria-label="Get a Digital Marketing Quote"
-      className="relative overflow-hidden py-12 sm:py-20 md:py-22 border-y border-[#FFD200]/35"
+      className="relative overflow-hidden py-12 sm:py-20 md:py-22 border-y border-[#FFCC00]/35"
       style={{
         fontFamily: "'Outfit', 'Satoshi', sans-serif",
         background: 'linear-gradient(108deg, #211803 0%, #100E09 44%, #050506 100%)',
@@ -95,7 +95,7 @@ export default function QuoteBanner({ onNavigate, id = 'quote-cta' }) {
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
-            'repeating-linear-gradient(-35deg, #FFD200 0px, #FFD200 1px, transparent 1px, transparent 42px)',
+            'repeating-linear-gradient(-35deg, #FFCC00 0px, #FFCC00 1px, transparent 1px, transparent 42px)',
         }}
       />
 
@@ -110,11 +110,11 @@ export default function QuoteBanner({ onNavigate, id = 'quote-cta' }) {
       {/* Crisp Gold Top & Bottom Accent Lines */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/75 to-[#FFD200]/0"
+        className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/75 to-[#FFCC00]/0"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/65 to-[#FFD200]/0"
+        className="pointer-events-none absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/65 to-[#FFCC00]/0"
       />
 
       <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10">
@@ -122,15 +122,15 @@ export default function QuoteBanner({ onNavigate, id = 'quote-cta' }) {
           {/* Left Copy Column */}
           <div className="max-w-2xl">
             <div className="quote-left-item inline-flex items-center gap-2.5 mb-3">
-              <span className="w-2 h-2 rotate-45 bg-[#FFD200] shadow-[0_0_8px_rgba(255,210,0,0.8)] inline-block" />
-              <span className="text-[11.5px] sm:text-[14px] font-semibold tracking-[0.08em] uppercase text-[#FFD200]">
+              <span className="w-2 h-2 rotate-45 bg-[#FFCC00] shadow-[0_0_8px_rgba(255,210,0,0.8)] inline-block" />
+              <span className="text-[11.5px] sm:text-[14px] font-semibold tracking-[0.08em] uppercase text-[#FFCC00]">
                 Get A Digital Marketing Quote
               </span>
             </div>
 
             <h2 className="quote-left-item text-[clamp(1.5rem,3.3vw,2.75rem)] font-bold leading-[1.18] tracking-[-0.02em] text-white">
               Let&apos;s Explore Your Marketing Project For{' '}
-              <span className="text-[#FFD200]">Business Growth.</span>
+              <span className="text-[#FFCC00]">Business Growth.</span>
             </h2>
           </div>
 
@@ -142,7 +142,7 @@ export default function QuoteBanner({ onNavigate, id = 'quote-cta' }) {
                 e.preventDefault();
                 onNavigate?.('#contact');
               }}
-              className="quote-cta-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-[10px] border border-[#FFD200]/75 bg-white/[0.04] hover:bg-[#FFD200] text-white hover:text-[#111111] px-7 py-3.5 text-[14px] font-semibold tracking-[0.01em] backdrop-blur-sm transition-all duration-300 hover:scale-[1.03] whitespace-nowrap"
+              className="quote-cta-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-[10px] border border-[#FFCC00]/75 bg-white/[0.04] hover:bg-[#FFCC00] text-white hover:text-[#111111] px-7 py-3.5 text-[14px] font-semibold tracking-[0.01em] backdrop-blur-sm transition-all duration-300 hover:scale-[1.03] whitespace-nowrap"
             >
               <FileText size={17} strokeWidth={2.1} />
               <span>Get a Quote</span>
@@ -152,7 +152,7 @@ export default function QuoteBanner({ onNavigate, id = 'quote-cta' }) {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="quote-cta-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-[#FFD200] hover:bg-white text-[#111111] px-7 py-3.5 text-[14px] font-bold tracking-[0.01em] shadow-[0_10px_28px_rgba(255,210,0,0.28)] transition-all duration-300 hover:scale-[1.03] whitespace-nowrap"
+              className="quote-cta-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-[#FFCC00] hover:bg-white text-[#111111] px-7 py-3.5 text-[14px] font-bold tracking-[0.01em] shadow-[0_10px_28px_rgba(255,210,0,0.28)] transition-all duration-300 hover:scale-[1.03] whitespace-nowrap"
             >
               <WhatsAppIcon />
               <span>Chat With Expert</span>

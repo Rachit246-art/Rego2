@@ -5,6 +5,29 @@ import { CASE_STUDIES } from '../assets/assetsConfig';
 import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
 import { animateClipReveal } from '../animations/scrollAnimations';
 
+function CaseStudyDodecahedron({ positionStyle }) {
+  return (
+    <div
+      className="mil-animation"
+      style={{
+        display: 'inline-block',
+        ...positionStyle,
+      }}
+      aria-hidden="true"
+    >
+      <div className="mil-dodecahedron">
+        {Array.from({ length: 12 }).map((_, i) => (
+          <div key={i} className="mil-pentagon">
+            {Array.from({ length: 5 }).map((__, j) => (
+              <div key={j} style={{ borderTopColor: 'rgba(19, 19, 19, 0.42)' }} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function CaseCard({ project, onOpen, onHoverChange }) {
   return (
     <article
@@ -37,7 +60,7 @@ function CaseCard({ project, onOpen, onHoverChange }) {
         </span>
 
         {/* Bottom-right Impact Pill */}
-        <span className="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 rounded-full bg-[#131313] border border-[#FFD200]/70 px-3 sm:px-4 py-1 sm:py-1.5 font-ui text-[10px] sm:text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#FFD200] shadow-lg">
+        <span className="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 rounded-full bg-[#131313] border border-[#FFCC00]/70 px-3 sm:px-4 py-1 sm:py-1.5 font-ui text-[10px] sm:text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#FFCC00] shadow-lg">
           {project.impact}
         </span>
       </div>
@@ -71,7 +94,7 @@ function CaseCard({ project, onOpen, onHoverChange }) {
               Read Case Study
             </span>
 
-            <span className="w-10 h-10 rounded-full bg-[#131313] text-[#FFD200] flex items-center justify-center group-hover:bg-[#FFD200] group-hover:text-[#131313] transition-all duration-300 group-hover:scale-105">
+            <span className="w-10 h-10 rounded-full bg-[#131313] text-[#FFCC00] flex items-center justify-center group-hover:bg-[#FFCC00] group-hover:text-[#131313] transition-all duration-300 group-hover:scale-105">
               <ArrowUpRight
                 size={17}
                 strokeWidth={2.5}
@@ -193,9 +216,34 @@ export default function CaseStudies({ onNavigate }) {
       id="case-studies"
       ref={sectionRef}
       aria-label="Case Studies"
-      className="relative bg-[#FFD200] py-14 sm:py-24 md:py-28 overflow-x-clip border-y border-[#131313]/15"
+      className="relative bg-[#FFCC00] py-14 sm:py-24 md:py-28 overflow-hidden border-y border-[#131313]/15"
       style={{ fontFamily: "'Outfit', 'Satoshi', sans-serif" }}
     >
+      {/* Hero-style floating rotating wireframe dodecahedrons */}
+      <div className="mil-animation-frame" aria-hidden="true">
+        <CaseStudyDodecahedron
+          positionStyle={{
+            top: '2rem',
+            left: '-5.5rem',
+            opacity: 0.45,
+          }}
+        />
+        <CaseStudyDodecahedron
+          positionStyle={{
+            top: '38%',
+            right: '-6rem',
+            opacity: 0.4,
+          }}
+        />
+        <CaseStudyDodecahedron
+          positionStyle={{
+            bottom: '-5rem',
+            left: '26%',
+            opacity: 0.32,
+          }}
+        />
+      </div>
+
       {/* Subtle Luxury Architectural Grid Overlay (zero cartoon shapes) */}
       <div
         aria-hidden="true"
@@ -216,7 +264,7 @@ export default function CaseStudies({ onNavigate }) {
       {/* Custom Smooth-Follow Desktop Hover Cursor */}
       <div
         ref={cursorRef}
-        className={`project-cursor hidden lg:flex items-center justify-center w-20 h-20 rounded-full bg-[#131313] border-2 border-[#FFD200] text-[#FFD200] font-ui text-xs font-bold uppercase tracking-[0.14em] shadow-xl ${
+        className={`project-cursor hidden lg:flex items-center justify-center w-20 h-20 rounded-full bg-[#131313] border-2 border-[#FFCC00] text-[#FFCC00] font-ui text-xs font-bold uppercase tracking-[0.14em] shadow-xl ${
           cursorActive ? 'is-active' : ''
         }`}
         aria-hidden="true"
@@ -228,8 +276,8 @@ export default function CaseStudies({ onNavigate }) {
         {/* Perfectly Centered Luxury Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <div className="cases-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#131313] shadow-md mb-4">
-            <span className="w-2 h-2 rotate-45 bg-[#FFD200] inline-block" />
-            <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFD200]">
+            <span className="w-2 h-2 rotate-45 bg-[#FFCC00] inline-block" />
+            <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFCC00]">
               Selected Campaigns
             </span>
           </div>
@@ -264,7 +312,7 @@ export default function CaseStudies({ onNavigate }) {
               e.preventDefault();
               onNavigate?.('#contact');
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-full bg-[#131313] hover:bg-white text-[#FFD200] hover:text-[#131313] px-7 sm:px-9 py-3.5 sm:py-4 font-ui text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.16em] shadow-[0_14px_34px_rgba(19,19,19,0.22)] transition-all duration-300 hover:scale-[1.03]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-full bg-[#131313] hover:bg-white text-[#FFCC00] hover:text-[#131313] px-7 sm:px-9 py-3.5 sm:py-4 font-ui text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.16em] shadow-[0_14px_34px_rgba(19,19,19,0.22)] transition-all duration-300 hover:scale-[1.03]"
           >
             <span>View All Projects</span>
             <ArrowUpRight size={17} strokeWidth={2.5} />
@@ -303,7 +351,7 @@ export default function CaseStudies({ onNavigate }) {
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close case study details"
-                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#131313] shadow-lg flex items-center justify-center hover:bg-[#FFD200] transition-colors cursor-pointer"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#131313] shadow-lg flex items-center justify-center hover:bg-[#FFCC00] transition-colors cursor-pointer"
                 >
                   <X size={19} strokeWidth={2.5} />
                 </button>
@@ -311,10 +359,10 @@ export default function CaseStudies({ onNavigate }) {
 
               <div className="p-5 sm:p-9">
                 <div className="flex flex-wrap items-center gap-3 mb-4">
-                  <span className="rounded-full bg-[#FFD200] text-[#131313] px-3 py-1 font-ui text-[11px] font-bold uppercase tracking-[0.12em]">
+                  <span className="rounded-full bg-[#FFCC00] text-[#131313] px-3 py-1 font-ui text-[11px] font-bold uppercase tracking-[0.12em]">
                     {selectedProject.category}
                   </span>
-                  <span className="rounded-full bg-[#131313] text-[#FFD200] px-3 py-1 font-ui text-[11px] font-bold uppercase tracking-[0.08em]">
+                  <span className="rounded-full bg-[#131313] text-[#FFCC00] px-3 py-1 font-ui text-[11px] font-bold uppercase tracking-[0.08em]">
                     {selectedProject.impact}
                   </span>
                   <span className="font-ui text-xs font-bold text-[#69727D]">
@@ -348,7 +396,7 @@ export default function CaseStudies({ onNavigate }) {
                       setSelectedProject(null);
                       onNavigate?.('#contact');
                     }}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] px-7 py-3.5 font-ui text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] px-7 py-3.5 font-ui text-xs font-bold uppercase tracking-[0.14em] transition-colors"
                   >
                     Start a Similar Campaign
                     <ArrowUpRight size={16} strokeWidth={2.5} />

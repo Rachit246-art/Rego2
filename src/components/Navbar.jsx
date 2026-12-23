@@ -31,7 +31,7 @@ const NAV_ITEMS = [
   },
   {
     label: 'Our Services',
-    href: '#services',
+    href: '#/services',
     dropdownType: 'mega',
   },
   { label: 'Portfolio', href: '#/portfolio' },
@@ -53,7 +53,7 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
   useEffect(() => {
     if (currentPage === 'about' || currentPage === 'team') {
       setActiveLabel('About Us');
-    } else if (currentPage === 'service') {
+    } else if (currentPage === 'services' || currentPage === 'service') {
       setActiveLabel('Our Services');
     } else if (currentPage === 'portfolio') {
       setActiveLabel('Portfolio');
@@ -194,13 +194,13 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
                           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                           className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[250px] z-50"
                         >
-                          <div className="bg-[#0B0B0D] rounded-[14px] border border-[#FFD200]/40 shadow-[0_22px_50px_rgba(0,0,0,0.6)] p-2">
+                          <div className="bg-[#0B0B0D] rounded-[14px] border border-[#FFCC00]/40 shadow-[0_22px_50px_rgba(0,0,0,0.6)] p-2">
                             {item.children.map((child) => (
                               <a
                                 key={child.label}
                                 href={child.href}
                                 onClick={(e) => handleLinkClick(e, item.label, child.href)}
-                                className="group flex items-start justify-between gap-2.5 rounded-[10px] px-3.5 py-2.5 hover:bg-[#FFD200] transition-colors"
+                                className="group flex items-start justify-between gap-2.5 rounded-[10px] px-3.5 py-2.5 hover:bg-[#FFCC00] transition-colors"
                               >
                                 <div>
                                   <span className="block text-[14px] font-bold text-white group-hover:text-[#131313] leading-snug">
@@ -213,7 +213,7 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
                                 <ArrowUpRight
                                   size={14}
                                   strokeWidth={2.4}
-                                  className="shrink-0 mt-1 text-[#FFD200] group-hover:text-[#131313]"
+                                  className="shrink-0 mt-1 text-[#FFCC00] group-hover:text-[#131313]"
                                 />
                               </a>
                             ))}
@@ -277,7 +277,7 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
               onClick={(e) => handleLinkClick(e, 'Contact Us', '#contact')}
               className="inline-flex items-center justify-center bg-[#FFCC00] hover:bg-[#FFD93B] text-black text-[12px] font-semibold uppercase tracking-[0.06em] px-6 py-2.5 rounded-full transition-all duration-200 hover:scale-[1.03] whitespace-nowrap"
             >
-              ACADEMY
+              CREATIVE LAB
             </a>
           </div>
 
@@ -306,7 +306,7 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
               onMouseLeave={() => setOpenDropdown(null)}
               className="hidden xl:block absolute top-full left-0 right-0 pt-2.5 px-6 z-50"
             >
-              <div className="w-full max-w-[1060px] mx-auto bg-[#0A0A0C]/98 backdrop-blur-xl rounded-[20px] border border-[#FFD200]/35 shadow-[0_30px_70px_rgba(0,0,0,0.68)] overflow-hidden">
+              <div className="w-full max-w-[1060px] mx-auto bg-[#0A0A0C]/98 backdrop-blur-xl rounded-[20px] border border-[#FFCC00]/35 shadow-[0_30px_70px_rgba(0,0,0,0.68)] overflow-hidden">
                 {/* 3 Pillar Columns */}
                 <div className="grid grid-cols-3 divide-x divide-white/10 p-6 gap-2">
                   {SERVICES.map((service) => {
@@ -325,21 +325,21 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
                           }
                           className="group flex items-center gap-3 pb-4 mb-3 border-b border-white/10"
                         >
-                          <div className="w-10 h-10 rounded-full bg-[#FFD200] text-[#131313] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                          <div className="w-10 h-10 rounded-full bg-[#FFCC00] text-[#131313] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
                             <Icon size={18} strokeWidth={2.3} />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <span className="block text-[10px] font-bold tracking-[0.18em] text-[#FFD200]">
+                            <span className="block text-[10px] font-bold tracking-[0.18em] text-[#FFCC00]">
                               {service.number}
                             </span>
-                            <span className="block text-[15px] font-extrabold uppercase tracking-[0.03em] text-white group-hover:text-[#FFD200] transition-colors">
+                            <span className="block text-[15px] font-extrabold uppercase tracking-[0.03em] text-white group-hover:text-[#FFCC00] transition-colors">
                               {service.title}
                             </span>
                           </div>
                           <ArrowUpRight
                             size={16}
                             strokeWidth={2.4}
-                            className="text-white/40 group-hover:text-[#FFD200] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            className="text-white/40 group-hover:text-[#FFCC00] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           />
                         </a>
 
@@ -356,10 +356,10 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
                                     `#/services/${slugifyService(subItem)}`
                                   )
                                 }
-                                className="group flex items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-[13.5px] font-medium text-white/78 hover:text-[#131313] hover:bg-[#FFD200] transition-all duration-150"
+                                className="group flex items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-[13.5px] font-medium text-white/78 hover:text-[#131313] hover:bg-[#FFCC00] transition-all duration-150"
                               >
                                 <span className="flex items-center gap-2.5">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#FFD200] group-hover:bg-[#131313] shrink-0" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#FFCC00] group-hover:bg-[#131313] shrink-0" />
                                   <span>{subItem}</span>
                                 </span>
                                 <ArrowUpRight
@@ -386,7 +386,7 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
                   <a
                     href="#contact"
                     onClick={(e) => handleLinkClick(e, 'Contact Us', '#contact')}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD200] hover:bg-white text-[#131313] px-5 py-2 text-[11.5px] font-extrabold uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#FFCC00] hover:bg-white text-[#131313] px-5 py-2 text-[11.5px] font-extrabold uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
                   >
                     <span>Book Free Audit</span>
                     <ArrowUpRight size={14} strokeWidth={2.5} />
@@ -489,7 +489,7 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
                                       onClick={(e) =>
                                         handleLinkClick(e, item.label, child.href)
                                       }
-                                      className="flex items-center justify-between py-2 px-3 rounded-[8px] bg-white/[0.06] text-[14px] font-semibold text-white/90 hover:bg-[#FFD200] hover:text-black transition-colors"
+                                      className="flex items-center justify-between py-2 px-3 rounded-[8px] bg-white/[0.06] text-[14px] font-semibold text-white/90 hover:bg-[#FFCC00] hover:text-black transition-colors"
                                     >
                                       <span>{child.label}</span>
                                       <ArrowUpRight size={14} strokeWidth={2.4} />
@@ -525,7 +525,7 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
                                           className="w-full px-3.5 py-2.5 flex items-center justify-between text-left cursor-pointer"
                                         >
                                           <span className="flex items-center gap-2">
-                                            <span className="text-[10px] font-bold text-[#FFD200]">
+                                            <span className="text-[10px] font-bold text-[#FFCC00]">
                                               {service.number}
                                             </span>
                                             <span className="text-[13.5px] font-bold uppercase tracking-[0.04em] text-white">
@@ -534,7 +534,7 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
                                           </span>
                                           <ChevronDown
                                             size={15}
-                                            className={`text-[#FFD200] transition-transform duration-200 ${
+                                            className={`text-[#FFCC00] transition-transform duration-200 ${
                                               subOpen ? 'rotate-180' : ''
                                             }`}
                                           />
@@ -560,9 +560,9 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
                                                         `#/services/${slugifyService(subItem)}`
                                                       )
                                                     }
-                                                    className="flex items-center gap-2 text-[13px] text-white/75 hover:text-[#FFD200] py-1 transition-colors"
+                                                    className="flex items-center gap-2 text-[13px] text-white/75 hover:text-[#FFCC00] py-1 transition-colors"
                                                   >
-                                                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFD200] shrink-0" />
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFCC00] shrink-0" />
                                                     <span>{subItem}</span>
                                                   </a>
                                                 </li>
@@ -604,7 +604,7 @@ export default function Navbar({ onNavigate, currentPage = 'home' }) {
                     onClick={(e) => handleLinkClick(e, 'Contact Us', '#contact')}
                     className="flex items-center justify-center w-full bg-[#FFCC00] hover:bg-[#FFD93B] text-black text-[13px] font-semibold uppercase tracking-[0.08em] py-3.5 rounded-full transition-colors"
                   >
-                    ACADEMY
+                    CREATIVE LAB
                   </a>
                 </div>
               </div>

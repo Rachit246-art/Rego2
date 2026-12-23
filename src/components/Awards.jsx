@@ -88,7 +88,7 @@ export default function Awards() {
               {/* Desktop Title + Year + Category */}
               <div className="hidden md:block">
                 <div className="flex items-center gap-2.5 mb-1">
-                  <span className="font-ui text-xs font-bold tracking-[0.14em] bg-[#131313] text-[#FFD200] px-2 py-0.5">
+                  <span className="font-ui text-xs font-bold tracking-[0.14em] bg-[#131313] text-[#FFCC00] px-2 py-0.5">
                     {award.year}
                   </span>
                   <span className="award-category font-display text-[17px] font-semibold text-[#B88200] transition-colors">

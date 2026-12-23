@@ -117,19 +117,19 @@ export default function BrandShowcase() {
                       aria-hidden="true"
                       className="h-5 sm:h-7 md:h-8 w-auto object-contain select-none"
                     />
-                    <DiamondDot className="bg-[#FFD200] shadow-[0_0_10px_rgba(255,210,0,0.65)]" />
+                    <DiamondDot className="bg-[#FFCC00] shadow-[0_0_10px_rgba(255,210,0,0.65)]" />
                     <span
                       className={`text-[clamp(0.95rem,3.8vw,1.95rem)] font-extrabold uppercase tracking-[0.045em] leading-none whitespace-nowrap ${
                         item.outline
                           ? 'ribbon-outline-gold'
                           : item.gold
-                            ? 'text-[#FFD200]'
+                            ? 'text-[#FFCC00]'
                             : 'text-white'
                       }`}
                     >
                       {item.text}
                     </span>
-                    <DiamondDot className="bg-[#FFD200]/75" />
+                    <DiamondDot className="bg-[#FFCC00]/75" />
                   </div>
                 )
               )}

@@ -74,13 +74,13 @@ export default function BlogPage({ onNavigate }) {
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #FFD200 1px, transparent 1px), linear-gradient(to bottom, #FFD200 1px, transparent 1px)',
+              'linear-gradient(to right, #FFCC00 1px, transparent 1px), linear-gradient(to bottom, #FFCC00 1px, transparent 1px)',
             backgroundSize: '56px 56px',
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/80 to-[#FFD200]/0"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/80 to-[#FFCC00]/0"
         />
 
         <div className="relative z-10 w-full max-w-[900px] mx-auto px-4 sm:px-8">
@@ -91,16 +91,16 @@ export default function BlogPage({ onNavigate }) {
                 e.preventDefault();
                 onNavigate?.('#hero');
               }}
-              className="hover:text-[#FFD200] transition-colors"
+              className="hover:text-[#FFCC00] transition-colors"
             >
               Home
             </a>
-            <span className="text-[#FFD200]">/</span>
-            <span className="text-[#FFD200]">Blogs</span>
+            <span className="text-[#FFCC00]">/</span>
+            <span className="text-[#FFCC00]">Blogs</span>
           </div>
 
           <h1 className="bp-hero-item text-[clamp(2.2rem,5.2vw,4rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
-            Insights &amp; <span className="text-[#FFD200]">Blog</span>
+            Insights &amp; <span className="text-[#FFCC00]">Blog</span>
           </h1>
 
           <p className="bp-hero-item mt-3 text-[14.5px] sm:text-[16.5px] font-light leading-[1.64] text-white/78 max-w-xl mx-auto">
@@ -123,8 +123,8 @@ export default function BlogPage({ onNavigate }) {
                   onClick={() => setActiveCat(cat)}
                   className={`shrink-0 rounded-full px-4 sm:px-5 py-2 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.12em] border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#131313] text-[#FFD200] border-[#131313]'
-                      : 'bg-white text-[#131313]/80 border-[#131313]/15 hover:border-[#FFD200]'
+                      ? 'bg-[#131313] text-[#FFCC00] border-[#131313]'
+                      : 'bg-white text-[#131313]/80 border-[#131313]/15 hover:border-[#FFCC00]'
                   }`}
                 >
                   {cat}
@@ -187,14 +187,14 @@ export default function BlogPage({ onNavigate }) {
 
       {/* 4. BOTTOM BLACK & GOLD CTA */}
       <section
-        className="py-14 sm:py-18 text-center border-t border-[#FFD200]/30"
+        className="py-14 sm:py-18 text-center border-t border-[#FFCC00]/30"
         style={{
           background: 'linear-gradient(115deg, #070708 0%, #1B1404 55%, #070708 100%)',
         }}
       >
         <div className="w-full max-w-2xl mx-auto px-4 sm:px-8">
           <h2 className="text-[clamp(1.7rem,3.4vw,2.5rem)] font-extrabold text-white">
-            Want these strategies applied to <span className="text-[#FFD200]">your brand?</span>
+            Want these strategies applied to <span className="text-[#FFCC00]">your brand?</span>
           </h2>
           <a
             href="#contact"
@@ -202,7 +202,7 @@ export default function BlogPage({ onNavigate }) {
               e.preventDefault();
               onNavigate?.('#contact');
             }}
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#FFD200] hover:bg-white text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-all duration-200 hover:scale-[1.03]"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#FFCC00] hover:bg-white text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-all duration-200 hover:scale-[1.03]"
           >
             <span>Book Free Audit</span>
             <ArrowUpRight size={16} strokeWidth={2.5} />

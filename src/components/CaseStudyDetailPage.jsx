@@ -86,7 +86,7 @@ export default function CaseStudyDetailPage({ slug, onNavigate }) {
           className="pointer-events-none absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #FFD200 1px, transparent 1px), linear-gradient(to bottom, #FFD200 1px, transparent 1px)',
+              'linear-gradient(to right, #FFCC00 1px, transparent 1px), linear-gradient(to bottom, #FFCC00 1px, transparent 1px)',
             backgroundSize: '56px 56px',
           }}
         />
@@ -98,23 +98,23 @@ export default function CaseStudyDetailPage({ slug, onNavigate }) {
                 e.preventDefault();
                 onNavigate?.('#hero');
               }}
-              className="hover:text-[#FFD200] transition-colors"
+              className="hover:text-[#FFCC00] transition-colors"
             >
               Home
             </a>
-            <span className="text-[#FFD200]">/</span>
+            <span className="text-[#FFCC00]">/</span>
             <a
               href="#/case-studies"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate?.('#/case-studies');
               }}
-              className="hover:text-[#FFD200] transition-colors"
+              className="hover:text-[#FFCC00] transition-colors"
             >
               Case Studies
             </a>
-            <span className="text-[#FFD200]">/</span>
-            <span className="text-[#FFD200]">{study.brand}</span>
+            <span className="text-[#FFCC00]">/</span>
+            <span className="text-[#FFCC00]">{study.brand}</span>
           </div>
 
           <h1 className="text-[clamp(1.8rem,4.4vw,3.15rem)] font-extrabold tracking-[-0.025em] leading-[1.12] text-white">
@@ -154,7 +154,7 @@ export default function CaseStudyDetailPage({ slug, onNavigate }) {
               <span>All Case Studies</span>
             </button>
 
-            <div className="hidden lg:flex flex-col items-center justify-center w-24 h-24 rounded-full bg-[#0B0B0D] border-2 border-[#FFD200] text-[#FFD200] font-black tracking-[0.12em] text-sm shadow-md mb-6">
+            <div className="hidden lg:flex flex-col items-center justify-center w-24 h-24 rounded-full bg-[#0B0B0D] border-2 border-[#FFCC00] text-[#FFCC00] font-black tracking-[0.12em] text-sm shadow-md mb-6">
               {study.brand.slice(0, 6)}
             </div>
 
@@ -168,7 +168,7 @@ export default function CaseStudyDetailPage({ slug, onNavigate }) {
                     onClick={() => jumpTo(link.id)}
                     className={`shrink-0 text-left text-[11.5px] font-extrabold uppercase tracking-[0.12em] px-3 py-2 rounded-[8px] transition-colors cursor-pointer ${
                       isActive
-                        ? 'text-[#B88200] bg-[#FFFDF4] border border-[#FFD200]/50 lg:border-0 lg:bg-transparent lg:px-0'
+                        ? 'text-[#B88200] bg-[#FFFDF4] border border-[#FFCC00]/50 lg:border-0 lg:bg-transparent lg:px-0'
                         : 'text-[#69727D] hover:text-[#131313] lg:px-0'
                     }`}
                   >
@@ -287,9 +287,9 @@ export default function CaseStudyDetailPage({ slug, onNavigate }) {
             {/* Summary */}
             <div
               id="cs-sec-summary"
-              className="csd-reveal rounded-[18px] bg-[#0B0B0D] text-white p-6 sm:p-8 border border-[#FFD200]/30"
+              className="csd-reveal rounded-[18px] bg-[#0B0B0D] text-white p-6 sm:p-8 border border-[#FFCC00]/30"
             >
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD200]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFCC00]">
                 Summary
               </span>
               <p className="mt-2.5 text-[15.5px] sm:text-[17px] font-light leading-[1.68] text-white/88">
@@ -301,7 +301,7 @@ export default function CaseStudyDetailPage({ slug, onNavigate }) {
                   e.preventDefault();
                   onNavigate?.('#contact');
                 }}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#FFD200] hover:bg-white text-[#131313] px-7 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.12em] transition-colors"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#FFCC00] hover:bg-white text-[#131313] px-7 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.12em] transition-colors"
               >
                 <span>Build Similar Results</span>
                 <ArrowUpRight size={15} strokeWidth={2.5} />

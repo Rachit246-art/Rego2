@@ -156,14 +156,14 @@ export default function TeamSection({ onNavigate }) {
       id="team"
       ref={sectionRef}
       aria-label="Meet the Team and Inside Regortz"
-      className="relative bg-white py-14 sm:py-24 md:py-28 overflow-x-clip"
+      className="relative bg-[#F7F5F0] py-14 sm:py-24 md:py-28 overflow-x-clip"
       style={{ fontFamily: "'Outfit', 'Satoshi', sans-serif" }}
     >
       <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-10">
         {/* Part 1: Meet the Team */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <div className="team-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/12 bg-[#FFFDF4] shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
-            <span className="w-2 h-2 rounded-[2px] bg-[#FFD200] border border-[#131313]/40 inline-block" />
+            <span className="w-2 h-2 rounded-[2px] bg-[#FFCC00] border border-[#131313]/40 inline-block" />
             <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#131313]">
               Regortz Team
             </span>
@@ -185,7 +185,7 @@ export default function TeamSection({ onNavigate }) {
             type="button"
             onClick={handlePrev}
             aria-label="Previous team members"
-            className="hidden lg:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] border-2 border-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer"
+            className="hidden lg:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] border-2 border-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer"
           >
             <ChevronLeft size={20} strokeWidth={2.4} />
           </button>
@@ -194,16 +194,16 @@ export default function TeamSection({ onNavigate }) {
             type="button"
             onClick={handleNext}
             aria-label="Next team members"
-            className="hidden lg:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] border-2 border-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer"
+            className="hidden lg:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] border-2 border-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer"
           >
             <ChevronRight size={20} strokeWidth={2.4} />
           </button>
 
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-3 -mx-4 px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible no-scrollbar">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 px-4 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible no-scrollbar">
             {orderedMembers.map((member, idx) => (
               <article
                 key={member.id}
-                className={`team-card group shrink-0 w-[64vw] min-[420px]:w-[44vw] sm:w-[30vw] lg:w-auto snap-start rounded-[16px] overflow-hidden border border-[#131313]/10 shadow-[0_14px_34px_rgba(19,19,19,0.09)] hover:shadow-[0_24px_52px_rgba(19,19,19,0.18)] hover:-translate-y-1.5 transition-all duration-300 bg-white flex flex-col ${
+                className={`team-card group shrink-0 w-full max-w-[300px] sm:max-w-[320px] mx-auto lg:max-w-none lg:mx-0 snap-center rounded-[16px] overflow-hidden border border-[#131313]/10 shadow-[0_14px_34px_rgba(19,19,19,0.09)] hover:shadow-[0_24px_52px_rgba(19,19,19,0.18)] hover:-translate-y-1.5 transition-all duration-300 bg-white flex flex-col ${
                   idx >= visibleCount ? 'lg:hidden' : ''
                 }`}
               >
@@ -217,11 +217,11 @@ export default function TeamSection({ onNavigate }) {
                 </div>
 
                 {/* Sleek Pure-Black Name & Gold Role Bar matching reference */}
-                <div className="bg-[#0B0B0D] px-3.5 py-3 sm:px-4 sm:py-4 text-left mt-auto border-t-2 border-[#FFD200]/80">
+                <div className="bg-[#0B0B0D] px-3.5 py-3 sm:px-4 sm:py-4 text-left mt-auto border-t-2 border-[#FFCC00]/80">
                   <h3 className="text-[14px] sm:text-[16px] font-bold text-white leading-tight truncate">
                     {member.name}
                   </h3>
-                  <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-[12px] font-medium text-[#FFD200] truncate">
+                  <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-[12px] font-medium text-[#FFCC00] truncate">
                     {member.role}
                   </p>
                 </div>
@@ -229,8 +229,8 @@ export default function TeamSection({ onNavigate }) {
             ))}
           </div>
 
-          <p className="lg:hidden mt-2 text-center text-[11.5px] font-medium tracking-[0.08em] uppercase text-[#69727D]">
-            Swipe to meet all {totalMembers} specialists →
+          <p className="lg:hidden mt-3 text-center text-[13px] font-extrabold tracking-[0.08em] uppercase text-[#131313]">
+            Swipe to see other team members &rarr;
           </p>
         </div>
 

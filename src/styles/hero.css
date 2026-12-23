@@ -20,6 +20,16 @@
   object-fit: cover;
   object-position: right center;
   z-index: 0;
+  pointer-events: none;
+}
+
+.mil-banner-video::-webkit-media-controls,
+.mil-banner-video::-webkit-media-controls-start-playback-button,
+.mil-banner-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+  pointer-events: none;
 }
 
 /* Subtle left scrim + smooth bottom black fade into overlapping showreel */

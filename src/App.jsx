@@ -10,7 +10,7 @@ import Hero from './components/Hero';
 import ShowreelOverlap from './components/ShowreelOverlap';
 import Milestones from './components/Milestones';
 import PartnerBadges from './components/PartnerBadges';
-import BrandShowcase from './components/BrandShowcase';
+import ClientsStrip from './components/ClientsStrip';
 import QuoteBanner from './components/QuoteBanner';
 import WhyChooseUs from './components/WhyChooseUs';
 import PortfolioGrid from './components/PortfolioGrid';
@@ -26,6 +26,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import AboutPage from './components/AboutPage';
 import TeamPage from './components/TeamPage';
+import ServicesPage from './components/ServicesPage';
 import ServiceDetailPage from './components/ServiceDetailPage';
 import PortfolioPage from './components/PortfolioPage';
 import CareersPage from './components/CareersPage';
@@ -48,6 +49,7 @@ function getRouteFromHash() {
   if (h === '#/faqs') return { page: 'faqs', slug: null };
   if (h === '#/blogs') return { page: 'blogs', slug: null };
   if (h === '#/contact') return { page: 'contact', slug: null };
+  if (h === '#/services') return { page: 'services', slug: null };
   if (h.startsWith('#/blogs/')) {
     return { page: 'blog-detail', slug: h.replace('#/blogs/', '').trim() };
   }
@@ -239,6 +241,17 @@ export default function App() {
       return;
     }
 
+    if (selector === '#/services' || selector === 'services') {
+      window.location.hash = '#/services';
+      setRoute({ page: 'services', slug: null });
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      return;
+    }
+
     if (selector.startsWith('#/services/')) {
       const slug = selector.replace('#/services/', '').trim();
       window.location.hash = selector;
@@ -389,6 +402,16 @@ export default function App() {
               <ContactPage onNavigate={handleNavigate} />
             </motion.div>
           )}
+          {currentPage === 'services' && (
+            <motion.div
+              key="page-services"
+              initial={{ opacity: 0.92, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <ServicesPage onNavigate={handleNavigate} />
+            </motion.div>
+          )}
           {currentPage === 'service' && (
             <motion.div
               key={`page-service-${route.slug}`}
@@ -409,7 +432,7 @@ export default function App() {
             <PortfolioGrid onNavigate={handleNavigate} />
             <Services onNavigate={handleNavigate} />
             <CaseStudies onNavigate={handleNavigate} />
-            <BrandShowcase />
+            <ClientsStrip />
             <QuoteBanner onNavigate={handleNavigate} />
             <WhyChooseUs onNavigate={handleNavigate} />
             <SocialPlatforms />

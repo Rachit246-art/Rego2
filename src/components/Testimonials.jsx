@@ -15,7 +15,7 @@ const REVIEWS = [
     name: 'Siddharth Kulkarni',
     initial: 'S',
     avatarBg: '#131313',
-    avatarColor: '#FFD200',
+    avatarColor: '#FFCC00',
     time: '2 months ago',
     text: 'Regortz rebuilt our Google and Meta ads funnel and added proper CRM tracking. We finally know which campaigns bring real qualified enquiries every week.',
   },
@@ -51,7 +51,7 @@ const REVIEWS = [
     name: 'Rahul Hegde',
     initial: 'R',
     avatarBg: '#1B1F26',
-    avatarColor: '#FFD200',
+    avatarColor: '#FFCC00',
     time: '8 months ago',
     text: 'From our new website to WhatsApp automation and local ads, Regortz gave our clinic a modern presence that brings steady patient enquiries.',
   },
@@ -153,7 +153,7 @@ export default function Testimonials() {
         {/* Centered Header matching reference */}
         <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-14">
           <div className="rev-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/12 bg-[#FFFDF4] shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
-            <span className="w-2 h-2 rounded-[2px] bg-[#FFD200] border border-[#131313]/40 inline-block" />
+            <span className="w-2 h-2 rounded-[2px] bg-[#FFCC00] border border-[#131313]/40 inline-block" />
             <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#131313]">
               Testimonials
             </span>
@@ -185,7 +185,7 @@ export default function Testimonials() {
 
             <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} size={16} fill="#FFD200" color="#C99200" strokeWidth={1.3} />
+                <Star key={i} size={16} fill="#FFCC00" color="#C99200" strokeWidth={1.3} />
               ))}
             </div>
 
@@ -198,7 +198,7 @@ export default function Testimonials() {
             href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center rounded-[8px] border border-[#131313]/25 bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] px-5 py-2.5 sm:py-2 text-[13px] font-bold transition-all duration-200 whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-[8px] border border-[#131313]/25 bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFCC00] px-5 py-2.5 sm:py-2 text-[13px] font-bold transition-all duration-200 whitespace-nowrap"
           >
             Write a review
           </a>
@@ -210,7 +210,7 @@ export default function Testimonials() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous reviews"
-            className="hidden lg:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] border border-[#131313]/15 shadow-[0_6px_18px_rgba(0,0,0,0.12)] items-center justify-center transition-all duration-200 cursor-pointer"
+            className="hidden lg:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFCC00] border border-[#131313]/15 shadow-[0_6px_18px_rgba(0,0,0,0.12)] items-center justify-center transition-all duration-200 cursor-pointer"
           >
             <ChevronLeft size={18} strokeWidth={2.4} />
           </button>
@@ -219,16 +219,16 @@ export default function Testimonials() {
             type="button"
             onClick={handleNext}
             aria-label="Next reviews"
-            className="hidden lg:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] border border-[#131313]/15 shadow-[0_6px_18px_rgba(0,0,0,0.12)] items-center justify-center transition-all duration-200 cursor-pointer"
+            className="hidden lg:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#131313] text-[#131313] hover:text-[#FFCC00] border border-[#131313]/15 shadow-[0_6px_18px_rgba(0,0,0,0.12)] items-center justify-center transition-all duration-200 cursor-pointer"
           >
             <ChevronRight size={18} strokeWidth={2.4} />
           </button>
 
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-3 -mx-4 px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible items-stretch no-scrollbar">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 px-4 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible items-stretch no-scrollbar">
             {orderedReviews.map((review, idx) => (
               <article
                 key={review.id}
-                className={`rev-card shrink-0 w-[82vw] sm:w-[46vw] lg:w-auto snap-start flex flex-col bg-white rounded-[16px] border border-[#131313]/10 p-5 sm:p-6 shadow-[0_10px_28px_rgba(19,19,19,0.05)] hover:shadow-[0_18px_42px_rgba(19,19,19,0.1)] hover:border-[#FFD200] hover:-translate-y-1 transition-all duration-300 ${
+                className={`rev-card shrink-0 w-full max-w-[330px] sm:max-w-[360px] mx-auto lg:max-w-none lg:mx-0 snap-center flex flex-col bg-white rounded-[16px] border border-[#131313]/10 p-5 sm:p-6 shadow-[0_10px_28px_rgba(19,19,19,0.05)] hover:shadow-[0_18px_42px_rgba(19,19,19,0.1)] hover:border-[#FFCC00] hover:-translate-y-1 transition-all duration-300 ${
                   idx >= visibleCount ? 'lg:hidden' : ''
                 }`}
               >
@@ -258,7 +258,7 @@ export default function Testimonials() {
                 <div className="mt-3.5 flex items-center gap-1">
                   <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} size={14} fill="#FFD200" color="#C99200" strokeWidth={1.3} />
+                      <Star key={i} size={14} fill="#FFCC00" color="#C99200" strokeWidth={1.3} />
                     ))}
                   </div>
                   <BadgeCheck size={15} className="text-[#4285F4] ml-0.5" aria-hidden="true" />
@@ -275,14 +275,14 @@ export default function Testimonials() {
 
         {/* Bottom Swipe Hint (Mobile/Tablet) & Verified Pill */}
         <div className="mt-4 sm:mt-5 flex items-center justify-between lg:justify-end gap-3">
-          <p className="lg:hidden text-[11.5px] font-medium tracking-[0.06em] uppercase text-[#69727D]">
-            Swipe for all {totalReviews} reviews →
+          <p className="lg:hidden text-[12px] font-extrabold tracking-[0.06em] uppercase text-[#131313]">
+            Swipe to see other reviews &rarr;
           </p>
           <a
             href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#FFF8DC] border border-[#FFD200]/65 px-3 py-1.5 text-[11.5px] font-bold text-[#131313] hover:bg-[#FFD200] transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#FFF8DC] border border-[#FFCC00]/65 px-3 py-1.5 text-[11.5px] font-bold text-[#131313] hover:bg-[#FFCC00] transition-colors shrink-0"
           >
             <span>Verified on Google</span>
             <CheckCircle2 size={13} strokeWidth={2.5} className="text-[#131313]" />

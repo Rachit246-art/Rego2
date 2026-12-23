@@ -217,17 +217,17 @@ export default function TeamPage({ onNavigate }) {
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #FFD200 1px, transparent 1px), linear-gradient(to bottom, #FFD200 1px, transparent 1px)',
+              'linear-gradient(to right, #FFCC00 1px, transparent 1px), linear-gradient(to bottom, #FFCC00 1px, transparent 1px)',
             backgroundSize: '56px 56px',
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -top-24 -translate-x-1/2 w-[560px] h-[300px] rounded-full bg-[#FFD200]/22 blur-[110px]"
+          className="pointer-events-none absolute left-1/2 -top-24 -translate-x-1/2 w-[560px] h-[300px] rounded-full bg-[#FFCC00]/22 blur-[110px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/80 to-[#FFD200]/0"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/80 to-[#FFCC00]/0"
         />
 
         <div className="relative z-10 w-full max-w-[900px] mx-auto px-4 sm:px-8">
@@ -238,16 +238,16 @@ export default function TeamPage({ onNavigate }) {
                 e.preventDefault();
                 onNavigate?.('#hero');
               }}
-              className="hover:text-[#FFD200] transition-colors"
+              className="hover:text-[#FFCC00] transition-colors"
             >
               Home
             </a>
-            <span className="text-[#FFD200]">/</span>
-            <span className="text-[#FFD200]">Team</span>
+            <span className="text-[#FFCC00]">/</span>
+            <span className="text-[#FFCC00]">Team</span>
           </div>
 
           <h1 className="tp-hero-item text-[clamp(2.4rem,5.4vw,4.25rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
-            Our <span className="text-[#FFD200]">Team</span>
+            Our <span className="text-[#FFCC00]">Team</span>
           </h1>
 
           <p className="tp-hero-item mt-4 sm:mt-5 text-[15px] sm:text-[17.5px] font-light leading-[1.68] text-white/78 max-w-2xl mx-auto">
@@ -264,7 +264,7 @@ export default function TeamPage({ onNavigate }) {
             {LEADERS.map((leader) => (
               <article
                 key={leader.id}
-                className="tp-leader-card group relative flex flex-col bg-white rounded-[20px] border border-[#131313]/12 shadow-[0_14px_38px_rgba(19,19,19,0.06)] hover:shadow-[0_26px_58px_rgba(19,19,19,0.13)] hover:border-[#FFD200] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
+                className="tp-leader-card group relative flex flex-col bg-white rounded-[20px] border border-[#131313]/12 shadow-[0_14px_38px_rgba(19,19,19,0.06)] hover:shadow-[0_26px_58px_rgba(19,19,19,0.13)] hover:border-[#FFCC00] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
               >
                 {/* Top-right LinkedIn Badge */}
                 <a
@@ -300,7 +300,7 @@ export default function TeamPage({ onNavigate }) {
                     <button
                       type="button"
                       onClick={() => setSelectedLeader(leader)}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] px-5 py-3 text-[13px] font-bold uppercase tracking-[0.08em] transition-all duration-200 cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] px-5 py-3 text-[13px] font-bold uppercase tracking-[0.08em] transition-all duration-200 cursor-pointer"
                     >
                       <span>View Profile</span>
                       <ArrowUpRight size={15} strokeWidth={2.4} />
@@ -318,7 +318,7 @@ export default function TeamPage({ onNavigate }) {
         <div className="w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#131313]/12 bg-white shadow-sm mb-4">
-              <span className="w-2 h-2 rotate-45 bg-[#FFD200] border border-[#131313]/30" />
+              <span className="w-2 h-2 rotate-45 bg-[#FFCC00] border border-[#131313]/30" />
               <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#131313]">
                 Regortz
               </span>
@@ -366,7 +366,7 @@ export default function TeamPage({ onNavigate }) {
         <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#131313]/12 bg-[#FFFDF4] mb-4">
-              <span className="w-2 h-2 rounded-[2px] bg-[#FFD200] border border-[#131313]/30" />
+              <span className="w-2 h-2 rounded-[2px] bg-[#FFCC00] border border-[#131313]/30" />
               <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#131313]">
                 Regortz Team
               </span>
@@ -387,7 +387,7 @@ export default function TeamPage({ onNavigate }) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous team members"
-              className="hidden lg:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] border-2 border-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer"
+              className="hidden lg:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] border-2 border-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer"
             >
               <ChevronLeft size={20} strokeWidth={2.4} />
             </button>
@@ -396,7 +396,7 @@ export default function TeamPage({ onNavigate }) {
               type="button"
               onClick={handleNext}
               aria-label="Next team members"
-              className="hidden lg:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] border-2 border-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer"
+              className="hidden lg:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] border-2 border-white shadow-[0_8px_20px_rgba(0,0,0,0.22)] items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer"
             >
               <ChevronRight size={20} strokeWidth={2.4} />
             </button>
@@ -418,11 +418,11 @@ export default function TeamPage({ onNavigate }) {
                       className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </div>
-                  <div className="bg-[#0B0B0D] px-3.5 py-3 sm:px-4 sm:py-4 text-left mt-auto border-t-2 border-[#FFD200]/80">
+                  <div className="bg-[#0B0B0D] px-3.5 py-3 sm:px-4 sm:py-4 text-left mt-auto border-t-2 border-[#FFCC00]/80">
                     <h3 className="text-[14px] sm:text-[16px] font-bold text-white leading-tight truncate">
                       {member.name}
                     </h3>
-                    <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-[12px] font-medium text-[#FFD200] truncate">
+                    <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-[12px] font-medium text-[#FFCC00] truncate">
                       {member.role}
                     </p>
                   </div>
@@ -460,7 +460,7 @@ export default function TeamPage({ onNavigate }) {
                 type="button"
                 onClick={() => setSelectedLeader(null)}
                 aria-label="Close profile"
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F5F4EE] hover:bg-[#FFD200] text-[#131313] flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F5F4EE] hover:bg-[#FFCC00] text-[#131313] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X size={18} strokeWidth={2.4} />
               </button>
@@ -487,7 +487,7 @@ export default function TeamPage({ onNavigate }) {
                 {selectedLeader.specialties.map((s) => (
                   <span
                     key={s}
-                    className="rounded-full bg-[#FFFDF4] border border-[#FFD200]/70 px-3.5 py-1 text-xs font-bold text-[#131313]"
+                    className="rounded-full bg-[#FFFDF4] border border-[#FFCC00]/70 px-3.5 py-1 text-xs font-bold text-[#131313]"
                   >
                     {s}
                   </span>
@@ -502,7 +502,7 @@ export default function TeamPage({ onNavigate }) {
                     setSelectedLeader(null);
                     onNavigate?.('#contact');
                   }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FFD200] hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.1em] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FFCC00] hover:bg-[#131313] text-[#131313] hover:text-[#FFCC00] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.1em] transition-colors"
                 >
                   Work With Us
                   <ArrowUpRight size={14} strokeWidth={2.4} />
@@ -545,7 +545,7 @@ export default function TeamPage({ onNavigate }) {
                 type="button"
                 onClick={() => setSelectedPhoto(null)}
                 aria-label="Close image preview"
-                className="absolute top-3.5 right-3.5 z-10 w-10 h-10 rounded-full bg-black/80 border border-white/30 text-white hover:bg-[#FFD200] hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-3.5 right-3.5 z-10 w-10 h-10 rounded-full bg-black/80 border border-white/30 text-white hover:bg-[#FFCC00] hover:text-black flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X size={19} strokeWidth={2.4} />
               </button>

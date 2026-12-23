@@ -184,17 +184,17 @@ export default function CareersPage({ onNavigate }) {
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #FFD200 1px, transparent 1px), linear-gradient(to bottom, #FFD200 1px, transparent 1px)',
+              'linear-gradient(to right, #FFCC00 1px, transparent 1px), linear-gradient(to bottom, #FFCC00 1px, transparent 1px)',
             backgroundSize: '56px 56px',
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -top-24 -translate-x-1/2 w-[560px] h-[300px] rounded-full bg-[#FFD200]/22 blur-[110px]"
+          className="pointer-events-none absolute left-1/2 -top-24 -translate-x-1/2 w-[560px] h-[300px] rounded-full bg-[#FFCC00]/22 blur-[110px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/80 to-[#FFD200]/0"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/80 to-[#FFCC00]/0"
         />
 
         <div className="relative z-10 w-full max-w-[920px] mx-auto px-4 sm:px-8">
@@ -205,16 +205,16 @@ export default function CareersPage({ onNavigate }) {
                 e.preventDefault();
                 onNavigate?.('#hero');
               }}
-              className="hover:text-[#FFD200] transition-colors"
+              className="hover:text-[#FFCC00] transition-colors"
             >
               Home
             </a>
-            <span className="text-[#FFD200]">/</span>
-            <span className="text-[#FFD200]">Careers</span>
+            <span className="text-[#FFCC00]">/</span>
+            <span className="text-[#FFCC00]">Careers</span>
           </div>
 
           <h1 className="car-hero-item text-[clamp(1.95rem,6vw,4.35rem)] font-extrabold tracking-[-0.03em] leading-[1.08] text-white">
-            Build Bold Work at <span className="text-[#FFD200]">Regortz</span>
+            Build Bold Work at <span className="text-[#FFCC00]">Regortz</span>
           </h1>
 
           <p className="car-hero-item mt-3.5 sm:mt-4 text-[14px] sm:text-[17.5px] font-light leading-[1.64] text-white/78 max-w-2xl mx-auto">
@@ -226,7 +226,7 @@ export default function CareersPage({ onNavigate }) {
             {['35+ Team Members', 'Bengaluru Studio', '6 Open Roles'].map((pill) => (
               <span
                 key={pill}
-                className="rounded-full bg-white/[0.08] border border-[#FFD200]/40 px-4 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#FFD200]"
+                className="rounded-full bg-white/[0.08] border border-[#FFCC00]/40 px-4 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#FFCC00]"
               >
                 {pill}
               </span>
@@ -253,9 +253,9 @@ export default function CareersPage({ onNavigate }) {
               return (
                 <article
                   key={perk.title}
-                  className="car-reveal rounded-[16px] sm:rounded-[18px] bg-[#F9F8F5] border border-[#131313]/10 hover:border-[#FFD200] hover:bg-white hover:shadow-[0_16px_38px_rgba(19,19,19,0.08)] p-5 sm:p-6 transition-all duration-300"
+                  className="car-reveal rounded-[16px] sm:rounded-[18px] bg-[#F9F8F5] border border-[#131313]/10 hover:border-[#FFCC00] hover:bg-white hover:shadow-[0_16px_38px_rgba(19,19,19,0.08)] p-5 sm:p-6 transition-all duration-300"
                 >
-                  <div className="w-11 h-11 rounded-[12px] bg-[#FFD200] text-[#131313] flex items-center justify-center mb-4">
+                  <div className="w-11 h-11 rounded-[12px] bg-[#FFCC00] text-[#131313] flex items-center justify-center mb-4">
                     <Icon size={21} strokeWidth={2.2} />
                   </div>
                   <h3 className="text-[1.08rem] font-extrabold text-[#131313]">{perk.title}</h3>
@@ -292,8 +292,8 @@ export default function CareersPage({ onNavigate }) {
                   onClick={() => setDeptFilter(dept)}
                   className={`shrink-0 rounded-full px-4 sm:px-5 py-2 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.12em] border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#131313] text-[#FFD200] border-[#131313]'
-                      : 'bg-white text-[#131313]/80 border-[#131313]/15 hover:border-[#FFD200]'
+                      ? 'bg-[#131313] text-[#FFCC00] border-[#131313]'
+                      : 'bg-white text-[#131313]/80 border-[#131313]/15 hover:border-[#FFCC00]'
                   }`}
                 >
                   {dept}
@@ -307,11 +307,11 @@ export default function CareersPage({ onNavigate }) {
             {visibleRoles.map((role) => (
               <article
                 key={role.id}
-                className="car-reveal rounded-[18px] bg-white border border-[#131313]/10 hover:border-[#FFD200] hover:shadow-[0_14px_34px_rgba(19,19,19,0.08)] p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 transition-all duration-300"
+                className="car-reveal rounded-[18px] bg-white border border-[#131313]/10 hover:border-[#FFCC00] hover:shadow-[0_14px_34px_rgba(19,19,19,0.08)] p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 transition-all duration-300"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-2">
-                    <span className="rounded-full bg-[#FFD200] text-[#131313] px-3 py-0.5 text-[10.5px] font-extrabold uppercase tracking-[0.1em]">
+                    <span className="rounded-full bg-[#FFCC00] text-[#131313] px-3 py-0.5 text-[10.5px] font-extrabold uppercase tracking-[0.1em]">
                       {role.dept}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#69727D]">
@@ -336,7 +336,7 @@ export default function CareersPage({ onNavigate }) {
                     setSubmitted(false);
                     setApplyingRole(role);
                   }}
-                  className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] px-6 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.1em] transition-colors cursor-pointer"
+                  className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] px-6 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.1em] transition-colors cursor-pointer"
                 >
                   <span>Apply Now</span>
                   <ArrowUpRight size={15} strokeWidth={2.5} />
@@ -349,14 +349,14 @@ export default function CareersPage({ onNavigate }) {
 
       {/* 4. SPONTANEOUS APPLICATION CTA (Black & Gold) */}
       <section
-        className="py-14 sm:py-18 text-center border-t border-[#FFD200]/30"
+        className="py-14 sm:py-18 text-center border-t border-[#FFCC00]/30"
         style={{
           background: 'linear-gradient(115deg, #070708 0%, #1B1404 55%, #070708 100%)',
         }}
       >
         <div className="w-full max-w-2xl mx-auto px-4 sm:px-8">
           <h2 className="text-[clamp(1.75rem,3.4vw,2.6rem)] font-extrabold text-white">
-            Don&apos;t see your <span className="text-[#FFD200]">role?</span>
+            Don&apos;t see your <span className="text-[#FFCC00]">role?</span>
           </h2>
           <p className="mt-3 text-[15px] font-light text-white/75">
             Send your portfolio or resume straight to our Bengaluru hiring team—we&apos;re always
@@ -364,7 +364,7 @@ export default function CareersPage({ onNavigate }) {
           </p>
           <a
             href={`mailto:${BRAND.email}?subject=Career%20Application%20-%20Regortz`}
-            className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#FFD200] hover:bg-white text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-all duration-200 hover:scale-[1.03]"
+            className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#FFCC00] hover:bg-white text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-all duration-200 hover:scale-[1.03]"
           >
             <span>Send Resume</span>
             <ArrowUpRight size={16} strokeWidth={2.5} />
@@ -395,14 +395,14 @@ export default function CareersPage({ onNavigate }) {
                 type="button"
                 onClick={() => setApplyingRole(null)}
                 aria-label="Close application form"
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F5F4EE] hover:bg-[#FFD200] text-[#131313] flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F5F4EE] hover:bg-[#FFCC00] text-[#131313] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X size={18} strokeWidth={2.4} />
               </button>
 
               {submitted ? (
                 <div className="py-8 text-center">
-                  <div className="w-14 h-14 rounded-full bg-[#FFD200] text-[#131313] mx-auto flex items-center justify-center mb-4">
+                  <div className="w-14 h-14 rounded-full bg-[#FFCC00] text-[#131313] mx-auto flex items-center justify-center mb-4">
                     <CheckCircle2 size={28} strokeWidth={2.3} />
                   </div>
                   <h3 className="text-2xl font-extrabold text-[#131313]">Application Sent!</h3>
@@ -413,7 +413,7 @@ export default function CareersPage({ onNavigate }) {
                   <button
                     type="button"
                     onClick={() => setApplyingRole(null)}
-                    className="mt-6 rounded-full bg-[#131313] text-[#FFD200] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
+                    className="mt-6 rounded-full bg-[#131313] text-[#FFCC00] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
                   >
                     Done
                   </button>
@@ -471,7 +471,7 @@ export default function CareersPage({ onNavigate }) {
                   />
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#FFD200] hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#FFCC00] hover:bg-[#131313] text-[#131313] hover:text-[#FFCC00] py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-colors cursor-pointer"
                   >
                     <span>Submit Application</span>
                     <Send size={15} strokeWidth={2.4} />

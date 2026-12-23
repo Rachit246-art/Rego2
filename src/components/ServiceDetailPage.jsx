@@ -15,7 +15,7 @@ function EditorialLayout({ service }) {
   return (
     <>
       {/* Oversized 3-Stat Gold Bar */}
-      <section className="bg-[#FFD200] border-y border-[#131313]/15 py-10 sm:py-12">
+      <section className="bg-[#FFCC00] border-y border-[#131313]/15 py-10 sm:py-12">
         <div className="w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center">
           {service.heroStats.map((stat) => (
             <div key={stat.label} className="srv-reveal">
@@ -49,9 +49,9 @@ function EditorialLayout({ service }) {
               {service.capabilities.map((cap) => (
                 <article
                   key={cap.title}
-                  className="srv-reveal rounded-[18px] bg-[#F9F8F5] border border-[#131313]/10 p-5 sm:p-6 hover:border-[#FFD200] hover:bg-white hover:shadow-[0_14px_34px_rgba(19,19,19,0.08)] transition-all duration-300"
+                  className="srv-reveal rounded-[18px] bg-[#F9F8F5] border border-[#131313]/10 p-5 sm:p-6 hover:border-[#FFCC00] hover:bg-white hover:shadow-[0_14px_34px_rgba(19,19,19,0.08)] transition-all duration-300"
                 >
-                  <span className="inline-block w-2 h-2 rotate-45 bg-[#FFD200] border border-[#131313]/30 mb-3" />
+                  <span className="inline-block w-2 h-2 rotate-45 bg-[#FFCC00] border border-[#131313]/30 mb-3" />
                   <h3 className="text-[1.05rem] font-extrabold text-[#131313]">{cap.title}</h3>
                   <p className="mt-2 text-[14px] font-light leading-[1.62] text-[#1F2124]/80">
                     {cap.desc}
@@ -85,7 +85,7 @@ function BentoLayout({ service }) {
               className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
             />
             <div className="absolute bottom-6 left-6 right-6 text-white">
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFD200]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFCC00]">
                 {service.pillarTitle}
               </span>
               <p className="mt-1 text-xl sm:text-2xl font-extrabold">{service.tagline}</p>
@@ -93,15 +93,15 @@ function BentoLayout({ service }) {
           </div>
 
           {/* Obsidian Stats Stack Tile */}
-          <div className="srv-reveal md:col-span-5 rounded-[22px] bg-[#0B0B0D] text-white border border-[#FFD200]/30 p-7 sm:p-8 flex flex-col justify-between shadow-[0_20px_48px_rgba(19,19,19,0.18)]">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD200]">
+          <div className="srv-reveal md:col-span-5 rounded-[22px] bg-[#0B0B0D] text-white border border-[#FFCC00]/30 p-7 sm:p-8 flex flex-col justify-between shadow-[0_20px_48px_rgba(19,19,19,0.18)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFCC00]">
               Performance Benchmarks
             </p>
             <div className="mt-6 space-y-5 divide-y divide-white/10">
               {service.heroStats.map((stat) => (
                 <div key={stat.label} className="pt-4 first:pt-0 flex items-baseline justify-between gap-4">
                   <span className="text-[13px] text-white/70">{stat.label}</span>
-                  <span className="text-[1.75rem] sm:text-[2rem] font-extrabold text-[#FFD200] tabular-nums">
+                  <span className="text-[1.75rem] sm:text-[2rem] font-extrabold text-[#FFCC00] tabular-nums">
                     {stat.value}
                   </span>
                 </div>
@@ -115,8 +115,8 @@ function BentoLayout({ service }) {
               key={cap.title}
               className={`srv-reveal md:col-span-6 lg:col-span-3 rounded-[18px] p-6 border transition-all duration-300 hover:-translate-y-1 ${
                 idx === 0
-                  ? 'bg-[#FFD200] text-[#131313] border-[#131313]/15'
-                  : 'bg-white text-[#131313] border-[#131313]/10 hover:border-[#FFD200] shadow-sm'
+                  ? 'bg-[#FFCC00] text-[#131313] border-[#131313]/15'
+                  : 'bg-white text-[#131313] border-[#131313]/10 hover:border-[#FFCC00] shadow-sm'
               }`}
             >
               <h3 className="text-[1.05rem] font-extrabold">{cap.title}</h3>
@@ -147,10 +147,10 @@ function SplitLayout({ service }) {
               />
             </div>
 
-            <div className="rounded-[18px] bg-[#0B0B0D] text-white p-4 sm:p-6 grid grid-cols-3 gap-2 sm:gap-3 text-center border border-[#FFD200]/25">
+            <div className="rounded-[18px] bg-[#0B0B0D] text-white p-4 sm:p-6 grid grid-cols-3 gap-2 sm:gap-3 text-center border border-[#FFCC00]/25">
               {service.heroStats.map((stat) => (
                 <div key={stat.label}>
-                  <p className="text-[1.08rem] sm:text-[1.5rem] font-extrabold text-[#FFD200] tabular-nums">
+                  <p className="text-[1.08rem] sm:text-[1.5rem] font-extrabold text-[#FFCC00] tabular-nums">
                     {stat.value}
                   </p>
                   <p className="mt-0.5 text-[10.5px] uppercase tracking-[0.08em] text-white/65">
@@ -166,9 +166,9 @@ function SplitLayout({ service }) {
             {service.capabilities.map((cap, idx) => (
               <article
                 key={cap.title}
-                className="srv-reveal rounded-[20px] bg-[#F9F8F5] border border-[#131313]/10 hover:border-[#FFD200] hover:bg-white p-6 sm:p-8 flex items-start gap-5 transition-all duration-300"
+                className="srv-reveal rounded-[20px] bg-[#F9F8F5] border border-[#131313]/10 hover:border-[#FFCC00] hover:bg-white p-6 sm:p-8 flex items-start gap-5 transition-all duration-300"
               >
-                <span className="w-11 h-11 rounded-full bg-[#FFD200] text-[#131313] font-extrabold text-sm flex items-center justify-center shrink-0">
+                <span className="w-11 h-11 rounded-full bg-[#FFCC00] text-[#131313] font-extrabold text-sm flex items-center justify-center shrink-0">
                   0{idx + 1}
                 </span>
                 <div>
@@ -201,10 +201,10 @@ function ShowcaseLayout({ service }) {
             />
           </div>
 
-          <div className="relative z-10 -mt-8 sm:-mt-12 mx-3 sm:mx-10 rounded-[18px] bg-[#0B0B0D] text-white border border-[#FFD200]/35 shadow-2xl px-6 py-6 grid grid-cols-1 sm:grid-cols-3 gap-5 text-center">
+          <div className="relative z-10 -mt-8 sm:-mt-12 mx-3 sm:mx-10 rounded-[18px] bg-[#0B0B0D] text-white border border-[#FFCC00]/35 shadow-2xl px-6 py-6 grid grid-cols-1 sm:grid-cols-3 gap-5 text-center">
             {service.heroStats.map((stat) => (
               <div key={stat.label}>
-                <p className="text-[1.75rem] sm:text-[2.15rem] font-extrabold text-[#FFD200] tabular-nums leading-none">
+                <p className="text-[1.75rem] sm:text-[2.15rem] font-extrabold text-[#FFCC00] tabular-nums leading-none">
                   {stat.value}
                 </p>
                 <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white/70">
@@ -220,7 +220,7 @@ function ShowcaseLayout({ service }) {
           {service.capabilities.map((cap) => (
             <article
               key={cap.title}
-              className="srv-reveal rounded-[18px] bg-[#F9F8F5] border border-[#131313]/10 p-6 hover:border-[#FFD200] hover:bg-white hover:-translate-y-1 transition-all duration-300"
+              className="srv-reveal rounded-[18px] bg-[#F9F8F5] border border-[#131313]/10 p-6 hover:border-[#FFCC00] hover:bg-white hover:-translate-y-1 transition-all duration-300"
             >
               <CheckCircle2 size={20} className="text-[#C99200] mb-3" />
               <h3 className="text-[1.05rem] font-extrabold text-[#131313]">{cap.title}</h3>
@@ -237,11 +237,11 @@ function ShowcaseLayout({ service }) {
 
 function TimelineCardsLayout({ service }) {
   return (
-    <section className="py-14 sm:py-22 bg-[#0B0B0D] text-white border-y border-[#FFD200]/25">
+    <section className="py-14 sm:py-22 bg-[#0B0B0D] text-white border-y border-[#FFCC00]/25">
       <div className="w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
           <div className="srv-reveal lg:col-span-5">
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFD200]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFCC00]">
               Execution Blueprint
             </span>
             <h2 className="mt-2 text-[clamp(1.75rem,3.4vw,2.6rem)] font-extrabold leading-tight">
@@ -254,7 +254,7 @@ function TimelineCardsLayout({ service }) {
                 key={stat.label}
                 className="rounded-[16px] bg-white/[0.06] border border-white/12 p-4 sm:p-5 text-center"
               >
-                <p className="text-[clamp(1.4rem,3vw,2.1rem)] font-extrabold text-[#FFD200] tabular-nums">
+                <p className="text-[clamp(1.4rem,3vw,2.1rem)] font-extrabold text-[#FFCC00] tabular-nums">
                   {stat.value}
                 </p>
                 <p className="mt-1 text-[11px] uppercase tracking-[0.1em] text-white/65">
@@ -269,9 +269,9 @@ function TimelineCardsLayout({ service }) {
           {service.capabilities.map((cap, idx) => (
             <article
               key={cap.title}
-              className="srv-reveal relative rounded-[18px] bg-white/[0.05] border border-white/12 hover:border-[#FFD200] p-6 transition-all duration-300"
+              className="srv-reveal relative rounded-[18px] bg-white/[0.05] border border-white/12 hover:border-[#FFCC00] p-6 transition-all duration-300"
             >
-              <span className="text-[2rem] font-black text-[#FFD200]/30 leading-none">
+              <span className="text-[2rem] font-black text-[#FFCC00]/30 leading-none">
                 0{idx + 1}
               </span>
               <h3 className="mt-3 text-[1.08rem] font-extrabold text-white">{cap.title}</h3>
@@ -289,7 +289,7 @@ function MetricsMatrixLayout({ service }) {
     <section className="py-14 sm:py-22 bg-white">
       <div className="w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="srv-reveal lg:col-span-4 rounded-[22px] bg-[#FFD200] text-[#131313] p-8 flex flex-col justify-between border border-[#131313]/15">
+          <div className="srv-reveal lg:col-span-4 rounded-[22px] bg-[#FFCC00] text-[#131313] p-8 flex flex-col justify-between border border-[#131313]/15">
             <span className="text-[11px] font-extrabold uppercase tracking-[0.2em]">
               Key Outcomes
             </span>
@@ -319,7 +319,7 @@ function MetricsMatrixLayout({ service }) {
                     {cap.desc}
                   </p>
                 </div>
-                <span className="mt-5 inline-block h-[3px] w-10 bg-[#FFD200] rounded-full" />
+                <span className="mt-5 inline-block h-[3px] w-10 bg-[#FFCC00] rounded-full" />
               </article>
             ))}
           </div>
@@ -344,38 +344,38 @@ function ServiceHero({ service, onNavigate }) {
           e.preventDefault();
           onNavigate?.('#hero');
         }}
-        className="hover:text-[#FFD200] transition-colors"
+        className="hover:text-[#FFCC00] transition-colors"
       >
         Home
       </a>
-      <span className={darkText ? 'text-[#B88200]' : 'text-[#FFD200]'}>/</span>
+      <span className={darkText ? 'text-[#B88200]' : 'text-[#FFCC00]'}>/</span>
       <a
         href="#services"
         onClick={(e) => {
           e.preventDefault();
           onNavigate?.('#services');
         }}
-        className="hover:text-[#FFD200] transition-colors"
+        className="hover:text-[#FFCC00] transition-colors"
       >
         Services
       </a>
       {!service.isPillar && (
         <>
-          <span className={darkText ? 'text-[#B88200]' : 'text-[#FFD200]'}>/</span>
+          <span className={darkText ? 'text-[#B88200]' : 'text-[#FFCC00]'}>/</span>
           <a
             href={`#/services/${service.pillarSlug}`}
             onClick={(e) => {
               e.preventDefault();
               onNavigate?.(`#/services/${service.pillarSlug}`);
             }}
-            className="hover:text-[#FFD200] transition-colors"
+            className="hover:text-[#FFCC00] transition-colors"
           >
             {service.pillarTitle}
           </a>
         </>
       )}
-      <span className={darkText ? 'text-[#B88200]' : 'text-[#FFD200]'}>/</span>
-      <span className={darkText ? 'text-[#131313]' : 'text-[#FFD200]'}>{service.title}</span>
+      <span className={darkText ? 'text-[#B88200]' : 'text-[#FFCC00]'}>/</span>
+      <span className={darkText ? 'text-[#131313]' : 'text-[#FFCC00]'}>{service.title}</span>
     </div>
   );
 
@@ -384,7 +384,7 @@ function ServiceHero({ service, onNavigate }) {
       <section
         aria-label={service.title}
         className="relative overflow-hidden pt-[118px] pb-14 sm:pt-[140px] sm:pb-20 border-b border-[#131313]/15"
-        style={{ background: 'linear-gradient(125deg, #FFE466 0%, #FFD200 55%, #E8AF00 100%)' }}
+        style={{ background: 'linear-gradient(125deg, #FFE466 0%, #FFCC00 55%, #E8AF00 100%)' }}
       >
         <div className="relative z-10 w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
@@ -405,7 +405,7 @@ function ServiceHero({ service, onNavigate }) {
                   e.preventDefault();
                   onNavigate?.('#contact');
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#131313] hover:bg-white text-[#FFD200] hover:text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#131313] hover:bg-white text-[#FFCC00] hover:text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-colors"
               >
                 <span>{service.ctaLabel}</span>
                 <ArrowUpRight size={16} strokeWidth={2.5} />
@@ -450,7 +450,7 @@ function ServiceHero({ service, onNavigate }) {
                   e.preventDefault();
                   onNavigate?.('#contact');
                 }}
-                className="srv-hero-item mt-5 inline-flex items-center gap-2 rounded-full bg-[#FFD200] hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] px-7 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.12em] transition-colors"
+                className="srv-hero-item mt-5 inline-flex items-center gap-2 rounded-full bg-[#FFCC00] hover:bg-[#131313] text-[#131313] hover:text-[#FFCC00] px-7 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.12em] transition-colors"
               >
                 <span>{service.ctaLabel}</span>
                 <ArrowUpRight size={15} strokeWidth={2.5} />
@@ -480,7 +480,7 @@ function ServiceHero({ service, onNavigate }) {
         />
         <div className="relative z-10 w-full max-w-[1000px] mx-auto px-4 sm:px-8 text-center">
           {breadcrumb(false)}
-          <p className="srv-hero-item text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#FFD200] mb-3">
+          <p className="srv-hero-item text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#FFCC00] mb-3">
             {service.eyebrow}
           </p>
           <h1 className="srv-hero-item text-[clamp(2.3rem,5.2vw,4.3rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
@@ -496,7 +496,7 @@ function ServiceHero({ service, onNavigate }) {
                 e.preventDefault();
                 onNavigate?.('#contact');
               }}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FFD200] hover:bg-white text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FFCC00] hover:bg-white text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-colors"
             >
               <span>{service.ctaLabel}</span>
               <ArrowUpRight size={16} strokeWidth={2.5} />
@@ -505,7 +505,7 @@ function ServiceHero({ service, onNavigate }) {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/30 hover:border-[#FFD200] text-white hover:text-[#FFD200] px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/30 hover:border-[#FFCC00] text-white hover:text-[#FFCC00] px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] transition-colors"
             >
               WhatsApp Expert
             </a>
@@ -529,21 +529,21 @@ function ServiceHero({ service, onNavigate }) {
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
-            'linear-gradient(to right, #FFD200 1px, transparent 1px), linear-gradient(to bottom, #FFD200 1px, transparent 1px)',
+            'linear-gradient(to right, #FFCC00 1px, transparent 1px), linear-gradient(to bottom, #FFCC00 1px, transparent 1px)',
           backgroundSize: '56px 56px',
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 -top-24 w-[480px] h-[300px] rounded-full bg-[#FFD200]/22 blur-[110px]"
+        className="pointer-events-none absolute right-0 -top-24 w-[480px] h-[300px] rounded-full bg-[#FFCC00]/22 blur-[110px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/80 to-[#FFD200]/0"
+        className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/80 to-[#FFCC00]/0"
       />
       <div className="relative z-10 w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10 text-center">
         {breadcrumb(false)}
-        <p className="srv-hero-item text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#FFD200] mb-3">
+        <p className="srv-hero-item text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#FFCC00] mb-3">
           {service.eyebrow}
         </p>
         <h1 className="srv-hero-item text-[clamp(2.2rem,5vw,4.1rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
@@ -559,7 +559,7 @@ function ServiceHero({ service, onNavigate }) {
               e.preventDefault();
               onNavigate?.('#contact');
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FFD200] hover:bg-white text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-all duration-200 hover:scale-[1.03]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FFCC00] hover:bg-white text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-all duration-200 hover:scale-[1.03]"
           >
             <span>{service.ctaLabel}</span>
             <ArrowUpRight size={16} strokeWidth={2.5} />
@@ -568,7 +568,7 @@ function ServiceHero({ service, onNavigate }) {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/30 hover:border-[#FFD200] text-white hover:text-[#FFD200] px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/30 hover:border-[#FFCC00] text-white hover:text-[#FFCC00] px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] transition-colors"
           >
             WhatsApp Expert
           </a>
@@ -659,7 +659,7 @@ export default function ServiceDetailPage({ slug, onNavigate }) {
                 key={st.step}
                 className="srv-reveal rounded-[18px] bg-white border border-[#131313]/10 p-6 shadow-sm"
               >
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#131313] text-[#FFD200] text-xs font-extrabold">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#131313] text-[#FFCC00] text-xs font-extrabold">
                   {st.step}
                 </span>
                 <h3 className="mt-4 text-[1.08rem] font-extrabold text-[#131313]">{st.title}</h3>
@@ -687,7 +687,7 @@ export default function ServiceDetailPage({ slug, onNavigate }) {
                   <div
                     key={item.q}
                     className={`rounded-[14px] border bg-white overflow-hidden transition-all ${
-                      isOpen ? 'border-[#FFD200] shadow-md' : 'border-[#131313]/12'
+                      isOpen ? 'border-[#FFCC00] shadow-md' : 'border-[#131313]/12'
                     }`}
                   >
                     <button
@@ -699,7 +699,7 @@ export default function ServiceDetailPage({ slug, onNavigate }) {
                       <span className="text-[14.5px] font-bold text-[#131313]">{item.q}</span>
                       <span
                         className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform ${
-                          isOpen ? 'bg-[#FFD200] text-[#131313] rotate-45' : 'bg-[#F5F4EE]'
+                          isOpen ? 'bg-[#FFCC00] text-[#131313] rotate-45' : 'bg-[#F5F4EE]'
                         }`}
                       >
                         <Plus size={15} strokeWidth={2.5} />
@@ -740,7 +740,7 @@ export default function ServiceDetailPage({ slug, onNavigate }) {
                     e.preventDefault();
                     onNavigate?.(`#/services/${rel.slug}`);
                   }}
-                  className="group flex items-center justify-between gap-2 rounded-[12px] border border-[#131313]/12 bg-[#F9F8F5] hover:bg-[#131313] hover:border-[#131313] px-4 py-3.5 text-[14px] font-bold text-[#131313] hover:text-[#FFD200] transition-all duration-200"
+                  className="group flex items-center justify-between gap-2 rounded-[12px] border border-[#131313]/12 bg-[#F9F8F5] hover:bg-[#131313] hover:border-[#131313] px-4 py-3.5 text-[14px] font-bold text-[#131313] hover:text-[#FFCC00] transition-all duration-200"
                 >
                   <span>{rel.title}</span>
                   <ArrowRight
@@ -757,14 +757,14 @@ export default function ServiceDetailPage({ slug, onNavigate }) {
 
       {/* 5. BOTTOM OBSIDIAN & GOLD CTA */}
       <section
-        className="py-14 sm:py-18 text-center border-t border-[#FFD200]/30"
+        className="py-14 sm:py-18 text-center border-t border-[#FFCC00]/30"
         style={{
           background: 'linear-gradient(115deg, #070708 0%, #1B1404 55%, #070708 100%)',
         }}
       >
         <div className="w-full max-w-2xl mx-auto px-4 sm:px-8">
           <h2 className="text-[clamp(1.75rem,3.4vw,2.6rem)] font-extrabold text-white">
-            Ready to launch <span className="text-[#FFD200]">{service.title}</span>?
+            Ready to launch <span className="text-[#FFCC00]">{service.title}</span>?
           </h2>
           <p className="mt-3 text-[15px] font-light text-white/75">
             Get a free, tailored roadmap from our Bengaluru team in under 24 hours.
@@ -775,7 +775,7 @@ export default function ServiceDetailPage({ slug, onNavigate }) {
               e.preventDefault();
               onNavigate?.('#contact');
             }}
-            className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#FFD200] hover:bg-white text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-all duration-200 hover:scale-[1.03]"
+            className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#FFCC00] hover:bg-white text-[#131313] px-8 py-3.5 text-[13px] font-extrabold uppercase tracking-[0.12em] transition-all duration-200 hover:scale-[1.03]"
           >
             <span>Book Free Audit</span>
             <ArrowUpRight size={16} strokeWidth={2.5} />

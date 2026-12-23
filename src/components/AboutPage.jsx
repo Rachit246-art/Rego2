@@ -191,18 +191,18 @@ export default function AboutPage({ onNavigate }) {
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #FFD200 1px, transparent 1px), linear-gradient(to bottom, #FFD200 1px, transparent 1px)',
+              'linear-gradient(to right, #FFCC00 1px, transparent 1px), linear-gradient(to bottom, #FFCC00 1px, transparent 1px)',
             backgroundSize: '56px 56px',
           }}
         />
         {/* Ambient Gold Spotlight */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -top-24 -translate-x-1/2 w-[560px] h-[300px] rounded-full bg-[#FFD200]/22 blur-[110px]"
+          className="pointer-events-none absolute left-1/2 -top-24 -translate-x-1/2 w-[560px] h-[300px] rounded-full bg-[#FFCC00]/22 blur-[110px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/80 to-[#FFD200]/0"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/80 to-[#FFCC00]/0"
         />
 
         <div className="relative z-10 w-full max-w-[900px] mx-auto px-4 sm:px-8">
@@ -213,16 +213,16 @@ export default function AboutPage({ onNavigate }) {
                 e.preventDefault();
                 onNavigate?.('#hero');
               }}
-              className="hover:text-[#FFD200] transition-colors"
+              className="hover:text-[#FFCC00] transition-colors"
             >
               Home
             </a>
-            <span className="text-[#FFD200]">/</span>
-            <span className="text-[#FFD200]">About Us</span>
+            <span className="text-[#FFCC00]">/</span>
+            <span className="text-[#FFCC00]">About Us</span>
           </div>
 
           <h1 className="about-hero-item text-[clamp(2.4rem,5.4vw,4.25rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
-            About <span className="text-[#FFD200]">Us</span>
+            About <span className="text-[#FFCC00]">Us</span>
           </h1>
 
           <p className="about-hero-item mt-4 sm:mt-5 text-[15px] sm:text-[17.5px] font-light leading-[1.68] text-white/78 max-w-2xl mx-auto">
@@ -240,7 +240,7 @@ export default function AboutPage({ onNavigate }) {
             {/* Left Copy Column */}
             <div className="about-reveal lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#131313]/12 bg-[#FFFDF4] mb-4">
-                <span className="w-2 h-2 rotate-45 bg-[#FFD200] border border-[#131313]/30" />
+                <span className="w-2 h-2 rotate-45 bg-[#FFCC00] border border-[#131313]/30" />
                 <span className="font-ui text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#131313]">
                   Who We Are
                 </span>
@@ -328,7 +328,7 @@ export default function AboutPage({ onNavigate }) {
                 {/* Gold Decorative Offset Frame */}
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute -bottom-3.5 -right-3.5 inset-0 rounded-[24px] bg-[#FFD200]/25 border border-[#FFD200]/50"
+                  className="hidden sm:block absolute -bottom-3.5 -right-3.5 inset-0 rounded-[24px] bg-[#FFCC00]/25 border border-[#FFCC00]/50"
                 />
 
                 <div className="relative z-10 aspect-[4/4.7] w-full rounded-[22px] overflow-hidden border border-[#131313]/12 shadow-[0_24px_56px_rgba(19,19,19,0.14)] bg-[#EFECE3]">
@@ -342,7 +342,7 @@ export default function AboutPage({ onNavigate }) {
 
                 {/* Floating Stat Badge Overlapping Left Edge */}
                 <div className="absolute -left-2 sm:-left-8 bottom-6 sm:bottom-12 z-20 bg-white rounded-[14px] sm:rounded-[16px] border border-[#131313]/10 shadow-[0_18px_42px_rgba(19,19,19,0.16)] px-3.5 sm:px-5 py-3 sm:py-4 flex items-center gap-3 sm:gap-3.5">
-                  <div className="w-11 h-11 rounded-[12px] bg-[#FFD200] text-[#131313] flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-[12px] bg-[#FFCC00] text-[#131313] flex items-center justify-center shrink-0">
                     <Users size={21} strokeWidth={2.3} />
                   </div>
                   <div>
@@ -365,15 +365,15 @@ export default function AboutPage({ onNavigate }) {
         <div className="w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 items-stretch">
             {/* Our Mission (Obsidian + Gold) */}
-            <div className="about-reveal relative overflow-hidden rounded-[22px] bg-[#0B0B0D] text-white p-8 sm:p-11 text-center border border-[#FFD200]/30 shadow-[0_20px_48px_rgba(19,19,19,0.16)] hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-center">
+            <div className="about-reveal relative overflow-hidden rounded-[22px] bg-[#0B0B0D] text-white p-8 sm:p-11 text-center border border-[#FFCC00]/30 shadow-[0_20px_48px_rgba(19,19,19,0.16)] hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-center">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#FFD200]/16 blur-[60px]"
+                className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#FFCC00]/16 blur-[60px]"
               />
-              <div className="relative z-10 w-12 h-12 rounded-full bg-[#FFD200] text-[#131313] mx-auto flex items-center justify-center mb-5 shadow-md">
+              <div className="relative z-10 w-12 h-12 rounded-full bg-[#FFCC00] text-[#131313] mx-auto flex items-center justify-center mb-5 shadow-md">
                 <Target size={23} strokeWidth={2.3} />
               </div>
-              <h2 className="relative z-10 text-[1.65rem] sm:text-[1.95rem] font-extrabold text-[#FFD200] tracking-[-0.02em]">
+              <h2 className="relative z-10 text-[1.65rem] sm:text-[1.95rem] font-extrabold text-[#FFCC00] tracking-[-0.02em]">
                 Our Mission
               </h2>
               <p className="relative z-10 mt-3.5 text-[14.5px] sm:text-[15.5px] font-light leading-[1.7] text-white/82 max-w-md mx-auto">
@@ -387,14 +387,14 @@ export default function AboutPage({ onNavigate }) {
             <div
               className="about-reveal relative overflow-hidden rounded-[22px] text-[#131313] p-8 sm:p-11 text-center border border-[#131313]/15 shadow-[0_20px_48px_rgba(201,146,0,0.2)] hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-center"
               style={{
-                background: 'linear-gradient(135deg, #FFE466 0%, #FFD200 55%, #E8AF00 100%)',
+                background: 'linear-gradient(135deg, #FFE466 0%, #FFCC00 55%, #E8AF00 100%)',
               }}
             >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-white/30 blur-[60px]"
               />
-              <div className="relative z-10 w-12 h-12 rounded-full bg-[#131313] text-[#FFD200] mx-auto flex items-center justify-center mb-5 shadow-md">
+              <div className="relative z-10 w-12 h-12 rounded-full bg-[#131313] text-[#FFCC00] mx-auto flex items-center justify-center mb-5 shadow-md">
                 <Compass size={23} strokeWidth={2.3} />
               </div>
               <h2 className="relative z-10 text-[1.65rem] sm:text-[1.95rem] font-extrabold text-[#131313] tracking-[-0.02em]">
@@ -498,20 +498,20 @@ export default function AboutPage({ onNavigate }) {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/75 to-[#FFD200]/0"
+          className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/75 to-[#FFCC00]/0"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/75 to-[#FFD200]/0"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/75 to-[#FFCC00]/0"
         />
 
         <div className="relative z-10 w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10">
           <div className="text-center max-w-xl mx-auto mb-9 sm:mb-12">
-            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFD200] mb-2.5">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFCC00] mb-2.5">
               Our Journey
             </span>
             <h2 className="text-[clamp(1.85rem,3.4vw,2.75rem)] font-extrabold text-white tracking-[-0.02em]">
-              Growing with <span className="text-[#FFD200]">ambitious brands</span>
+              Growing with <span className="text-[#FFCC00]">ambitious brands</span>
             </h2>
           </div>
 
@@ -532,8 +532,8 @@ export default function AboutPage({ onNavigate }) {
                   onClick={() => setActiveTab(idx)}
                   className={`shrink-0 rounded-[12px] px-4 sm:px-5 py-2.5 sm:py-3 text-left transition-all duration-200 border cursor-pointer ${
                     isActive
-                      ? 'bg-[#FFD200] text-[#131313] border-[#FFD200] shadow-[0_10px_28px_rgba(255,210,0,0.3)]'
-                      : 'bg-white/[0.08] text-white border-white/15 hover:border-[#FFD200]/60 hover:bg-white/[0.14]'
+                      ? 'bg-[#FFCC00] text-[#131313] border-[#FFCC00] shadow-[0_10px_28px_rgba(255,210,0,0.3)]'
+                      : 'bg-white/[0.08] text-white border-white/15 hover:border-[#FFCC00]/60 hover:bg-white/[0.14]'
                   }`}
                 >
                   <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] opacity-80">
@@ -558,7 +558,7 @@ export default function AboutPage({ onNavigate }) {
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white/[0.04] backdrop-blur-sm rounded-[22px] border border-white/12 p-6 sm:p-9 lg:p-10"
             >
               <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#FFD200]/15 border border-[#FFD200]/45 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFD200] mb-4">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#FFCC00]/15 border border-[#FFCC00]/45 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFCC00] mb-4">
                   {activeMilestone.year} · {activeMilestone.label}
                 </span>
                 <h3 className="text-[1.45rem] sm:text-[1.95rem] font-extrabold text-white leading-[1.2]">
@@ -567,14 +567,14 @@ export default function AboutPage({ onNavigate }) {
                 <p className="mt-4 text-[14.5px] sm:text-[16px] font-light leading-[1.72] text-white/80">
                   {activeMilestone.body}
                 </p>
-                <p className="mt-5 inline-flex items-center gap-2 text-[13.5px] font-bold text-[#FFD200]">
+                <p className="mt-5 inline-flex items-center gap-2 text-[13.5px] font-bold text-[#FFCC00]">
                   <CheckCircle2 size={16} strokeWidth={2.4} />
                   <span>{activeMilestone.highlight}</span>
                 </p>
               </div>
 
               <div className="lg:col-span-5">
-                <div className="aspect-[16/11] w-full rounded-[16px] overflow-hidden border border-[#FFD200]/30 shadow-2xl bg-black">
+                <div className="aspect-[16/11] w-full rounded-[16px] overflow-hidden border border-[#FFCC00]/30 shadow-2xl bg-black">
                   <img
                     src={activeMilestone.image}
                     alt={activeMilestone.imageAlt}
@@ -629,7 +629,7 @@ export default function AboutPage({ onNavigate }) {
             </h2>
             <ul className="mt-4 space-y-3 text-[15px] sm:text-[16px] font-light leading-[1.68] text-[#1F2124]/84">
               <li className="flex items-start gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-[#FFD200] border border-[#131313]/30 mt-2 shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#FFCC00] border border-[#131313]/30 mt-2 shrink-0" />
                 <span>
                   <strong className="font-bold text-[#131313]">REGO GROWTH:</strong> Meta Ads,
                   Google Ads, LinkedIn Ads, GPT/AI Ads, CRM integration, sales tracking, Bulk
@@ -637,7 +637,7 @@ export default function AboutPage({ onNavigate }) {
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-[#FFD200] border border-[#131313]/30 mt-2 shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#FFCC00] border border-[#131313]/30 mt-2 shrink-0" />
                 <span>
                   <strong className="font-bold text-[#131313]">REGO TECH:</strong> Single-page
                   sites, high-converting landing pages, corporate websites, mobile apps, CRMs,
@@ -645,7 +645,7 @@ export default function AboutPage({ onNavigate }) {
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-[#FFD200] border border-[#131313]/30 mt-2 shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#FFCC00] border border-[#131313]/30 mt-2 shrink-0" />
                 <span>
                   <strong className="font-bold text-[#131313]">REGO SOCIAL:</strong> Social media
                   strategy &amp; handling, branding, original content creation, CGI advertising, and
@@ -669,7 +669,7 @@ export default function AboutPage({ onNavigate }) {
 
           <div className="about-reveal rounded-[18px] bg-[#F9F8F5] border border-[#131313]/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-full bg-[#FFD200] text-[#131313] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-10 h-10 rounded-full bg-[#FFCC00] text-[#131313] flex items-center justify-center shrink-0 mt-0.5">
                 <MapPin size={18} strokeWidth={2.3} />
               </div>
               <div>
@@ -681,7 +681,7 @@ export default function AboutPage({ onNavigate }) {
               href={BRAND.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.1em] transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.1em] transition-colors shrink-0"
             >
               <span>Directions</span>
               <ArrowRight size={14} strokeWidth={2.4} />
@@ -700,18 +700,18 @@ export default function AboutPage({ onNavigate }) {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 left-1/4 w-[480px] h-[300px] rounded-full bg-[#FFD200]/18 blur-[100px]"
+          className="pointer-events-none absolute -top-20 left-1/4 w-[480px] h-[300px] rounded-full bg-[#FFCC00]/18 blur-[100px]"
         />
 
         <div className="relative z-10 w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Heading + Direct Buttons */}
             <div className="lg:col-span-6 text-white">
-              <p className="text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#FFD200] mb-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#FFCC00] mb-3">
                 Let&apos;s Build Something Bold
               </p>
               <h2 className="text-[clamp(2.2rem,4.6vw,3.65rem)] font-extrabold tracking-[-0.03em] leading-[1.05]">
-                GOT AN <span className="text-[#FFD200]">IDEA?</span>
+                GOT AN <span className="text-[#FFCC00]">IDEA?</span>
               </h2>
               <p className="mt-3 text-[1.1rem] sm:text-[1.35rem] font-light text-white/82">
                 Let&apos;s get in touch!
@@ -722,14 +722,14 @@ export default function AboutPage({ onNavigate }) {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#FFD200] hover:bg-white text-[#131313] px-7 py-3.5 text-[14px] font-bold transition-all duration-200 hover:scale-[1.02]"
+                  className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#FFCC00] hover:bg-white text-[#131313] px-7 py-3.5 text-[14px] font-bold transition-all duration-200 hover:scale-[1.02]"
                 >
                   <WhatsAppIcon />
                   <span>WhatsApp</span>
                 </a>
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-white hover:bg-[#FFD200] text-[#131313] px-7 py-3.5 text-[14px] font-bold transition-all duration-200 hover:scale-[1.02]"
+                  className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-white hover:bg-[#FFCC00] text-[#131313] px-7 py-3.5 text-[14px] font-bold transition-all duration-200 hover:scale-[1.02]"
                 >
                   <Mail size={16} strokeWidth={2.3} />
                   <span>Email</span>
@@ -738,10 +738,10 @@ export default function AboutPage({ onNavigate }) {
             </div>
 
             {/* Right Elevated Lead Form Card */}
-            <div className="lg:col-span-6 bg-white rounded-[22px] p-6 sm:p-9 shadow-[0_28px_70px_rgba(0,0,0,0.38)] border border-[#FFD200]/35">
+            <div className="lg:col-span-6 bg-white rounded-[22px] p-6 sm:p-9 shadow-[0_28px_70px_rgba(0,0,0,0.38)] border border-[#FFCC00]/35">
               {submitted ? (
                 <div className="py-10 text-center">
-                  <div className="w-14 h-14 rounded-full bg-[#FFD200] text-[#131313] mx-auto flex items-center justify-center mb-4">
+                  <div className="w-14 h-14 rounded-full bg-[#FFCC00] text-[#131313] mx-auto flex items-center justify-center mb-4">
                     <CheckCircle2 size={28} strokeWidth={2.3} />
                   </div>
                   <h3 className="text-2xl font-extrabold text-[#131313]">Message Received!</h3>
@@ -751,7 +751,7 @@ export default function AboutPage({ onNavigate }) {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="mt-6 rounded-full bg-[#131313] text-[#FFD200] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
+                    className="mt-6 rounded-full bg-[#131313] text-[#FFCC00] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
                   >
                     Send Another
                   </button>
@@ -769,7 +769,7 @@ export default function AboutPage({ onNavigate }) {
                       placeholder="Name *"
                       value={form.name}
                       onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                      className="w-full rounded-[10px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[14.5px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/30 transition-all"
+                      className="w-full rounded-[10px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[14.5px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFCC00]/30 transition-all"
                     />
                     <input
                       type="email"
@@ -777,7 +777,7 @@ export default function AboutPage({ onNavigate }) {
                       placeholder="Email *"
                       value={form.email}
                       onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                      className="w-full rounded-[10px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[14.5px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/30 transition-all"
+                      className="w-full rounded-[10px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[14.5px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFCC00]/30 transition-all"
                     />
                   </div>
 
@@ -787,7 +787,7 @@ export default function AboutPage({ onNavigate }) {
                     placeholder="Phone *"
                     value={form.phone}
                     onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
-                    className="w-full rounded-[10px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[14.5px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/30 transition-all"
+                    className="w-full rounded-[10px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[14.5px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFCC00]/30 transition-all"
                   />
 
                   <textarea
@@ -795,12 +795,12 @@ export default function AboutPage({ onNavigate }) {
                     placeholder="Message"
                     value={form.message}
                     onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
-                    className="w-full rounded-[10px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[14.5px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/30 transition-all resize-y"
+                    className="w-full rounded-[10px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[14.5px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFCC00]/30 transition-all resize-y"
                   />
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#FFD200] hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] py-3.5 text-[14px] font-extrabold uppercase tracking-[0.12em] shadow-[0_10px_24px_rgba(255,210,0,0.3)] transition-all duration-200 cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#FFCC00] hover:bg-[#131313] text-[#131313] hover:text-[#FFCC00] py-3.5 text-[14px] font-extrabold uppercase tracking-[0.12em] shadow-[0_10px_24px_rgba(255,210,0,0.3)] transition-all duration-200 cursor-pointer"
                   >
                     <span>Send</span>
                     <Send size={15} strokeWidth={2.4} />

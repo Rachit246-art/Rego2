@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star } from 'lucide-react';
 import { HERO_MEDIA } from '../assets/assetsConfig';
@@ -62,11 +62,60 @@ function Dodecahedron({ positionClass }) {
   );
 }
 
+const SLIDE_INTERVAL_MS = 6500;
+
+// Client will provide separate desktop & mobile videos for slides 2 and 3 later.
+const HERO_SLIDES = [
+  {
+    id: 'slide-growth',
+    line1Thin: "Bengaluru's Best ",
+    line1Bold: 'AI-Driven',
+    line2Bold: 'Digital Marketing',
+    line2Thin: ' Company.',
+    desc: "At Regortz, we don't just market brands, we create success stories. Our AI-powered digital marketing solutions help businesses scale rapidly by delivering high-quality leads, brand recognition, and online dominance.",
+    primaryLabel: 'What we do',
+    primaryHref: '#services',
+    secondaryLabel: 'View works',
+    secondaryHref: '#case-studies',
+    desktopVideoSrc: HERO_MEDIA.desktopVideoSrc,
+    mobileVideoSrc: HERO_MEDIA.mobileVideoSrc,
+  },
+  {
+    id: 'slide-tech',
+    line1Thin: 'High-Converting ',
+    line1Bold: 'Websites',
+    line2Bold: '& Scalable',
+    line2Thin: ' Tech Systems.',
+    desc: 'From lightning-fast landing pages and e-commerce storefronts to custom CRMs and SaaS products, REGO TECH engineers digital platforms built for speed, conversion, and measurable growth.',
+    primaryLabel: 'Explore Rego Tech',
+    primaryHref: '#/services/rego-tech',
+    secondaryLabel: 'See portfolio',
+    secondaryHref: '#/portfolio',
+    desktopVideoSrc: HERO_MEDIA.desktopVideoSrc,
+    mobileVideoSrc: HERO_MEDIA.mobileVideoSrc,
+  },
+  {
+    id: 'slide-social',
+    line1Thin: 'Scroll-Stopping ',
+    line1Bold: 'CGI Ads',
+    line2Bold: '& Creative',
+    line2Thin: ' Storytelling.',
+    desc: 'REGO SOCIAL pairs bold brand identity with original content creation, CGI product films, and AI-assisted video production designed to command attention across every feed.',
+    primaryLabel: 'Explore Rego Social',
+    primaryHref: '#/services/rego-social',
+    secondaryLabel: 'Case studies',
+    secondaryHref: '#/case-studies',
+    desktopVideoSrc: HERO_MEDIA.desktopVideoSrc,
+    mobileVideoSrc: HERO_MEDIA.mobileVideoSrc,
+  },
+];
+
 export default function Hero({ ready, onNavigate }) {
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)').matches : false
   );
-  const [showFloating, setShowFloating] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const videoRef = useRef(null);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
@@ -76,43 +125,69 @@ export default function Hero({ ready, onNavigate }) {
   }, []);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setShowFloating(true);
-    }, 5000);
-    return () => window.clearTimeout(timer);
-  }, []);
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, SLIDE_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [activeSlide]);
 
   const handleLink = (e, href) => {
     e.preventDefault();
     onNavigate?.(href);
   };
 
-  const openReviewPopup = () => {
-    const width = 600;
-    const height = 600;
-    const left = (window.screen.width - width) / 2;
-    const top = (window.screen.height - height) / 2;
-    window.open(
-      GOOGLE_REVIEWS_URL,
-      'GoogleReviews',
-      `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=yes`
-    );
-  };
+  const slide = HERO_SLIDES[activeSlide];
+  const videoSrc = isMobile ? slide.mobileVideoSrc : slide.desktopVideoSrc;
+
+  // Ensure silent inline autoplay works reliably on iOS Safari (no play-button overlay)
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', 'true');
+
+    const tryPlay = () => {
+      const p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {});
+      }
+    };
+
+    tryPlay();
+    video.addEventListener('loadeddata', tryPlay);
+    video.addEventListener('canplay', tryPlay);
+    window.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+
+    return () => {
+      video.removeEventListener('loadeddata', tryPlay);
+      video.removeEventListener('canplay', tryPlay);
+      window.removeEventListener('touchstart', tryPlay);
+    };
+  }, [videoSrc]);
 
   return (
     <>
       <section id="hero" className="mil-banner">
-        {/* Background Video — downloads only matching desktop or mobile source */}
+        {/* Background Video — downloads only matching desktop or mobile source for active slide */}
         <video
-          key={isMobile ? 'hero-mobile' : 'hero-desktop'}
-          className="mil-banner-video"
-          src={isMobile ? HERO_MEDIA.mobileVideoSrc : HERO_MEDIA.desktopVideoSrc}
+          ref={videoRef}
+          key={`${slide.id}-${isMobile ? 'mobile' : 'desktop'}`}
+          className="mil-banner-video pointer-events-none"
+          src={videoSrc}
           autoPlay
           muted
           loop
           playsInline
+          webkit-playsinline="true"
+          controls={false}
+          disableRemotePlayback
           preload="auto"
-          aria-label="Regortz hero background video"
+          aria-label={`Regortz hero background video - slide ${activeSlide + 1}`}
         />
 
         {/* Readability Scrim */}
@@ -127,47 +202,79 @@ export default function Hero({ ready, onNavigate }) {
         {/* Center-Left Foreground Content */}
         <div className="mil-banner-inner">
           <div className={`mil-banner-content ${ready ? '' : 'is-waiting'}`}>
-            <a
-              href="#contact"
-              onClick={(e) => handleLink(e, '#contact')}
-              style={{ textDecoration: 'none', color: 'inherit' }}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={slide.id}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <a
+                  href="#contact"
+                  onClick={(e) => handleLink(e, '#contact')}
+                  style={{ textDecoration: 'none', color: 'inherit' }}
+                >
+                  <h1 className="mil-banner-heading">
+                    <span className="mil-heading-line">
+                      <span className="mil-thin">{slide.line1Thin}</span>
+                      <strong>{slide.line1Bold}</strong>
+                    </span>{' '}
+                    <span className="mil-heading-line">
+                      <strong>{slide.line2Bold}</strong>
+                      <span className="mil-thin">{slide.line2Thin}</span>
+                    </span>
+                  </h1>
+                </a>
+
+                <p className="mil-banner-desc">{slide.desc}</p>
+
+                <div className="mil-banner-actions">
+                  <a
+                    href={slide.primaryHref}
+                    onClick={(e) => handleLink(e, slide.primaryHref)}
+                    className="mil-button"
+                  >
+                    <span>{slide.primaryLabel}</span>
+                    <ArrowIcon />
+                  </a>
+
+                  <a
+                    href={slide.secondaryHref}
+                    onClick={(e) => handleLink(e, slide.secondaryHref)}
+                    className="mil-link"
+                  >
+                    <span>{slide.secondaryLabel}</span>
+                    <ArrowIcon />
+                  </a>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Auto-Slide Indicators */}
+            <div
+              className="mt-8 flex items-center gap-2.5"
+              role="tablist"
+              aria-label="Hero slides"
             >
-              <h1 className="mil-banner-heading">
-                <span className="mil-heading-line">
-                  <span className="mil-thin">Bengaluru&apos;s Best </span>
-                  <strong>AI-Driven</strong>
-                </span>{' '}
-                <span className="mil-heading-line">
-                  <strong>Digital Marketing</strong>
-                  <span className="mil-thin"> Company.</span>
-                </span>
-              </h1>
-            </a>
-
-            <p className="mil-banner-desc">
-              At Regortz, we don&apos;t just market brands, we create success stories. Our
-              AI-powered digital marketing solutions help businesses scale rapidly by delivering
-              high-quality leads, brand recognition, and online dominance.
-            </p>
-
-            <div className="mil-banner-actions">
-              <a
-                href="#services"
-                onClick={(e) => handleLink(e, '#services')}
-                className="mil-button"
-              >
-                <span>What we do</span>
-                <ArrowIcon />
-              </a>
-
-              <a
-                href="#case-studies"
-                onClick={(e) => handleLink(e, '#case-studies')}
-                className="mil-link"
-              >
-                <span>View works</span>
-                <ArrowIcon />
-              </a>
+              {HERO_SLIDES.map((s, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Go to slide ${idx + 1}`}
+                    onClick={() => setActiveSlide(idx)}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? 'w-10 bg-[#FFCC00]'
+                        : 'w-2.5 bg-white/40 hover:bg-white/75'
+                    }`}
+                  />
+                );
+              })}
             </div>
           </div>
         </div>

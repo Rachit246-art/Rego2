@@ -47,7 +47,7 @@ export default function AuditBanner({ onNavigate }) {
       id="free-audit"
       ref={sectionRef}
       aria-label="Get My Free Social Media Audit"
-      className="relative overflow-hidden py-12 sm:py-20 md:py-24 border-y border-[#FFD200]/35"
+      className="relative overflow-hidden py-12 sm:py-20 md:py-24 border-y border-[#FFCC00]/35"
       style={{
         fontFamily: "'Outfit', 'Satoshi', sans-serif",
         background: 'linear-gradient(108deg, #070708 0%, #1F1704 50%, #050506 100%)',
@@ -66,23 +66,23 @@ export default function AuditBanner({ onNavigate }) {
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
-            'repeating-linear-gradient(35deg, #FFD200 0px, #FFD200 1px, transparent 1px, transparent 42px)',
+            'repeating-linear-gradient(35deg, #FFCC00 0px, #FFCC00 1px, transparent 1px, transparent 42px)',
         }}
       />
 
       {/* Top & Bottom Gold Hairlines */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/75 to-[#FFD200]/0"
+        className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/75 to-[#FFCC00]/0"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFD200]/0 via-[#FFD200]/65 to-[#FFD200]/0"
+        className="pointer-events-none absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#FFCC00]/0 via-[#FFCC00]/65 to-[#FFCC00]/0"
       />
 
       <div className="relative z-10 w-full max-w-[960px] mx-auto px-4 sm:px-8 text-center">
         <h2 className="audit-item text-[clamp(1.6rem,3vw,2.45rem)] font-bold tracking-[-0.02em] leading-[1.2] text-white">
-          Get My Free <span className="text-[#FFD200]">Social Media Audit</span>
+          Get My Free <span className="text-[#FFCC00]">Social Media Audit</span>
         </h2>
 
         <p className="audit-item mt-3 sm:mt-3.5 text-[14px] sm:text-[16.5px] font-light leading-[1.6] text-white/78 max-w-xl mx-auto">
@@ -96,7 +96,7 @@ export default function AuditBanner({ onNavigate }) {
               e.preventDefault();
               onNavigate?.('#contact');
             }}
-            className="w-full sm:w-auto max-w-full inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#FFD200] hover:bg-white text-[#111111] px-5 sm:px-8 py-3.5 sm:py-4 text-[13px] sm:text-[14px] font-bold tracking-[0.01em] leading-snug text-center shadow-[0_12px_30px_rgba(255,210,0,0.28)] transition-all duration-300 hover:scale-[1.03] sm:whitespace-nowrap"
+            className="w-full sm:w-auto max-w-full inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#FFCC00] hover:bg-white text-[#111111] px-5 sm:px-8 py-3.5 sm:py-4 text-[13px] sm:text-[14px] font-bold tracking-[0.01em] leading-snug text-center shadow-[0_12px_30px_rgba(255,210,0,0.28)] transition-all duration-300 hover:scale-[1.03] sm:whitespace-nowrap"
           >
             <span>Get My Free Social Media Audit</span>
             <ArrowUpRight size={17} strokeWidth={2.4} className="shrink-0" />

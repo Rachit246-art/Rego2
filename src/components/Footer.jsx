@@ -1,26 +1,52 @@
-import { ChevronUp, Facebook, Instagram, Linkedin, Mail, Navigation, Youtube } from 'lucide-react';
+import { ArrowUpRight, ChevronUp, Clapperboard, Code2, Facebook, Instagram, Linkedin, Mail, Navigation, TrendingUp, Youtube } from 'lucide-react';
 import { BRAND, LOGOS } from '../assets/assetsConfig';
 
-const GROWTH_AND_SOCIAL_LINKS = [
-  { label: 'Meta Ads', href: '#/services/meta-ads' },
-  { label: 'Google Ads', href: '#/services/google-ads' },
-  { label: 'LinkedIn Ads', href: '#/services/linkedin-ads' },
-  { label: 'GPT / AI Ads', href: '#/services/gpt-ai-ads' },
-  { label: 'CRM Integration & Sales Tracking', href: '#/services/crm-integration' },
-  { label: 'Bulk WhatsApp & Bulk SMS', href: '#/services/bulk-whatsapp' },
-  { label: 'CGI Ads', href: '#/services/cgi-ads' },
-  { label: 'AI-Assisted Video Production', href: '#/services/ai-assisted-video-production' },
-];
-
-const TECH_AND_CREATIVE_LINKS = [
-  { label: 'Single Page Site', href: '#/services/single-page-site' },
-  { label: 'Landing Pages', href: '#/services/landing-pages' },
-  { label: 'Websites & E-Commerce', href: '#/services/websites' },
-  { label: 'Apps', href: '#/services/apps' },
-  { label: 'CRMs & SaaS / Micro SaaS', href: '#/services/crms' },
-  { label: 'Social Media & Branding', href: '#/services/social-media' },
-  { label: 'Original Content Creation', href: '#/services/original-content-creation' },
-  { label: 'Content Creation / Handling', href: '#/services/content-creation-handling' },
+const SERVICE_PILLARS = [
+  {
+    number: '01',
+    title: 'REGO GROWTH',
+    href: '#/services/rego-growth',
+    Icon: TrendingUp,
+    items: [
+      { label: 'Meta Ads', href: '#/services/meta-ads' },
+      { label: 'Google Ads', href: '#/services/google-ads' },
+      { label: 'LinkedIn Ads', href: '#/services/linkedin-ads' },
+      { label: 'GPT / AI Ads', href: '#/services/gpt-ai-ads' },
+      { label: 'CRM Integration', href: '#/services/crm-integration' },
+      { label: 'Sales Tracking', href: '#/services/sales-tracking' },
+      { label: 'Bulk WhatsApp', href: '#/services/bulk-whatsapp' },
+      { label: 'Bulk SMS', href: '#/services/bulk-sms' },
+    ],
+  },
+  {
+    number: '02',
+    title: 'REGO TECH',
+    href: '#/services/rego-tech',
+    Icon: Code2,
+    items: [
+      { label: 'Single Page Site', href: '#/services/single-page-site' },
+      { label: 'Landing Pages', href: '#/services/landing-pages' },
+      { label: 'Websites', href: '#/services/websites' },
+      { label: 'Apps', href: '#/services/apps' },
+      { label: 'CRMs', href: '#/services/crms' },
+      { label: 'SaaS / Micro SaaS', href: '#/services/saas-micro-saas' },
+      { label: 'E-Commerce Sites', href: '#/services/e-commerce-sites' },
+    ],
+  },
+  {
+    number: '03',
+    title: 'REGO SOCIAL',
+    href: '#/services/rego-social',
+    Icon: Clapperboard,
+    items: [
+      { label: 'Social Media', href: '#/services/social-media' },
+      { label: 'Branding', href: '#/services/branding' },
+      { label: 'Original Content Creation', href: '#/services/original-content-creation' },
+      { label: 'Content Creation / Handling', href: '#/services/content-creation-handling' },
+      { label: 'CGI Ads', href: '#/services/cgi-ads' },
+      { label: 'AI-Assisted Video Production', href: '#/services/ai-assisted-video-production' },
+    ],
+  },
 ];
 
 const SOCIAL_ICON_MAP = {
@@ -62,10 +88,7 @@ export default function Footer({ onNavigate }) {
     >
       {/* Luxury Liquid-Gold Floating Marquee Strip Before Footer */}
       <div
-        className="marquee-pause-hover relative w-full overflow-hidden py-3.5 sm:py-5 border-y-2 border-[#131313] shadow-[0_12px_30px_rgba(19,19,19,0.08)]"
-        style={{
-          background: 'linear-gradient(90deg, #FFD200 0%, #FFE666 32%, #FFD200 68%, #EBB100 100%)',
-        }}
+        className="marquee-pause-hover relative w-full overflow-hidden py-3.5 sm:py-5 border-y-2 border-[#131313] shadow-[0_12px_30px_rgba(19,19,19,0.08)] bg-[#FFCC00]"
         aria-hidden="true"
       >
         <div className="marquee-wrapper">
@@ -76,17 +99,15 @@ export default function Footer({ onNavigate }) {
                   key={`fst-${idx}`}
                   className="flex items-center gap-4 sm:gap-8 pr-4 sm:pr-8 shrink-0"
                 >
-                  <img
-                    src={LOGOS.hero}
-                    alt=""
-                    className="h-5 sm:h-7 w-auto object-contain select-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.16)]"
-                  />
+                  <span className="inline-flex items-center justify-center rounded-full bg-[#131313] px-3 py-1.5 shadow-sm shrink-0">
+                    <img
+                      src={LOGOS.light}
+                      alt="Regortz"
+                      className="h-4 sm:h-5 w-auto object-contain select-none"
+                    />
+                  </span>
                   <span className="inline-block w-2 h-2 rotate-45 bg-[#131313] shrink-0" />
-                  <span
-                    className={`text-[clamp(0.95rem,3.6vw,1.7rem)] font-extrabold uppercase tracking-[0.045em] leading-none whitespace-nowrap ${
-                      item.outline ? 'ribbon-outline-dark' : 'text-[#131313]'
-                    }`}
-                  >
+                  <span className="text-[clamp(0.95rem,3.4vw,1.45rem)] font-extrabold uppercase tracking-[0.06em] leading-none whitespace-nowrap text-[#131313]">
                     {item.text}
                   </span>
                   <span className="inline-block w-2 h-2 rotate-45 bg-[#131313] shrink-0" />
@@ -97,9 +118,9 @@ export default function Footer({ onNavigate }) {
         </div>
       </div>
 
-      <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-10 pt-11 sm:pt-16">
-        {/* Exact 4-Column Layout matching reference */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.15fr] gap-8 sm:gap-10 items-start">
+      <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 pt-14 sm:pt-18 pb-2">
+        {/* Clean 5-Column Native Footer Layout */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.95fr_0.95fr_1.05fr_1.2fr] gap-10 lg:gap-8 items-start">
           {/* Column 1: ABOUT REGORTZ */}
           <div>
             <h3 className="text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] mb-4">
@@ -115,7 +136,7 @@ export default function Footer({ onNavigate }) {
               <img src={LOGOS.dark} alt="Regortz" className="h-7 w-auto" />
             </a>
 
-            <p className="text-[13.5px] leading-[1.7] text-[#3A3F47] max-w-[280px]">
+            <p className="text-[13.5px] leading-[1.7] text-[#3A3F47] max-w-[270px]">
               Allow us to be the driving force behind your brand&apos;s rise to success. When it
               comes to AI-driven growth, innovative web solutions, and bold creative campaigns, go
               no further than Regortz.
@@ -131,7 +152,7 @@ export default function Footer({ onNavigate }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
-                    className="w-9 h-9 rounded-full border border-[#131313]/15 bg-white text-[#131313] hover:bg-[#131313] hover:text-[#FFD200] hover:border-[#131313] flex items-center justify-center transition-all duration-200"
+                    className="w-9 h-9 rounded-full border border-[#131313]/15 bg-white text-[#131313] hover:bg-[#131313] hover:text-[#FFCC00] hover:border-[#131313] flex items-center justify-center transition-all duration-200"
                   >
                     <Icon size={15} strokeWidth={2.1} />
                   </a>
@@ -140,61 +161,47 @@ export default function Footer({ onNavigate }) {
             </div>
           </div>
 
-          {/* Column 2: REGO GROWTH & SOCIAL */}
-          <div>
-            <h3 className="text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] mb-4">
-              Growth &amp; Social
-            </h3>
+          {/* Columns 2–4: REGO GROWTH, REGO TECH, REGO SOCIAL */}
+          {SERVICE_PILLARS.map((pillar) => (
+            <div key={pillar.title}>
+              <h3 className="mb-4">
+                <a
+                  href={pillar.href}
+                  onClick={(e) => handleLink(e, pillar.href)}
+                  className="group inline-flex items-center gap-1.5 text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] hover:text-[#131313] transition-colors"
+                >
+                  <span>{pillar.title}</span>
+                  <ArrowUpRight
+                    size={13}
+                    strokeWidth={2.4}
+                    className="opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  />
+                </a>
+              </h3>
 
-            <ul className="space-y-2.5">
-              {GROWTH_AND_SOCIAL_LINKS.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleLink(e, item.href)}
-                    className="group inline-flex items-center gap-2 text-[13.5px] text-[#3A3F47] hover:text-[#131313] transition-colors"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="text-[10px] text-[#131313]/70 group-hover:text-[#C99200] group-hover:translate-x-0.5 transition-all"
+              <ul className="space-y-2.5">
+                {pillar.items.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      onClick={(e) => handleLink(e, item.href)}
+                      className="group inline-flex items-center gap-2 text-[13.5px] text-[#3A3F47] hover:text-[#131313] transition-colors"
                     >
-                      &#9656;
-                    </span>
-                    <span>{item.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+                      <span
+                        aria-hidden="true"
+                        className="text-[10px] text-[#131313]/65 group-hover:text-[#C99200] group-hover:translate-x-0.5 transition-all"
+                      >
+                        &#9656;
+                      </span>
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
-          {/* Column 3: OUR SERVICES */}
-          <div>
-            <h3 className="text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] mb-4">
-              Our Services
-            </h3>
-
-            <ul className="space-y-2.5">
-              {TECH_AND_CREATIVE_LINKS.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleLink(e, item.href)}
-                    className="group inline-flex items-center gap-2 text-[13.5px] text-[#3A3F47] hover:text-[#131313] transition-colors"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="text-[10px] text-[#131313]/70 group-hover:text-[#C99200] group-hover:translate-x-0.5 transition-all"
-                    >
-                      &#9656;
-                    </span>
-                    <span>{item.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 4: CONTACT + Compact Map Embed */}
+          {/* Column 5: CONTACT + Map Embed */}
           <div>
             <h3 className="text-[13px] font-extrabold uppercase tracking-[0.12em] text-[#B88200] mb-4">
               Contact
@@ -223,7 +230,7 @@ export default function Footer({ onNavigate }) {
                   src={BRAND.mapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="w-full h-[160px] sm:h-[136px] border-0 grayscale-[20%] hover:grayscale-0 transition-all duration-300"
+                  className="w-full h-[160px] sm:h-[144px] border-0 grayscale-[20%] hover:grayscale-0 transition-all duration-300"
                 />
               </div>
             </div>
@@ -248,7 +255,7 @@ export default function Footer({ onNavigate }) {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="sm:absolute sm:right-0 w-9 h-9 rounded-full border border-[#131313]/15 bg-white hover:bg-[#FFD200] text-[#131313] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+            className="sm:absolute sm:right-0 w-9 h-9 rounded-full border border-[#131313]/15 bg-white hover:bg-[#FFCC00] text-[#131313] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
           >
             <ChevronUp size={16} strokeWidth={2.4} />
           </button>

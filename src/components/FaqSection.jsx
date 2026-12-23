@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, MessageCircle, Plus } from 'lucide-react';
 import { gsap, EASE_EDITORIAL, REVEAL_START, prefersReducedMotion } from '../animations/gsapConfig';
+import faqIllustration from '../assets/faq-illustration.jpg';
 
 const WHATSAPP_URL = 'https://wa.me/917411909493';
 
@@ -46,65 +47,27 @@ const FAQS = [
 
 function FaqSculpture({ onNavigate }) {
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-[260px] sm:min-h-[380px] md:min-h-[420px] pt-10 sm:pt-14 lg:pt-0 select-none">
+    <div className="relative flex flex-col items-center justify-center min-h-[260px] sm:min-h-[380px] md:min-h-[420px] pt-6 sm:pt-10 lg:pt-0 select-none">
       {/* Ambient soft gold halo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute w-[220px] h-[220px] sm:w-[360px] sm:h-[360px] rounded-full bg-[#FFD200]/22 blur-[64px] sm:blur-[72px]"
+        className="pointer-events-none absolute w-[220px] h-[220px] sm:w-[360px] sm:h-[360px] rounded-full bg-[#FFCC00]/18 blur-[64px] sm:blur-[72px]"
       />
 
-      {/* Sculptural 3D Gold & Obsidian FAQ ? Monolith */}
-      <div className="relative z-10 flex items-end justify-center">
-        {/* Background Giant Question Mark */}
-        <motion.span
-          aria-hidden="true"
-          animate={prefersReducedMotion() ? {} : { y: [0, -10, 0] }}
-          transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-14 min-[400px]:-top-16 sm:-top-28 -right-2 sm:-right-8 font-extrabold leading-none text-[8.5rem] min-[400px]:text-[10.5rem] sm:text-[15rem] md:text-[17rem] pointer-events-none"
-          style={{
-            color: '#FFFFFF',
-            WebkitTextStroke: '3px #131313',
-            textShadow: '8px 8px 0px #FFD200, 14px 14px 28px rgba(19,19,19,0.16)',
-          }}
-        >
-          ?
-        </motion.span>
-
-        {/* Floating Obsidian Chat Bubble Badge */}
-        <motion.div
-          animate={prefersReducedMotion() ? {} : { y: [0, -7, 0], rotate: [-4, 0, -4] }}
-          transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-7 min-[400px]:-top-9 sm:-top-16 right-1 sm:right-2 z-20 bg-[#131313] text-[#FFD200] px-3 py-2 sm:px-4 sm:py-2.5 rounded-[14px] sm:rounded-[16px] rounded-bl-[4px] border-2 border-[#FFD200] shadow-[0_14px_30px_rgba(0,0,0,0.22)] flex items-center gap-1.5"
-        >
-          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#FFD200]" />
-          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#FFD200]/70" />
-          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#FFD200]/45" />
-        </motion.div>
-
-        {/* Main 3D Extruded "FAQ" Word */}
-        <div
-          className="relative z-10 font-black tracking-[-0.05em] leading-[0.86] text-[clamp(3.8rem,17vw,8.2rem)]"
-          style={{
-            color: '#FFD200',
-            WebkitTextStroke: '2.5px #131313',
-            textShadow:
-              '1px 1px 0 #131313, 2px 2px 0 #131313, 3px 3px 0 #131313, 4px 4px 0 #131313, 5px 5px 0 #131313, 6px 6px 0 #131313, 7px 7px 0 #131313, 14px 18px 28px rgba(19,19,19,0.2)',
-          }}
-        >
-          FAQ
-        </div>
+      {/* Uploaded FAQ Illustration */}
+      <div className="relative z-10 w-full max-w-[440px] rounded-[24px] overflow-hidden border border-[#131313]/10 bg-white shadow-[0_20px_48px_rgba(19,19,19,0.08)]">
+        <img
+          src={faqIllustration}
+          alt="Frequently Asked Questions"
+          decoding="async"
+          className="w-full h-auto block object-cover"
+        />
       </div>
-
-      {/* Subtle Ground Reflection */}
-      <div
-        aria-hidden="true"
-        className="w-44 sm:w-64 h-3.5 sm:h-4 rounded-full bg-[#131313]/12 blur-md mt-3 sm:mt-4"
-      />
 
       {/* Quick Support Card */}
       <div className="relative z-20 mt-6 sm:mt-8 w-full max-w-xs bg-white rounded-[18px] border border-[#131313]/12 shadow-[0_16px_40px_rgba(19,19,19,0.08)] p-4 sm:p-5 text-left">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#FFD200] text-[#131313] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-full bg-[#FFCC00] text-[#131313] flex items-center justify-center shrink-0">
             <MessageCircle size={19} strokeWidth={2.3} />
           </div>
           <div>
@@ -122,7 +85,7 @@ function FaqSculpture({ onNavigate }) {
               e.preventDefault();
               onNavigate?.('#contact');
             }}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] py-2.5 text-[12px] font-bold transition-colors"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] py-2.5 text-[12px] font-bold transition-colors"
           >
             Ask Team
             <ArrowUpRight size={14} strokeWidth={2.4} />
@@ -131,7 +94,7 @@ function FaqSculpture({ onNavigate }) {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center rounded-[10px] border border-[#131313]/20 hover:border-[#FFD200] hover:bg-[#FFFDF4] text-[#131313] py-2.5 text-[12px] font-bold transition-colors"
+            className="flex-1 inline-flex items-center justify-center rounded-[10px] border border-[#131313]/20 hover:border-[#FFCC00] hover:bg-[#FFFDF4] text-[#131313] py-2.5 text-[12px] font-bold transition-colors"
           >
             WhatsApp
           </a>
@@ -205,7 +168,7 @@ export default function FaqSection({ onNavigate }) {
         {/* Centered Header matching reference */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <div className="faq-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/12 bg-white shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
-            <span className="w-2 h-2 rounded-[2px] bg-[#FFD200] border border-[#131313]/40 inline-block" />
+            <span className="w-2 h-2 rounded-[2px] bg-[#FFCC00] border border-[#131313]/40 inline-block" />
             <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#131313]">
               Clear Your Doubts
             </span>
@@ -238,7 +201,7 @@ export default function FaqSection({ onNavigate }) {
                   key={item.q}
                   className={`faq-row-item rounded-[14px] bg-white border transition-all duration-250 overflow-hidden ${
                     isOpen
-                      ? 'border-[#FFD200] shadow-[0_14px_34px_rgba(19,19,19,0.08)]'
+                      ? 'border-[#FFCC00] shadow-[0_14px_34px_rgba(19,19,19,0.08)]'
                       : 'border-[#131313]/10 shadow-[0_4px_14px_rgba(19,19,19,0.03)] hover:border-[#131313]/25'
                   }`}
                 >
@@ -255,7 +218,7 @@ export default function FaqSection({ onNavigate }) {
                     <span
                       className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${
                         isOpen
-                          ? 'bg-[#FFD200] text-[#131313] rotate-45'
+                          ? 'bg-[#FFCC00] text-[#131313] rotate-45'
                           : 'bg-[#F5F4EE] text-[#131313]'
                       }`}
                     >

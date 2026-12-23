@@ -126,7 +126,7 @@ export default function Contact() {
         {/* Centered Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <div className="contact-header-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#131313]/12 bg-white shadow-[0_2px_10px_rgba(19,19,19,0.04)] mb-4">
-            <span className="w-2 h-2 rotate-45 bg-[#FFD200] border border-[#131313]/40 inline-block" />
+            <span className="w-2 h-2 rotate-45 bg-[#FFCC00] border border-[#131313]/40 inline-block" />
             <span className="font-ui text-[11px] font-bold uppercase tracking-[0.22em] text-[#131313]">
               Get In Touch
             </span>
@@ -145,7 +145,7 @@ export default function Contact() {
         {/* 2-Column Luxury Interactive Grid */}
         <div className="contact-grid grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-9 items-stretch">
           {/* Left Column: Obsidian & Gold Studio + Interactive Map Card */}
-          <div className="contact-panel lg:col-span-5 flex flex-col justify-between bg-[#0B0B0D] text-white rounded-[20px] sm:rounded-[24px] border border-[#FFD200]/30 shadow-[0_24px_56px_rgba(19,19,19,0.18)] overflow-hidden">
+          <div className="contact-panel lg:col-span-5 flex flex-col justify-between bg-[#0B0B0D] text-white rounded-[20px] sm:rounded-[24px] border border-[#FFCC00]/30 shadow-[0_24px_56px_rgba(19,19,19,0.18)] overflow-hidden">
             {/* Map Embed */}
             <div className="relative h-[190px] sm:h-[250px] w-full bg-[#18181B] border-b border-white/10">
               <iframe
@@ -160,14 +160,14 @@ export default function Contact() {
             {/* Direct Contact Info + Copy Buttons */}
             <div className="flex-1 p-5 sm:p-8 flex flex-col justify-between gap-6 sm:gap-7">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD200] mb-4 sm:mb-5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFCC00] mb-4 sm:mb-5">
                   Bengaluru Studio HQ
                 </p>
 
                 <div className="space-y-4">
                   {/* Address */}
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFD200] text-[#131313] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFCC00] text-[#131313] flex items-center justify-center shrink-0 mt-0.5">
                       <MapPin size={17} strokeWidth={2.3} />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -181,7 +181,7 @@ export default function Contact() {
                         href={BRAND.mapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-bold text-[#FFD200] hover:underline"
+                        className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-bold text-[#FFCC00] hover:underline"
                       >
                         Open Directions
                         <ArrowUpRight size={13} strokeWidth={2.5} />
@@ -191,7 +191,7 @@ export default function Contact() {
 
                   {/* Email with One-Click Copy */}
                   <div className="flex items-center gap-3 pt-3 border-t border-white/10">
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 text-[#FFD200] border border-[#FFD200]/35 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 text-[#FFCC00] border border-[#FFCC00]/35 flex items-center justify-center shrink-0">
                       <Mail size={16} strokeWidth={2.2} />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -200,7 +200,7 @@ export default function Contact() {
                       </p>
                       <a
                         href={`mailto:${BRAND.email}`}
-                        className="text-[13.5px] sm:text-[15px] font-semibold text-white hover:text-[#FFD200] transition-colors break-all sm:truncate block"
+                        className="text-[13.5px] sm:text-[15px] font-semibold text-white hover:text-[#FFCC00] transition-colors break-all sm:truncate block"
                       >
                         {BRAND.email}
                       </a>
@@ -209,7 +209,7 @@ export default function Contact() {
                       type="button"
                       onClick={() => handleCopy('email', BRAND.email)}
                       aria-label="Copy email address"
-                      className="inline-flex items-center justify-center gap-1 rounded-full border border-white/20 hover:border-[#FFD200] min-w-[34px] h-[34px] sm:h-auto px-2 sm:px-2.5 sm:py-1.5 text-[11px] font-semibold text-white/80 hover:text-[#FFD200] transition-colors cursor-pointer shrink-0"
+                      className="inline-flex items-center justify-center gap-1 rounded-full border border-white/20 hover:border-[#FFCC00] min-w-[34px] h-[34px] sm:h-auto px-2 sm:px-2.5 sm:py-1.5 text-[11px] font-semibold text-white/80 hover:text-[#FFCC00] transition-colors cursor-pointer shrink-0"
                     >
                       {copiedKey === 'email' ? <Check size={13} /> : <Copy size={13} />}
                       <span className="hidden min-[400px]:inline">
@@ -220,7 +220,7 @@ export default function Contact() {
 
                   {/* Phone with One-Click Copy */}
                   <div className="flex items-center gap-3 pt-3 border-t border-white/10">
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 text-[#FFD200] border border-[#FFD200]/35 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 text-[#FFCC00] border border-[#FFCC00]/35 flex items-center justify-center shrink-0">
                       <Phone size={16} strokeWidth={2.2} />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -229,7 +229,7 @@ export default function Contact() {
                       </p>
                       <a
                         href={BRAND.phoneHref}
-                        className="text-[14px] sm:text-[15px] font-semibold text-white hover:text-[#FFD200] transition-colors truncate block"
+                        className="text-[14px] sm:text-[15px] font-semibold text-white hover:text-[#FFCC00] transition-colors truncate block"
                       >
                         {BRAND.phoneDisplay}
                       </a>
@@ -238,7 +238,7 @@ export default function Contact() {
                       type="button"
                       onClick={() => handleCopy('phone', BRAND.phoneDisplay)}
                       aria-label="Copy phone number"
-                      className="inline-flex items-center justify-center gap-1 rounded-full border border-white/20 hover:border-[#FFD200] min-w-[34px] h-[34px] sm:h-auto px-2 sm:px-2.5 sm:py-1.5 text-[11px] font-semibold text-white/80 hover:text-[#FFD200] transition-colors cursor-pointer shrink-0"
+                      className="inline-flex items-center justify-center gap-1 rounded-full border border-white/20 hover:border-[#FFCC00] min-w-[34px] h-[34px] sm:h-auto px-2 sm:px-2.5 sm:py-1.5 text-[11px] font-semibold text-white/80 hover:text-[#FFCC00] transition-colors cursor-pointer shrink-0"
                     >
                       {copiedKey === 'phone' ? <Check size={13} /> : <Copy size={13} />}
                       <span className="hidden min-[400px]:inline">
@@ -271,7 +271,7 @@ export default function Contact() {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="text-center py-10 px-4"
                 >
-                  <div className="w-16 h-16 rounded-full bg-[#FFD200] text-[#131313] mx-auto flex items-center justify-center shadow-[0_14px_32px_rgba(255,210,0,0.38)] mb-5">
+                  <div className="w-16 h-16 rounded-full bg-[#FFCC00] text-[#131313] mx-auto flex items-center justify-center shadow-[0_14px_32px_rgba(255,210,0,0.38)] mb-5">
                     <CheckCircle2 size={32} strokeWidth={2.3} />
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-[#131313]">
@@ -285,7 +285,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="mt-8 inline-flex items-center justify-center rounded-full bg-[#131313] hover:bg-[#FFD200] text-[#FFD200] hover:text-[#131313] px-7 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                    className="mt-8 inline-flex items-center justify-center rounded-full bg-[#131313] hover:bg-[#FFCC00] text-[#FFCC00] hover:text-[#131313] px-7 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
                   >
                     Send Another Inquiry
                   </button>
@@ -315,8 +315,8 @@ export default function Contact() {
                             aria-pressed={active}
                             className={`inline-flex items-center gap-1.5 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-[11.5px] sm:text-[12.5px] font-bold transition-all duration-200 border cursor-pointer ${
                               active
-                                ? 'bg-[#131313] text-[#FFD200] border-[#131313] shadow-sm'
-                                : 'bg-[#F9F8F5] text-[#131313]/80 border-[#131313]/15 hover:border-[#FFD200] hover:bg-[#FFFDF4]'
+                                ? 'bg-[#131313] text-[#FFCC00] border-[#131313] shadow-sm'
+                                : 'bg-[#F9F8F5] text-[#131313]/80 border-[#131313]/15 hover:border-[#FFCC00] hover:bg-[#FFFDF4]'
                             }`}
                           >
                             {active && <Check size={13} strokeWidth={3} />}
@@ -344,7 +344,7 @@ export default function Contact() {
                         value={form.name}
                         onChange={handleChange}
                         placeholder="Your name"
-                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/35 transition-all"
+                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFCC00]/35 transition-all"
                       />
                     </div>
 
@@ -363,7 +363,7 @@ export default function Contact() {
                         value={form.phone}
                         onChange={handleChange}
                         placeholder="+91 98XXX XXXXX"
-                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/35 transition-all"
+                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFCC00]/35 transition-all"
                       />
                     </div>
                   </div>
@@ -385,7 +385,7 @@ export default function Contact() {
                         value={form.email}
                         onChange={handleChange}
                         placeholder="you@company.com"
-                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/35 transition-all"
+                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFCC00]/35 transition-all"
                       />
                     </div>
 
@@ -403,35 +403,8 @@ export default function Contact() {
                         value={form.company}
                         onChange={handleChange}
                         placeholder="yourbrand.com"
-                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/35 transition-all"
+                        className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFCC00]/35 transition-all"
                       />
-                    </div>
-                  </div>
-
-                  {/* Budget Selector Chips */}
-                  <div>
-                    <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#131313]/65 mb-2.5">
-                      Estimated Monthly Budget
-                    </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
-                      {BUDGET_OPTIONS.map((budget) => {
-                        const active = selectedBudget === budget;
-                        return (
-                          <button
-                            key={budget}
-                            type="button"
-                            onClick={() => setSelectedBudget(budget)}
-                            aria-pressed={active}
-                            className={`rounded-[10px] py-2.5 px-2 sm:px-3 text-[11.5px] sm:text-[12.5px] font-bold transition-all duration-200 border cursor-pointer ${
-                              active
-                                ? 'bg-[#FFD200] text-[#131313] border-[#D99B00] shadow-sm'
-                                : 'bg-[#F9F8F5] text-[#131313]/75 border-[#131313]/15 hover:border-[#FFD200]'
-                            }`}
-                          >
-                            {budget}
-                          </button>
-                        );
-                      })}
                     </div>
                   </div>
 
@@ -450,7 +423,7 @@ export default function Contact() {
                       value={form.message}
                       onChange={handleChange}
                       placeholder="Share your goals, target audience, or timeline..."
-                      className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFD200]/35 transition-all resize-y"
+                      className="w-full rounded-[12px] border border-[#131313]/18 bg-[#F9F8F5] focus:bg-white px-4 py-3 text-[16px] sm:text-[15px] text-[#131313] outline-none focus:border-[#D99B00] focus:ring-2 focus:ring-[#FFCC00]/35 transition-all resize-y"
                     />
                   </div>
 
@@ -464,7 +437,7 @@ export default function Contact() {
                   <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFD200] hover:bg-[#131313] text-[#131313] hover:text-[#FFD200] px-7 sm:px-9 py-3.5 sm:py-4 text-[12.5px] sm:text-[13.5px] font-extrabold uppercase tracking-[0.12em] shadow-[0_12px_28px_rgba(255,210,0,0.34)] transition-all duration-300 hover:scale-[1.02] cursor-pointer whitespace-nowrap"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFCC00] hover:bg-[#131313] text-[#131313] hover:text-[#FFCC00] px-7 sm:px-9 py-3.5 sm:py-4 text-[12.5px] sm:text-[13.5px] font-extrabold uppercase tracking-[0.12em] shadow-[0_12px_28px_rgba(255,210,0,0.34)] transition-all duration-300 hover:scale-[1.02] cursor-pointer whitespace-nowrap"
                     >
                       <span>Send Project Brief</span>
                       <Send size={16} strokeWidth={2.4} />
