@@ -153,26 +153,29 @@ export default function TeamSection({ onNavigate }) {
     return () => ctx.revert();
   }, []);
 
-  // Auto-slide horizontally on mobile/tablet every 3s
+  // Auto-slide every 3s on both mobile/tablet and desktop
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 1023px)');
     const track = trackRef.current;
-    if (!track) return undefined;
 
     const timer = window.setInterval(() => {
-      if (!mq.matches || pausedRef.current) return;
-      const card = track.querySelector('.team-card');
-      const step = card ? card.offsetWidth + 16 : track.clientWidth;
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      if (track.scrollLeft >= maxScroll - 8) {
-        track.scrollTo({ left: 0, behavior: 'smooth' });
+      if (pausedRef.current) return;
+      if (mq.matches && track) {
+        const card = track.querySelector('.team-card');
+        const step = card ? card.offsetWidth + 16 : track.clientWidth;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (track.scrollLeft >= maxScroll - 8) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: step, behavior: 'smooth' });
+        }
       } else {
-        track.scrollBy({ left: step, behavior: 'smooth' });
+        setStartIdx((prev) => (prev + 1) % totalMembers);
       }
     }, 3000);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [totalMembers]);
 
   return (
     <section
@@ -224,6 +227,8 @@ export default function TeamSection({ onNavigate }) {
 
           <div
             ref={trackRef}
+            onMouseEnter={() => { pausedRef.current = true; }}
+            onMouseLeave={() => { pausedRef.current = false; }}
             onTouchStart={() => { pausedRef.current = true; }}
             onTouchEnd={() => { window.setTimeout(() => { pausedRef.current = false; }, 4000); }}
             className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 px-4 sm:px-8 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible no-scrollbar"
