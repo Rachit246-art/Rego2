@@ -56,6 +56,10 @@
     );
 }
 
+.mil-banner.is-light-slide .mil-banner-scrim {
+  background: none;
+}
+
 .mil-banner-inner {
   position: relative;
   z-index: 3;
@@ -138,6 +142,30 @@
   margin: 0 0 3.25rem 0;
 }
 
+.mil-banner.is-light-slide .mil-banner-heading {
+  color: #131313;
+}
+
+.mil-banner.is-light-slide .mil-banner-heading .mil-thin {
+  color: #2f2f33;
+}
+
+.mil-banner.is-light-slide .mil-banner-heading strong {
+  font-weight: 800;
+  color: #0b0b0d;
+}
+
+.mil-banner.is-light-slide .mil-banner-heading:hover,
+.mil-banner.is-light-slide .mil-banner-heading:hover .mil-thin,
+.mil-banner.is-light-slide .mil-banner-heading:hover strong {
+  color: #c99200;
+}
+
+.mil-banner.is-light-slide .mil-banner-desc {
+  color: rgba(19, 19, 19, 0.74);
+  font-weight: 400;
+}
+
 .mil-banner-actions {
   display: flex;
   flex-wrap: wrap;
@@ -161,9 +189,10 @@
   padding: 0 13px 0 40px;
   height: 66px;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
-  transition: transform 0.35s cubic-bezier(0, 0, 0.3642, 1), filter 0.3s ease;
+  box-shadow: 0 10px 28px rgba(255, 204, 0, 0.28);
+  transition: transform 0.35s cubic-bezier(0, 0, 0.3642, 1), filter 0.3s ease, box-shadow 0.3s ease;
 }
 
 .mil-button span {
@@ -231,6 +260,27 @@
 .mil-link:hover svg {
   transform: scale(1.12) translateX(2px);
   background-color: rgba(255, 204, 0, 0.22);
+}
+
+.mil-banner.is-light-slide .mil-link {
+  font-weight: 600;
+  color: #131313;
+}
+
+.mil-banner.is-light-slide .mil-link:hover {
+  color: #c99200;
+}
+
+.mil-banner.is-light-slide .mil-link svg {
+  background-color: rgba(19, 19, 19, 0.08);
+}
+
+.mil-banner.is-light-slide .mil-link svg path {
+  fill: #131313;
+}
+
+.mil-banner.is-light-slide .mil-link:hover svg {
+  background-color: #ffcc00;
 }
 
 /* 3D Rotating Wireframe Dodecahedrons (> 1400px) */
@@ -442,7 +492,7 @@
     max-height: none;
   }
   .mil-banner-video {
-    object-position: center center;
+    object-position: center bottom;
   }
   .mil-banner-scrim {
     background: linear-gradient(
@@ -460,9 +510,15 @@
   }
   .mil-banner-content {
     text-align: center;
-    padding-top: clamp(2.5rem, 8vh, 4.5rem);
-    padding-bottom: 2.5rem;
+    padding-top: 0;
+    margin-top: -10%;
+    padding-bottom: 1rem;
     margin-inline: auto;
+  }
+  .mil-banner-heading {
+    margin-bottom: 0.65rem;
+    line-height: 1.14;
+    font-size: clamp(1.55rem, 6.2vw, 2rem);
   }
   .mil-banner-heading br {
     display: none;
@@ -473,8 +529,10 @@
   }
   .mil-banner-desc {
     margin-inline: auto;
-    font-size: 0.9rem;
-    margin-bottom: 1.85rem;
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 1rem;
   }
   .mil-banner-actions {
     justify-content: center;

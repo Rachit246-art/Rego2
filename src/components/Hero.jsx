@@ -77,11 +77,12 @@ const HERO_SLIDES = [
     primaryHref: '#services',
     secondaryLabel: 'View works',
     secondaryHref: '#case-studies',
-    desktopVideoSrc: HERO_MEDIA.desktopVideoSrc,
-    mobileVideoSrc: HERO_MEDIA.mobileVideoSrc,
+    desktopVideoSrc: HERO_MEDIA.slides[0].desktopVideoSrc,
+    mobileVideoSrc: HERO_MEDIA.slides[0].mobileVideoSrc,
   },
   {
     id: 'slide-tech',
+    theme: 'light',
     line1Thin: 'High-Converting ',
     line1Bold: 'Websites',
     line2Bold: '& Scalable',
@@ -91,8 +92,8 @@ const HERO_SLIDES = [
     primaryHref: '#/services/rego-tech',
     secondaryLabel: 'See portfolio',
     secondaryHref: '#/portfolio',
-    desktopVideoSrc: HERO_MEDIA.desktopVideoSrc,
-    mobileVideoSrc: HERO_MEDIA.mobileVideoSrc,
+    desktopVideoSrc: HERO_MEDIA.slides[1].desktopVideoSrc,
+    mobileVideoSrc: HERO_MEDIA.slides[1].mobileVideoSrc,
   },
   {
     id: 'slide-social',
@@ -105,8 +106,8 @@ const HERO_SLIDES = [
     primaryHref: '#/services/rego-social',
     secondaryLabel: 'Case studies',
     secondaryHref: '#/case-studies',
-    desktopVideoSrc: HERO_MEDIA.desktopVideoSrc,
-    mobileVideoSrc: HERO_MEDIA.mobileVideoSrc,
+    desktopVideoSrc: HERO_MEDIA.slides[2].desktopVideoSrc,
+    mobileVideoSrc: HERO_MEDIA.slides[2].mobileVideoSrc,
   },
 ];
 
@@ -125,11 +126,12 @@ export default function Hero({ ready, onNavigate }) {
   }, []);
 
   useEffect(() => {
+    if (!ready) return undefined;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [activeSlide]);
+  }, [activeSlide, ready]);
 
   const handleLink = (e, href) => {
     e.preventDefault();
@@ -137,6 +139,7 @@ export default function Hero({ ready, onNavigate }) {
   };
 
   const slide = HERO_SLIDES[activeSlide];
+  const isLightSlide = slide.theme === 'light';
   const videoSrc = isMobile ? slide.mobileVideoSrc : slide.desktopVideoSrc;
 
   // Ensure silent inline autoplay works reliably on iOS Safari (no play-button overlay)
@@ -172,7 +175,7 @@ export default function Hero({ ready, onNavigate }) {
 
   return (
     <>
-      <section id="hero" className="mil-banner">
+      <section id="hero" className={`mil-banner ${isLightSlide ? 'is-light-slide' : ''}`}>
         {/* Background Video — downloads only matching desktop or mobile source for active slide */}
         <video
           ref={videoRef}
@@ -253,7 +256,7 @@ export default function Hero({ ready, onNavigate }) {
 
             {/* Auto-Slide Indicators */}
             <div
-              className="mt-8 flex items-center gap-2.5"
+              className="mt-5 md:mt-8 flex items-center justify-center md:justify-start gap-2.5"
               role="tablist"
               aria-label="Hero slides"
             >
@@ -270,7 +273,9 @@ export default function Hero({ ready, onNavigate }) {
                     className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                       isActive
                         ? 'w-10 bg-[#FFCC00]'
-                        : 'w-2.5 bg-white/40 hover:bg-white/75'
+                        : isLightSlide
+                          ? 'w-2.5 bg-[#131313]/20 hover:bg-[#131313]/50'
+                          : 'w-2.5 bg-white/40 hover:bg-white/75'
                     }`}
                   />
                 );

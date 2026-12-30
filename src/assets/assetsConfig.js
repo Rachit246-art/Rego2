@@ -8,8 +8,12 @@ import logoLight from './images/logo-light.png';
 
 import showreelPoster from './images/showreel-poster.webp';
 import showreelVideo from './videos/showreel.mp4';
-import heroDesktopVideo from './Hero_section-videos/video.mp4';
-import heroMobileVideo from './Hero_section-videos/Regortz Mobile.MP4';
+import heroDesktop1 from './Hero_section-videos/a windows.mp4';
+import heroMobile1 from './Hero_section-videos/a mobile.mp4';
+import heroDesktop2 from './Hero_section-videos/b windows.mp4';
+import heroMobile2 from './Hero_section-videos/b mobile.mp4';
+import heroDesktop3 from './Hero_section-videos/ca windows.mp4';
+import heroMobile3 from './Hero_section-videos/ca mobile.mp4';
 
 import caseTransit from './images/case-transit.webp';
 import caseSocial from './images/case-social.webp';
@@ -73,8 +77,13 @@ export const LOGOS = {
 };
 
 export const HERO_MEDIA = {
-  desktopVideoSrc: heroDesktopVideo,
-  mobileVideoSrc: heroMobileVideo,
+  desktopVideoSrc: heroDesktop1,
+  mobileVideoSrc: heroMobile1,
+  slides: [
+    { desktopVideoSrc: heroDesktop1, mobileVideoSrc: heroMobile1 },
+    { desktopVideoSrc: heroDesktop2, mobileVideoSrc: heroMobile2 },
+    { desktopVideoSrc: heroDesktop3, mobileVideoSrc: heroMobile3 },
+  ],
 };
 
 export const SHOWREEL_MEDIA = {
