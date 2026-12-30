@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star } from 'lucide-react';
+import ReegoChatbot from './ReegoChatbot';
 
 const GOOGLE_REVIEWS_URL =
   'https://search.google.com/local/reviews?placeid=ChIJnQ9PkkAXrjsRY6JiCMG5KVo';
@@ -87,6 +88,8 @@ export default function FloatingWidgets() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <ReegoChatbot visible={showFloating} />
 
       <AnimatePresence>
         {showFloating && (
