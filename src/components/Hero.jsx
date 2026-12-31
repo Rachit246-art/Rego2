@@ -116,7 +116,7 @@ export default function Hero({ ready, onNavigate }) {
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)').matches : false
   );
   const [activeSlide, setActiveSlide] = useState(0);
-  const videoRef = useRef(null);
+  const videoRefs = useRef([]);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
@@ -140,58 +140,75 @@ export default function Hero({ ready, onNavigate }) {
 
   const slide = HERO_SLIDES[activeSlide];
   const isLightSlide = slide.theme === 'light';
-  const videoSrc = isMobile ? slide.mobileVideoSrc : slide.desktopVideoSrc;
 
-  // Ensure silent inline autoplay works reliably on iOS Safari (no play-button overlay)
+  // Ensure silent inline autoplay works reliably on iOS Safari for all stacked hero videos
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return undefined;
+    const videos = videoRefs.current.filter(Boolean);
+    if (!videos.length) return undefined;
 
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.setAttribute('muted', '');
-    video.setAttribute('playsinline', '');
-    video.setAttribute('webkit-playsinline', 'true');
+    videos.forEach((video) => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', 'true');
+    });
 
-    const tryPlay = () => {
-      const p = video.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {});
-      }
+    const tryPlayAll = () => {
+      videos.forEach((video, idx) => {
+        if (idx === activeSlide) {
+          const p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      });
     };
 
-    tryPlay();
-    video.addEventListener('loadeddata', tryPlay);
-    video.addEventListener('canplay', tryPlay);
-    window.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+    tryPlayAll();
+    const activeVideo = videoRefs.current[activeSlide];
+    if (activeVideo) {
+      activeVideo.addEventListener('loadeddata', tryPlayAll);
+      activeVideo.addEventListener('canplay', tryPlayAll);
+    }
+    window.addEventListener('touchstart', tryPlayAll, { once: true, passive: true });
 
     return () => {
-      video.removeEventListener('loadeddata', tryPlay);
-      video.removeEventListener('canplay', tryPlay);
-      window.removeEventListener('touchstart', tryPlay);
+      if (activeVideo) {
+        activeVideo.removeEventListener('loadeddata', tryPlayAll);
+        activeVideo.removeEventListener('canplay', tryPlayAll);
+      }
+      window.removeEventListener('touchstart', tryPlayAll);
     };
-  }, [videoSrc]);
+  }, [activeSlide, isMobile]);
 
   return (
     <>
       <section id="hero" className={`mil-banner ${isLightSlide ? 'is-light-slide' : ''}`}>
-        {/* Background Video — downloads only matching desktop or mobile source for active slide */}
-        <video
-          ref={videoRef}
-          key={`${slide.id}-${isMobile ? 'mobile' : 'desktop'}`}
-          className="mil-banner-video pointer-events-none"
-          src={videoSrc}
-          autoPlay
-          muted
-          loop
-          playsInline
-          webkit-playsinline="true"
-          controls={false}
-          disableRemotePlayback
-          preload="auto"
-          aria-label={`Regortz hero background video - slide ${activeSlide + 1}`}
-        />
+        {/* Stacked Background Videos — crossfade smoothly with zero black flash */}
+        {HERO_SLIDES.map((s, idx) => {
+          const isCurrent = idx === activeSlide;
+          const src = isMobile ? s.mobileVideoSrc : s.desktopVideoSrc;
+          return (
+            <video
+              key={`${s.id}-${isMobile ? 'mobile' : 'desktop'}`}
+              ref={(el) => {
+                videoRefs.current[idx] = el;
+              }}
+              className={`mil-banner-video pointer-events-none ${isCurrent ? 'is-active' : ''}`}
+              src={src}
+              autoPlay={isCurrent}
+              muted
+              loop
+              playsInline
+              webkit-playsinline="true"
+              controls={false}
+              disableRemotePlayback
+              preload="auto"
+              aria-hidden={!isCurrent}
+              aria-label={`Regortz hero background video - slide ${idx + 1}`}
+            />
+          );
+        })}
 
         {/* Readability Scrim */}
         <div className="mil-banner-scrim" aria-hidden="true" />
