@@ -156,8 +156,8 @@ export default function Hero({ ready, onNavigate }) {
     });
 
     const tryPlayAll = () => {
-      videos.forEach((video, idx) => {
-        if (idx === activeSlide) {
+      videos.forEach((video) => {
+        if (video.paused) {
           const p = video.play();
           if (p && typeof p.catch === 'function') p.catch(() => {});
         }
@@ -165,19 +165,20 @@ export default function Hero({ ready, onNavigate }) {
     };
 
     tryPlayAll();
-    const activeVideo = videoRefs.current[activeSlide];
-    if (activeVideo) {
-      activeVideo.addEventListener('loadeddata', tryPlayAll);
-      activeVideo.addEventListener('canplay', tryPlayAll);
-    }
+    videos.forEach((video) => {
+      video.addEventListener('loadeddata', tryPlayAll);
+      video.addEventListener('canplay', tryPlayAll);
+    });
     window.addEventListener('touchstart', tryPlayAll, { once: true, passive: true });
+    document.addEventListener('visibilitychange', tryPlayAll);
 
     return () => {
-      if (activeVideo) {
-        activeVideo.removeEventListener('loadeddata', tryPlayAll);
-        activeVideo.removeEventListener('canplay', tryPlayAll);
-      }
+      videos.forEach((video) => {
+        video.removeEventListener('loadeddata', tryPlayAll);
+        video.removeEventListener('canplay', tryPlayAll);
+      });
       window.removeEventListener('touchstart', tryPlayAll);
+      document.removeEventListener('visibilitychange', tryPlayAll);
     };
   }, [activeSlide, isMobile]);
 
@@ -196,13 +197,15 @@ export default function Hero({ ready, onNavigate }) {
               }}
               className={`mil-banner-video pointer-events-none ${isCurrent ? 'is-active' : ''}`}
               src={src}
-              autoPlay={isCurrent}
+              autoPlay
               muted
               loop
               playsInline
               webkit-playsinline="true"
               controls={false}
               disableRemotePlayback
+              disablePictureInPicture
+              tabIndex={-1}
               preload="auto"
               aria-hidden={!isCurrent}
               aria-label={`Regortz hero background video - slide ${idx + 1}`}

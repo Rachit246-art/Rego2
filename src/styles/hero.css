@@ -36,6 +36,8 @@
 }
 
 .mil-banner-video::-webkit-media-controls,
+.mil-banner-video::-webkit-media-controls-panel,
+.mil-banner-video::-webkit-media-controls-play-button,
 .mil-banner-video::-webkit-media-controls-start-playback-button,
 .mil-banner-video::-webkit-media-controls-overlay-play-button {
   display: none !important;
