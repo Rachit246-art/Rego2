@@ -491,8 +491,14 @@
     height: auto;
     max-height: none;
   }
+  .mil-banner.is-light-slide {
+    background-color: #f4f4f6;
+  }
   .mil-banner-video {
+    object-fit: contain;
     object-position: center bottom;
+    transform: scale(0.96);
+    transform-origin: center bottom;
   }
   .mil-banner-scrim {
     background: linear-gradient(
@@ -502,6 +508,9 @@
       rgba(0, 0, 0, 0.12) 72%,
       rgba(0, 0, 0, 0.35) 100%
     );
+  }
+  .mil-banner.is-light-slide .mil-banner-scrim {
+    background: none;
   }
   .mil-banner-inner {
     min-height: calc(100svh - 68px);
@@ -533,6 +542,9 @@
     line-height: 1.48;
     color: rgba(255, 255, 255, 0.88);
     margin-bottom: 1rem;
+  }
+  .mil-banner.is-light-slide .mil-banner-desc {
+    color: rgba(19, 19, 19, 0.78);
   }
   .mil-banner-actions {
     justify-content: center;
